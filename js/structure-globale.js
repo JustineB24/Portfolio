@@ -164,7 +164,7 @@ function genererFooter(chemin) {
     const footerHTML = `
         <footer id="footer">
             <div id="copyright">
-                &copy; <span id="year"></span> <strong> Designed by BLIN Justine.</strong> Tous droits réservés.
+                &copy; <span id="year"></span> Justine BLIN. Tous droits réservés.
             </div>
             <div id="mentions-legales">
                 <a id="mentions" href="${chemin}pages/mentions-legales.html">Mentions légales</a>

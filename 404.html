@@ -49,15 +49,15 @@
 <main id="main">
     <div class="erreur-404">
         <div class="erreur-illustration" aria-hidden="true">
-            <i class="fas fa-triangle-exclamation"></i>
+            <i class="fas fa-gamepad"></i>
         </div>
         <div class="glitch-titre" aria-label="404"><span class="glitch-chiffre"
                                                                                        data-text="4">4</span><span
                 class="glitch-chiffre" data-text="0">0</span><span class="glitch-chiffre" data-text="4">4</span></div>
-        <h1>Page introuvable</h1>
-        <p>On dirait que cette page a été compilée avec des erreurs...</p>
+        <h1>Game over</h1>
+        <p>Cette page n'existe pas, ou plus. La partie reprend depuis l'accueil.</p>
 
-        <a href="./index.html" class="btn btn-primaire btn-accueil"><i class="fas fa-home" aria-hidden="true"></i> Retour à l'accueil</a>
+        <a href="./index.html" class="btn btn-primaire btn-accueil"><i class="fas fa-play" aria-hidden="true"></i> Continuer</a>
 
         <!-- En `ul` et non en `div` : les styles de liens de global.css ne visent que p, td et li -->
         <nav class="erreur-liens" aria-label="Aller directement à">
@@ -74,11 +74,11 @@
     (function () {
         const conteneur = document.querySelector('.erreur-404');
         if (!conteneur || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const fragments = ['{ }', '//', '< >', '&&', '==', '!=', '0x', '**', '();', '[]', 'null', 'err', '>>'];
+        const fragments = ['1UP', 'XP', 'HP', 'LV 99', 'GG', 'PAUSE', 'START', 'SAVE', 'AFK', 'COMBO'];
         for (let i = 0; i < 18; i++) {
             const el = document.createElement('span');
             el.className = 'particule-404';
-            // Décor : sans ça, un lecteur d'écran lit « null », « err »… en fin de page
+            // Décor : sans ça, un lecteur d'écran lit « GG », « AFK »… en fin de page
             el.setAttribute('aria-hidden', 'true');
             el.textContent = fragments[Math.floor(Math.random() * fragments.length)];
             el.style.left = Math.random() * 100 + '%';

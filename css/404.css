@@ -1,12 +1,19 @@
 /* 404.css : page d'erreur, titre glitch et particules */
 
 /* ===== Conteneur ===== */
+/* main remplit l'espace entre header et footer : une hauteur en vh y ajoutait les marges et faisait défiler */
+main#main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
 .erreur-404 {
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 80vh;
     text-align: center;
     padding: 2rem;
     position: relative;
@@ -46,7 +53,7 @@
     z-index: 1;
 }
 
-.erreur-illustration .fa-triangle-exclamation {
+.erreur-illustration .fa-gamepad {
     font-size: 4.5rem;
     color: var(--primary-color);
     text-shadow: 0 0 30px rgba(var(--primary-rgb), 0.4);
@@ -326,7 +333,6 @@
 
 @media (max-width: 480px) {
     .erreur-404 {
-        min-height: 70vh;
         padding: 1.5rem;
     }
 
@@ -358,7 +364,7 @@
     .glitch-titre,
     .glitch-chiffre::before,
     .glitch-chiffre::after,
-    .erreur-illustration .fa-triangle-exclamation,
+    .erreur-illustration .fa-gamepad,
     .particule-404 {
         animation: none;
     }
@@ -370,7 +376,7 @@
 
 /* ===== Thème sombre ===== */
 /* Rouge éclairci pour rester lisible sur fond foncé */
-.dark-theme .erreur-illustration .fa-triangle-exclamation,
+.dark-theme .erreur-illustration .fa-gamepad,
 .dark-theme .glitch-chiffre,
 .dark-theme .particule-404 {
     color: var(--primary-on-dark);

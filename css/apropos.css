@@ -128,7 +128,7 @@ a.timeline-link:hover .timeline-content {
     color: var(--primary-on-dark);
 }
 
-/* Pastille en cours ou à venir : le texte tiré vers --text-color reste lisible quel que soit l'accent */
+/* Pastille en cours, à venir ou obtenu : le texte tiré vers --text-color reste lisible quel que soit l'accent */
 .timeline-statut {
     --statut-accent: var(--text-muted);
     display: inline-block;
@@ -144,7 +144,7 @@ a.timeline-link:hover .timeline-content {
     vertical-align: middle;
 }
 
-/* À venir garde le gris par défaut, une échéance n'a pas à crier plus fort que le présent */
+/* À venir et obtenu gardent le gris par défaut, une échéance ou un acquis n'a pas à crier plus fort que le présent */
 .timeline-statut.statut-en-cours {
     --statut-accent: var(--primary-color);
 }

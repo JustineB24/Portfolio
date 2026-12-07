@@ -52,7 +52,7 @@
     <title>Portfolio | Justine BLIN</title>
 
     <!-- JSON-LD tiré de la page Compétences : à régénérer si elle change, sinon il diverge en silence.
-         La Manu est en `affiliation` et non en `alumniOf`, le mastère n'étant pas terminé. -->
+         La Manu est à la fois en `alumniOf` (Bachelor obtenu) et en `affiliation` (Mastère en cours). -->
     <script type="application/ld+json">
         {
                 "@context": "https://schema.org",
@@ -143,9 +143,41 @@
                                                 "addressCountry": "FR"
                                         }
                                 }
+                        },
+                        {
+                                "@type": "EducationalOrganization",
+                                "name": "La Manu",
+                                "location": {
+                                        "@type": "Place",
+                                        "address": {
+                                                "@type": "PostalAddress",
+                                                "addressLocality": "Lacroix-Saint-Ouen",
+                                                "addressCountry": "FR"
+                                        }
+                                }
                         }
                 ],
                 "hasCredential": [
+                        {
+                                "@type": "EducationalOccupationalCredential",
+                                "name": "Bachelor Chef de projet développement et data",
+                                "credentialCategory": "degree",
+                                "educationalLevel": "Bac +3",
+                                "recognizedBy": {
+                                        "@type": "EducationalOrganization",
+                                        "name": "La Manu"
+                                }
+                        },
+                        {
+                                "@type": "EducationalOccupationalCredential",
+                                "name": "Titre professionnel Concepteur développeur d'applications (RNCP 37873)",
+                                "credentialCategory": "certificate",
+                                "educationalLevel": "Niveau 6",
+                                "recognizedBy": {
+                                        "@type": "GovernmentOrganization",
+                                        "name": "Ministère du Travail"
+                                }
+                        },
                         {
                                 "@type": "EducationalOccupationalCredential",
                                 "name": "BTS Services informatiques aux organisations, option SLAM",

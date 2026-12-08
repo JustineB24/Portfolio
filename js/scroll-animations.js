@@ -7,7 +7,7 @@
     // ----- Révélation au défilement -----
 
     const elementsAAnimer = document.querySelectorAll(
-        '.scroll-reveal, .timeline-item, .card-competence, .innovations, .comparatif, .card-container, .profil, .btn-cv, .projet-container .card, .qui-suis-je, .carte-apercu, .bandeau-competences'
+        '.scroll-reveal, .timeline-item, .card-competence, .innovations, .comparatif, .card-container, .profil, .btn-cv, .projet-container .card, .qui-suis-je, .carte-apercu'
     );
 
     // Sans animation (reduced-motion ou vieux navigateur), tout est visible d'emblée

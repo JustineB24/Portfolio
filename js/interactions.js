@@ -1,43 +1,7 @@
 // ==============================
 // interactions.js
-// Compteurs animés, temps de lecture, marquee de l'accueil
+// Temps de lecture de la veille, titre h1 révélé lettre par lettre
 // ==============================
-
-(function () {
-    const compteurs = document.querySelectorAll('.compteur');
-    if (!compteurs.length) return;
-
-    function animerCompteur(el) {
-        const nombre = el.querySelector('.compteur-nombre');
-        const objectif = parseInt(el.dataset.target, 10);
-        const duree = 1500;
-        const debut = performance.now();
-
-        function mettreAJour(now) {
-            const progression = Math.min((now - debut) / duree, 1);
-            // Ease-out
-            const courbe = 1 - Math.pow(1 - progression, 3);
-            nombre.textContent = Math.round(objectif * courbe);
-            if (progression < 1) requestAnimationFrame(mettreAJour);
-        }
-
-        requestAnimationFrame(mettreAJour);
-    }
-
-    const observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-                animerCompteur(entry.target);
-                observer.unobserve(entry.target);
-            }
-        });
-    }, {threshold: 0.5});
-
-    compteurs.forEach(function (c) {
-        observer.observe(c);
-    });
-})();
-
 
 // ----- Temps de lecture (page veille) -----
 
@@ -61,9 +25,9 @@
 // ----- Titre h1 révélé lettre par lettre -----
 
 (function () {
-    // Le h1 de l'accueil est en sr-only, on n'y touche pas
+    // Le nom de l'accueil est fait d'images en pixels : vider le h1 les effacerait
     const h1 = document.querySelector('main h1');
-    if (!h1 || h1.classList.contains('sr-only')) return;
+    if (!h1 || h1.classList.contains('sr-only') || h1.querySelector('img')) return;
 
     const icone = h1.querySelector('i');
 
@@ -108,51 +72,4 @@
             index++;
         }
     });
-})();
-
-// ----- Marquee des compétences -----
-
-(function () {
-    const marquee = document.querySelector('.marquee');
-    const marqueeTrack = document.querySelector('.marquee-track');
-    if (!marqueeTrack) return;
-
-    // Chaque logo est enveloppé pour afficher son nom au survol
-    marqueeTrack.querySelectorAll('img').forEach(function (img) {
-        const item = document.createElement('span');
-        item.className = 'techno-item';
-        item.dataset.nom = img.getAttribute('alt') || '';
-        if (img.getAttribute('aria-hidden') === 'true') {
-            item.setAttribute('aria-hidden', 'true');
-        }
-        img.parentNode.insertBefore(item, img);
-        item.appendChild(img);
-    });
-
-    let visible = true;
-    let survol = false;
-
-    function majAnimation() {
-        // Défile seulement s'il est à l'écran et pas survolé
-        marqueeTrack.style.animationPlayState = (visible && !survol) ? 'running' : 'paused';
-    }
-
-    const observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-            visible = entry.isIntersecting;
-            majAnimation();
-        });
-    });
-    observer.observe(marqueeTrack);
-
-    if (marquee) {
-        marquee.addEventListener('mouseenter', function () {
-            survol = true;
-            majAnimation();
-        });
-        marquee.addEventListener('mouseleave', function () {
-            survol = false;
-            majAnimation();
-        });
-    }
 })();

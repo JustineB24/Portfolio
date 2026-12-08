@@ -641,3 +641,45 @@ main .innovations li a:hover {
 .veille-layout > * {
     min-width: 0;
 }
+
+/* Bandeau de page logé dans la carte : il annule le padding du main, qui varie selon la largeur */
+main > .bandeau {
+    --veille-pad: 30px;
+    margin: calc(-1 * var(--veille-pad)) calc(-1 * var(--veille-pad)) 2rem;
+    padding: 4rem 1.5rem 3rem;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+/* Pastilles de période sur l'écran sombre : sans l'opacité, qui rendait le texte illisible */
+.bandeau .veille-meta {
+    margin: 1.5rem 0 0;
+}
+
+.bandeau .veille-meta span {
+    opacity: 1;
+    background: rgb(255 255 255 / 0.08);
+    color: var(--ecran-gris);
+}
+
+.bandeau .veille-meta i {
+    color: var(--ecran-rouge);
+}
+
+@media screen and (max-width: 1024px) {
+    main > .bandeau {
+        --veille-pad: 20px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    main > .bandeau {
+        --veille-pad: 15px;
+        padding: 3rem 1rem 2.5rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    main > .bandeau {
+        --veille-pad: 10px;
+    }
+}

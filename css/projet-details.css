@@ -203,7 +203,8 @@
 
 /* Logos noirs, invisibles sur la pastille sombre sans inversion */
 .dark-theme #projet-technologies .tag-express .tech-logo,
-.dark-theme #projet-technologies .tag-socketio .tech-logo {
+.dark-theme #projet-technologies .tag-socketio .tech-logo,
+.dark-theme #projet-technologies .tag-nextjs .tech-logo {
     filter: invert(1);
 }
 

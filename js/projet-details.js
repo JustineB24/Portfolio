@@ -148,6 +148,14 @@ const projets = {
             {libelle: "Claude Code", url: "https://claude.com/product/claude-code"}
         ],
         enCours: true,
+        etudeDeCas: {
+            titre: "Ma méthode avec l'IA",
+            intertitres: ["Cadrer", "Faire produire", "Vérifier", "Ce que j'en retiens"],
+            contexte: "Au départ, une idée de carnet de recettes et une maquette dessinée sur tablette. J'ai rédigé le cahier des charges avec Gemini : les fonctionnalités, les écrans, les données d'une recette. C'est ce document qui a servi de consigne de départ.",
+            reflexion: "Claude Code a écrit tout le code. Mon travail était de lui donner des consignes précises, une fonctionnalité à la fois, puis de tester chacune dans le navigateur avant de passer à la suivante. Le site de base est sorti en quelques jours, puis sont venus le calcul des portions, le planificateur de repas, les collections et le mode cuisine.",
+            defis: "Une application que personne n'utilise cache ses bugs. J'ai donc fait auditer le projet entier, puis je l'ai utilisé pour de vrai, sur les vieilles tablettes et les vieux téléphones que j'avais sous la main. Entre l'IA et moi, on a trouvé des ajouts et des imports qui perdaient des données sans prévenir, un comptage faux dans la page des placards et des textes restés en français dans quinze modules de la version anglaise. L'application a aussi dû apprendre à tourner sur ces vieux navigateurs, et sans serveur.",
+            resultat: "L'IA écrit vite. Ce qui prend du temps, c'est de savoir quoi lui demander et de vérifier ce qu'elle rend. Les tests à la main et les audits ont trouvé ce qu'elle n'avait pas vu seule."
+        }
     },
     "panada-food": {
         titre: "Panada Food",
@@ -598,14 +606,17 @@ if (!projetId || !projets[projetId]) {
 
         const titreEtude = document.createElement("h2");
         titreEtude.classList.add("title-blocs");
-        titreEtude.innerHTML = '<i class="fas fa-lightbulb" aria-hidden="true"></i> Étude de cas';
+        // Une fiche peut renommer le bloc et ses étapes, comme le Grimoire qui décrit une méthode
+        const intertitres = etude.intertitres || ["Le contexte", "La réflexion", "Les défis rencontrés", "Le résultat"];
+        titreEtude.innerHTML = '<i class="fas fa-lightbulb" aria-hidden="true"></i> ';
+        titreEtude.append(etude.titre || "Étude de cas");
         sectionEtude.appendChild(titreEtude);
 
         const etapes = [
-            {icone: "fa-crosshairs", titre: "Le contexte", contenu: etude.contexte},
-            {icone: "fa-brain", titre: "La réflexion", contenu: etude.reflexion},
-            {icone: "fa-mountain", titre: "Les défis rencontrés", contenu: etude.defis},
-            {icone: "fa-flag-checkered", titre: "Le résultat", contenu: etude.resultat}
+            {icone: "fa-crosshairs", titre: intertitres[0], contenu: etude.contexte},
+            {icone: "fa-brain", titre: intertitres[1], contenu: etude.reflexion},
+            {icone: "fa-mountain", titre: intertitres[2], contenu: etude.defis},
+            {icone: "fa-flag-checkered", titre: intertitres[3], contenu: etude.resultat}
         ];
 
         const timeline = document.createElement("div");

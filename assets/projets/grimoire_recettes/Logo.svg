@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="56" fill="#faf6f0" stroke="#c2703e" stroke-width="3"/>
+  <ellipse cx="60" cy="72" rx="30" ry="8" fill="#c2703e" opacity="0.15"/>
+  <!-- Pot -->
+  <rect x="35" y="48" width="50" height="30" rx="6" fill="#c2703e"/>
+  <rect x="32" y="45" width="56" height="8" rx="4" fill="#a15a2e"/>
+  <!-- Handles -->
+  <rect x="22" y="48" width="12" height="5" rx="2.5" fill="#a15a2e"/>
+  <rect x="86" y="48" width="12" height="5" rx="2.5" fill="#a15a2e"/>
+  <!-- Steam -->
+  <path d="M48 40 C48 34, 52 34, 52 28" stroke="#6b7c3e" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+  <path d="M58 38 C58 32, 62 32, 62 26" stroke="#6b7c3e" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.4"/>
+  <path d="M68 40 C68 34, 72 34, 72 28" stroke="#6b7c3e" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+  <!-- Spoon -->
+  <line x1="72" y1="38" x2="85" y2="22" stroke="#8a6e4e" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="87" cy="20" rx="4" ry="5" fill="#8a6e4e" transform="rotate(-30 87 20)"/>
+</svg>

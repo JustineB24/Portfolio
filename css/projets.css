@@ -250,15 +250,12 @@
     box-shadow: none;
 }
 
-/* Travail en entreprise : pas de capture, le code et les écrans sont confidentiels */
-.card-vitrine-vide i {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    font-size: 3rem;
-    color: rgb(255 255 255 / 0.85);
+/* Logo du projet en entier, centré sur un fond à sa couleur */
+.card-vitrine-logo img {
+    object-fit: contain;
+    object-position: center;
+    padding: 1.25rem;
+    background: var(--logo-fond, #fff);
 }
 
 .card-meta {
@@ -444,14 +441,17 @@
 }
 
 .card[data-id="yabt"] {
+    --logo-fond: #000;
     --vitrine: linear-gradient(135deg, #FDC800 0%, #E95F3F 12%, #E3312D 37%, #CF07FF 68%, #0409AA 100%);
 }
 
 .card[data-id="entreprise"] {
+    --logo-fond: #f4f6f9;
     --vitrine: linear-gradient(135deg, #009aff 0%, #0070d4 35%, #004f99 100%);
 }
 
 .card[data-id="grimoire-recettes"] {
+    --logo-fond: #faf6f0;
     --vitrine: linear-gradient(135deg, #c2703e, #6b7c3e);
 }
 

@@ -47,7 +47,7 @@
 
 <body>
 <main id="main">
-    <div class="erreur-404">
+    <div class="erreur-404 ecran">
         <div class="erreur-illustration" aria-hidden="true">
             <i class="fas fa-gamepad"></i>
         </div>
@@ -57,15 +57,12 @@
         <h1>Game over</h1>
         <p>Cette page n'existe pas, ou plus. La partie reprend depuis l'accueil.</p>
 
-        <a href="./index.html" class="btn btn-primaire btn-accueil"><i class="fas fa-play" aria-hidden="true"></i> Continuer</a>
-
-        <!-- En `ul` et non en `div` : les styles de liens de global.css ne visent que p, td et li -->
-        <nav class="erreur-liens" aria-label="Aller directement à">
-            <ul>
-                <li><a href="./pages/projets.html">Voir mes projets</a></li>
-                <li><a href="./pages/competences.html">Mes compétences</a></li>
-                <li><a href="./pages/contact.html">Me contacter</a></li>
-            </ul>
+        <!-- Menu de démarrage de jeu : liens nus dans un nav, hors du style des liens de texte -->
+        <nav class="choix" aria-label="Où reprendre la partie">
+            <a class="actif" href="./index.html">Continuer<span>Accueil</span></a>
+            <a href="./pages/projets.html">Projets<span>14 projets</span></a>
+            <a href="./pages/competences.html">Compétences<span>Technos et outils</span></a>
+            <a href="./pages/contact.html">Contact<span>Écrire</span></a>
         </nav>
     </div>
 </main>

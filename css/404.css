@@ -15,22 +15,11 @@ main#main {
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 2rem;
+    /* Écran de jeu pleine page : annule les marges de main sous le header fixe */
+    margin: -10rem -1rem -1rem;
+    padding: 12rem 2rem 3rem;
     position: relative;
     overflow: hidden;
-    background: var(--background-color);
-}
-
-/* Grille de fond discrète */
-.erreur-404::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: linear-gradient(var(--primary-color) 1px, transparent 1px),
-    linear-gradient(90deg, var(--primary-color) 1px, transparent 1px);
-    background-size: 60px 60px;
-    opacity: 0.04;
-    pointer-events: none;
 }
 
 .erreur-404::after {
@@ -41,8 +30,8 @@ main#main {
     transform: translateX(-50%);
     width: 600px;
     height: 600px;
-    background: radial-gradient(circle, var(--primary-color) 0%, transparent 70%);
-    opacity: 0.07;
+    background: radial-gradient(circle, var(--ecran-rouge) 0%, transparent 70%);
+    opacity: 0.1;
     pointer-events: none;
     filter: blur(60px);
 }
@@ -55,7 +44,7 @@ main#main {
 
 .erreur-illustration .fa-gamepad {
     font-size: 4.5rem;
-    color: var(--primary-color);
+    color: var(--ecran-rouge);
     text-shadow: 0 0 30px rgba(var(--primary-rgb), 0.4);
     animation: pulse-erreur 2.5s ease-in-out infinite;
 }
@@ -84,7 +73,7 @@ main#main {
 .glitch-chiffre {
     font-size: 10rem;
     font-weight: 800;
-    color: var(--primary-color);
+    color: var(--ecran-rouge);
     position: relative;
     display: inline-block;
     text-shadow: 0 0 30px rgba(var(--primary-rgb), 0.2);
@@ -229,9 +218,8 @@ main#main {
     margin: 1.5rem 0 0.8rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: var(--text-color);
+    color: var(--ecran-texte);
     z-index: 1;
-    opacity: 0.9;
     /* Neutralise le style global des h1 (soulignement rouge, inline-flex) */
     border: none;
     display: block;
@@ -243,40 +231,81 @@ main#main {
     margin-bottom: 0.4rem;
     max-width: 500px;
     z-index: 1;
-    color: var(--text-color);
-    opacity: 0.8;
+    color: var(--ecran-gris);
 }
 
-/* ===== Bouton retour ===== */
-/* Apparence dans global.css, seul l'écart avec le texte est réglé ici */
-.btn-accueil {
+/* ===== Menu de démarrage ===== */
+.choix {
+    display: grid;
+    gap: 6px;
+    width: min(28rem, 100%);
     margin-top: 2rem;
-}
-
-/* ===== Raccourcis ===== */
-/* Style des liens hérité de global.css, ici seulement la disposition */
-.erreur-liens {
+    text-align: left;
     z-index: 1;
-    margin-top: 1.75rem;
 }
 
-.erreur-liens ul {
+.choix a {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
     align-items: center;
-    gap: 0.5rem 1rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    gap: 0.9rem;
+    min-height: 3rem;
+    padding: 0 1rem;
+    font-family: var(--font-titre);
+    font-weight: 800;
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ecran-texte);
+    transition: background-color 0.2s, color 0.2s;
 }
 
-/* Séparateur en ::after du précédent : en ::before du suivant, il ouvrirait
-   la ligne quand la liste passe sur deux lignes en mobile */
-.erreur-liens li:not(:last-child)::after {
-    content: "·";
-    margin-left: 1rem;
-    color: var(--text-muted);
+/* Flèche de sélection, visible seulement sur le choix actif */
+.choix a::before {
+    content: "";
+    border-left: 12px solid transparent;
+    border-block: 8px solid transparent;
+}
+
+/* Le choix actif suit la souris et le clavier, comme un curseur de menu */
+.choix a.actif,
+.choix a:hover,
+.choix a:focus-visible {
+    background: var(--primary-color);
+    color: var(--tag-text-on-color);
+    outline: none;
+}
+
+.choix:is(:hover, :focus-within) a.actif:not(:hover, :focus-visible) {
+    background: transparent;
+    color: var(--ecran-texte);
+}
+
+.choix a.actif::before,
+.choix a:hover::before,
+.choix a:focus-visible::before {
+    border-left-color: currentColor;
+}
+
+.choix:is(:hover, :focus-within) a.actif:not(:hover, :focus-visible)::before {
+    border-left-color: transparent;
+}
+
+.choix span {
+    margin-left: auto;
+    font-family: var(--font-corps);
+    font-weight: 400;
+    font-size: var(--texte-lg);
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--ecran-gris);
+}
+
+.choix a:is(.actif, :hover, :focus-visible) span {
+    color: #f1d6d6;
+}
+
+.choix:is(:hover, :focus-within) a.actif:not(:hover, :focus-visible) span {
+    color: var(--ecran-gris);
 }
 
 /* ===== Particules ===== */
@@ -284,7 +313,7 @@ main#main {
     position: absolute;
     font-family: "Courier New", monospace;
     font-size: var(--texte-sm);
-    color: var(--primary-color);
+    color: var(--ecran-rouge);
     opacity: 0.12;
     pointer-events: none;
     z-index: 0;
@@ -325,15 +354,20 @@ main#main {
         font-size: 1.4rem;
     }
 
-    .btn-accueil {
-        padding: 0.75rem 1.5rem;
-        font-size: var(--texte-xl);
+    .erreur-404 {
+        margin-top: -100px;
+        padding-top: calc(100px + 2.5rem);
+    }
+
+    .choix a {
+        font-size: 1rem;
     }
 }
 
 @media (max-width: 480px) {
     .erreur-404 {
-        padding: 1.5rem;
+        margin-top: -90px;
+        padding: calc(90px + 2rem) 1.25rem 2rem;
     }
 
     .glitch-chiffre {
@@ -372,12 +406,4 @@ main#main {
     .particule-404 {
         display: none;
     }
-}
-
-/* ===== Thème sombre ===== */
-/* Rouge éclairci pour rester lisible sur fond foncé */
-.dark-theme .erreur-illustration .fa-gamepad,
-.dark-theme .glitch-chiffre,
-.dark-theme .particule-404 {
-    color: var(--primary-on-dark);
 }

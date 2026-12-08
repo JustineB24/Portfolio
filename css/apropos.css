@@ -39,11 +39,17 @@ main h4 {
     min-width: 300px;
 }
 
-/* Ligne verticale de la timeline */
+/* Frise de jeu : un fil en pointillés relie des cases de niveau */
 .timeline-item {
+    --fil: var(--primary-color);
     padding: 0 0 50px 40px;
-    border-left: 3px solid var(--primary-color);
+    background: repeating-linear-gradient(to bottom, var(--fil) 0 6px, transparent 6px 10px) 0 0 / 3px 100% no-repeat;
     position: relative;
+}
+
+/* Le rouge brut tombe à 2:1 sur le fond sombre, sous le seuil de 3:1 d'un repère graphique */
+.dark-theme .timeline-item {
+    --fil: var(--primary-on-dark);
 }
 
 /* Carte cliquable */
@@ -63,22 +69,21 @@ a.timeline-link:hover .timeline-content {
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
 }
 
-/* Point sur la timeline */
+/* Case de niveau, centrée sur le fil de 3px */
 .timeline-item::before {
     content: "";
     position: absolute;
     width: 16px;
     height: 16px;
-    border-radius: 50%;
-    left: -12px;
+    left: -9.5px;
     top: 10px;
     background: var(--background-color);
-    border: 3px solid var(--primary-color);
+    border: 3px solid var(--fil);
 }
 
-/* Point pulsant de la ligne en cours */
+/* Case pleine et pulsante pour le niveau en cours */
 .timeline-current::before {
-    background: var(--primary-color);
+    background: var(--fil);
     box-shadow: 0 0 0 0 rgba(var(--primary-rgb), 0.4);
     animation: pulse-dot 2s infinite;
 }

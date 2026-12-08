@@ -52,8 +52,8 @@
 <!-- Contenu principal -->
 <main id="main">
     <header class="bandeau ecran">
-        <p class="section-eyebrow">Du BTS SIO à l'alternance</p>
-        <h1><i class="fas fa-code" aria-hidden="true"></i> Mes projets</h1>
+        <h1>Mes projets</h1>
+        <p class="sous-titre-page">Quatorze projets, en entreprise, en stage, en formation et sur mon temps libre.</p>
     </header>
 
     <!-- Barre de filtres : deux axes indépendants qui se combinent -->
@@ -103,8 +103,14 @@
     <div class="projet-container">
         <div class="card card-1" data-id="yabt" data-type="bachelor"
              data-tech="react,tailwind,nodejs,socketio,mysql,docker,figma,github">
+            <div class="card-vitrine" aria-hidden="true">
+                <picture>
+                    <source srcset="../assets/projets/yabt/Capture_liste_parties.webp" type="image/webp">
+                    <img src="../assets/projets/yabt/Capture_liste_parties.jpg" alt="" width="1600" height="1000" loading="lazy">
+                </picture>
+            </div>
             <div class="card-body">
-                <span class="badge-statut">V1 livrée</span>
+                <p class="card-meta"><span class="card-cat" data-cat="bachelor">Bachelor</span><span class="badge-statut">V1 livrée</span></p>
                 <h2><a class="card-lien" href="projet-details.html?id=yabt">YABT (Yet Another Blind Test)</a></h2>
                 <p class="card-desc">Application web de blind test musical multijoueur en temps réel, réalisée en
                     groupe de 4 durant le Bachelor.</p>
@@ -118,8 +124,9 @@
 
         <div class="card card-2" data-id="entreprise" data-type="entreprise"
              data-tech="php,postgresql,javascript,jquery,tailwind,datatables,react,nodejs,socketio,gitlab,mamp">
+            <div class="card-vitrine card-vitrine-vide" aria-hidden="true"><i class="fas fa-building"></i></div>
             <div class="card-body">
-                <span class="badge-statut">En production</span>
+                <p class="card-meta"><span class="card-cat" data-cat="entreprise">Entreprise</span><span class="badge-statut">En production</span></p>
                 <h2><a class="card-lien" href="projet-details.html?id=entreprise">Développement en entreprise</a></h2>
                 <p class="card-desc">Un ERP en production, un outil de gestion de projet et un intranet :
                     maintenance, nouveaux écrans et réécriture.</p>
@@ -134,8 +141,14 @@
         </div>
 
         <div class="card card-3" data-id="grimoire-recettes" data-type="perso" data-tech="html,css,javascript">
+            <div class="card-vitrine" aria-hidden="true">
+                <picture>
+                    <source srcset="../assets/projets/grimoire_recettes/Accueil.webp" type="image/webp">
+                    <img src="../assets/projets/grimoire_recettes/Accueil.jpg" alt="" width="1440" height="900" loading="lazy">
+                </picture>
+            </div>
             <div class="card-body">
-                <span class="badge-statut">En cours de développement</span>
+                <p class="card-meta"><span class="card-cat" data-cat="perso">Perso</span><span class="badge-statut">En cours de développement</span></p>
                 <h2><a class="card-lien" href="projet-details.html?id=grimoire-recettes">Le Grimoire des Recettes</a></h2>
                 <p class="card-desc">PWA de recettes créée entièrement par IA : idée et maquette en entrée, CDC par
                     Gemini, code par Claude Code.</p>
@@ -146,7 +159,14 @@
 
         <div class="card card-12" data-id="flouflix" data-type="bachelor"
              data-tech="react-native,expo,javascript">
+            <div class="card-vitrine card-vitrine-tel" aria-hidden="true">
+                <picture>
+                    <source srcset="../assets/projets/flouflix/Liste.webp" type="image/webp">
+                    <img src="../assets/projets/flouflix/Liste.png" alt="" width="780" height="1688" loading="lazy">
+                </picture>
+            </div>
             <div class="card-body">
+                <p class="card-meta"><span class="card-cat" data-cat="bachelor">Bachelor</span></p>
                 <h2><a class="card-lien" href="projet-details.html?id=flouflix">Flouflix</a></h2>
                 <p class="card-desc">Application mobile de films et séries dont la consigne était de produire
                     volontairement la pire interface possible, pour apprendre React Native et Expo.</p>
@@ -157,7 +177,14 @@
 
         <div class="card card-13" data-id="limite-limite" data-type="bachelor"
              data-tech="php,mysql,docker,github">
+            <div class="card-vitrine" aria-hidden="true">
+                <picture>
+                    <source srcset="../assets/projets/limite_limite/Reponse_API.webp" type="image/webp">
+                    <img src="../assets/projets/limite_limite/Reponse_API.png" alt="" width="1440" height="900" loading="lazy">
+                </picture>
+            </div>
             <div class="card-body">
+                <p class="card-meta"><span class="card-cat" data-cat="bachelor">Bachelor</span></p>
                 <h2><a class="card-lien" href="projet-details.html?id=limite-limite">API Limite Limite</a></h2>
                 <p class="card-desc">API PHP conteneurisée avec Docker, testée et déployée par une chaîne CI/CD
                     GitHub Actions, réalisée en binôme pendant le Bachelor.</p>
@@ -167,7 +194,14 @@
         </div>
 
         <div class="card card-14" data-id="keep-eat" data-type="bachelor" data-tech="figma">
+            <div class="card-vitrine card-vitrine-tel" aria-hidden="true">
+                <picture>
+                    <source srcset="../assets/projets/keep_eat/Accueil.webp" type="image/webp">
+                    <img src="../assets/projets/keep_eat/Accueil.jpg" alt="" width="440" height="956" loading="lazy">
+                </picture>
+            </div>
             <div class="card-body">
+                <p class="card-meta"><span class="card-cat" data-cat="bachelor">Bachelor</span></p>
                 <h2><a class="card-lien" href="projet-details.html?id=keep-eat">Keep Eat</a></h2>
                 <p class="card-desc">Maquettes Figma d'une application anti-gaspi qui propose des recettes avec ce
                     qu'on a dans son frigo, conçues en équipe de trois pendant le Bachelor.</p>
@@ -176,7 +210,14 @@
         </div>
 
         <div class="card card-5" data-id="pendu" data-type="bts" data-tech="csharp,xaml,maui">
+            <div class="card-vitrine card-vitrine-tel" aria-hidden="true">
+                <picture>
+                    <source srcset="../assets/projets/pendu/Menu.webp" type="image/webp">
+                    <img src="../assets/projets/pendu/Menu.jpg" alt="" width="1080" height="2116" loading="lazy">
+                </picture>
+            </div>
             <div class="card-body">
+                <p class="card-meta"><span class="card-cat" data-cat="bts">BTS SIO</span></p>
                 <h2><a class="card-lien" href="projet-details.html?id=pendu">Pendu</a></h2>
                 <p class="card-desc">Application mobile recréant le jeu du pendu avec gestion des scores et des
                     mots.</p>
@@ -185,7 +226,14 @@
         </div>
 
         <div class="card card-6" data-id="france-mobilier" data-type="bts" data-tech="html,css,php,mysql,xampp">
+            <div class="card-vitrine" aria-hidden="true">
+                <picture>
+                    <source srcset="../assets/projets/france_mobilier/Accueil.webp" type="image/webp">
+                    <img src="../assets/projets/france_mobilier/Accueil.png" alt="" width="988" height="716" loading="lazy">
+                </picture>
+            </div>
             <div class="card-body">
+                <p class="card-meta"><span class="card-cat" data-cat="bts">BTS SIO</span></p>
                 <h2><a class="card-lien" href="projet-details.html?id=france-mobilier">France Mobilier</a></h2>
                 <p class="card-desc">Site e-commerce MVC pour une société de mobilier fictive, avec administration
                     intégrée.</p>
@@ -196,7 +244,14 @@
         </div>
 
         <div class="card card-7" data-id="sio-shop" data-type="bts" data-tech="winforms,csharp,mysql,xampp">
+            <div class="card-vitrine" aria-hidden="true">
+                <picture>
+                    <source srcset="../assets/projets/sio_shop/Connexion.webp" type="image/webp">
+                    <img src="../assets/projets/sio_shop/Connexion.png" alt="" width="778" height="584" loading="lazy">
+                </picture>
+            </div>
             <div class="card-body">
+                <p class="card-meta"><span class="card-cat" data-cat="bts">BTS SIO</span></p>
                 <h2><a class="card-lien" href="projet-details.html?id=sio-shop">Sio Shop</a></h2>
                 <p class="card-desc">Application de gestion commerciale pour une concession automobile fictive, avec
                     facturation PDF.</p>
@@ -206,7 +261,14 @@
         </div>
 
         <div class="card card-8" data-id="speedcubing" data-type="bts" data-tech="php,css,javascript,mysql,xampp">
+            <div class="card-vitrine" aria-hidden="true">
+                <picture>
+                    <source srcset="../assets/projets/speedcubing/Accueil.webp" type="image/webp">
+                    <img src="../assets/projets/speedcubing/Accueil.jpg" alt="" width="1000" height="623" loading="lazy">
+                </picture>
+            </div>
             <div class="card-body">
+                <p class="card-meta"><span class="card-cat" data-cat="bts">BTS SIO</span></p>
                 <h2><a class="card-lien" href="projet-details.html?id=speedcubing">Speedcubing</a></h2>
                 <p class="card-desc">Chronomètre et classement en ligne autour du Rubik's Cube, sur le thème d'une
                     association de speedcubing.</p>
@@ -216,7 +278,14 @@
         </div>
 
         <div class="card card-4" data-id="panada-food" data-type="stage" data-tech="html,css,javascript">
+            <div class="card-vitrine" aria-hidden="true">
+                <picture>
+                    <source srcset="../assets/projets/panada_food/Accueil.webp" type="image/webp">
+                    <img src="../assets/projets/panada_food/Accueil.jpg" alt="" width="1000" height="2800" loading="lazy">
+                </picture>
+            </div>
             <div class="card-body">
+                <p class="card-meta"><span class="card-cat" data-cat="stage">Stage</span></p>
                 <h2><a class="card-lien" href="projet-details.html?id=panada-food">Panada Food</a></h2>
                 <p class="card-desc">Site vitrine d'un restaurant, développé en binôme lors du stage de 6 semaines en deuxième année
                     de BTS SIO.</p>
@@ -226,7 +295,14 @@
         </div>
 
         <div class="card card-9" data-id="meteo" data-type="bts" data-tech="html,css,javascript">
+            <div class="card-vitrine card-vitrine-tel" aria-hidden="true">
+                <picture>
+                    <source srcset="../assets/projets/meteo/Meteo.webp" type="image/webp">
+                    <img src="../assets/projets/meteo/Meteo.jpg" alt="" width="580" height="846" loading="lazy">
+                </picture>
+            </div>
             <div class="card-body">
+                <p class="card-meta"><span class="card-cat" data-cat="bts">BTS SIO</span></p>
                 <h2><a class="card-lien" href="projet-details.html?id=meteo">Application météo</a></h2>
                 <p class="card-desc">Application web affichant la météo en temps réel via l'API OpenWeather.</p>
                 <div class="card-tags"><span class="tag-html">HTML</span><span class="tag-css">CSS</span><span
@@ -235,7 +311,14 @@
         </div>
 
         <div class="card card-10" data-id="generateur-mdp" data-type="bts" data-tech="html,css,javascript">
+            <div class="card-vitrine" aria-hidden="true">
+                <picture>
+                    <source srcset="../assets/projets/generateur_mdp/Generateur_mdp.webp" type="image/webp">
+                    <img src="../assets/projets/generateur_mdp/Generateur_mdp.png" alt="" width="626" height="365" loading="lazy">
+                </picture>
+            </div>
             <div class="card-body">
+                <p class="card-meta"><span class="card-cat" data-cat="bts">BTS SIO</span></p>
                 <h2><a class="card-lien" href="projet-details.html?id=generateur-mdp">Générateur de mots de passe</a></h2>
                 <p class="card-desc">Outil de génération de mots de passe sécurisés avec critères personnalisables.</p>
                 <div class="card-tags"><span class="tag-html">HTML</span><span class="tag-css">CSS</span><span
@@ -244,7 +327,14 @@
         </div>
 
         <div class="card card-11" data-id="mairie-cauffry" data-type="stage" data-tech="canva">
+            <div class="card-vitrine" aria-hidden="true">
+                <picture>
+                    <source srcset="../assets/projets/mairie_de_cauffry/Visuel_site.webp" type="image/webp">
+                    <img src="../assets/projets/mairie_de_cauffry/Visuel_site.jpg" alt="" width="1000" height="497" loading="lazy">
+                </picture>
+            </div>
             <div class="card-body">
+                <p class="card-meta"><span class="card-cat" data-cat="stage">Stage</span></p>
                 <h2><a class="card-lien" href="projet-details.html?id=mairie-cauffry">Mairie de Cauffry</a></h2>
                 <p class="card-desc">Stage de première année à la mairie de Cauffry : contenu et arborescence du
                     nouveau site de la commune, sur la plateforme mutualisée de l'Adico, son prestataire.</p>

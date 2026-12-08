@@ -81,52 +81,62 @@
 /* ===== Couleur des filtres ===== */
 /* Les technos sont dans technos.css, ne restent ici que les catégories, sans logo dont dériver une couleur */
 /* Couleur de l'institution quand il y en a une, sinon une teinte libre pour rester distincte */
-.filtre-btn[data-filtre="entreprise"] {
+.filtre-btn[data-filtre="entreprise"],
+.card-cat[data-cat="entreprise"] {
     --tech-brut: #009aff;
     --tech-libelle: rgb(0, 108, 180);
 }
 
-.filtre-btn[data-filtre="bachelor"] {
+.filtre-btn[data-filtre="bachelor"],
+.card-cat[data-cat="bachelor"] {
     --tech-brut: #e10098;
     --tech-libelle: rgb(188, 0, 127);
 }
 
-.filtre-btn[data-filtre="bts"] {
+.filtre-btn[data-filtre="bts"],
+.card-cat[data-cat="bts"] {
     --tech-brut: #f34141;
     --tech-libelle: rgb(205, 13, 13);
 }
 
-.filtre-btn[data-filtre="stage"] {
+.filtre-btn[data-filtre="stage"],
+.card-cat[data-cat="stage"] {
     --tech-brut: #0f9d58;
     --tech-libelle: rgb(11, 119, 67);
 }
 
-.filtre-btn[data-filtre="perso"] {
+.filtre-btn[data-filtre="perso"],
+.card-cat[data-cat="perso"] {
     --tech-brut: #7c3aed;
     --tech-libelle: rgb(121, 54, 237);
 }
 
-.dark-theme .filtre-btn[data-filtre="entreprise"] {
+.dark-theme .filtre-btn[data-filtre="entreprise"],
+.dark-theme .card-cat[data-cat="entreprise"] {
     --tech-brut: #009aff;
     --tech-libelle: rgb(0, 154, 255);
 }
 
-.dark-theme .filtre-btn[data-filtre="bachelor"] {
+.dark-theme .filtre-btn[data-filtre="bachelor"],
+.dark-theme .card-cat[data-cat="bachelor"] {
     --tech-brut: #e10098;
     --tech-libelle: rgb(248, 0, 167);
 }
 
-.dark-theme .filtre-btn[data-filtre="bts"] {
+.dark-theme .filtre-btn[data-filtre="bts"],
+.dark-theme .card-cat[data-cat="bts"] {
     --tech-brut: #f34141;
     --tech-libelle: rgb(243, 73, 73);
 }
 
-.dark-theme .filtre-btn[data-filtre="stage"] {
+.dark-theme .filtre-btn[data-filtre="stage"],
+.dark-theme .card-cat[data-cat="stage"] {
     --tech-brut: #0f9d58;
     --tech-libelle: rgb(15, 158, 88);
 }
 
-.dark-theme .filtre-btn[data-filtre="perso"] {
+.dark-theme .filtre-btn[data-filtre="perso"],
+.dark-theme .card-cat[data-cat="perso"] {
     --tech-brut: #7c3aed;
     --tech-libelle: rgb(154, 104, 241);
 }
@@ -169,6 +179,7 @@
     display: flex;
     flex-direction: column;
     flex: 1;
+    text-align: left;
 }
 
 .card-body h2 {
@@ -197,7 +208,7 @@
 .card-tags {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 0.4rem;
     margin-top: 0.8rem;
 }
@@ -213,10 +224,66 @@
     font-weight: 600;
 }
 
+/* ===== Vitrine des cartes ===== */
+/* Capture posée sur le dégradé du projet, le même que le bandeau de sa fiche */
+.card-vitrine {
+    padding: 1rem 1rem 0;
+    background: var(--vitrine, linear-gradient(135deg, var(--card-accent, var(--primary-color)), var(--primary-dark)));
+}
+
+.card-vitrine img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 6px 6px 0 0;
+    box-shadow: 0 -4px 24px rgb(0 0 0 / 0.25);
+}
+
+/* Écran de téléphone : en entier plutôt que rogné à sa barre d'état */
+.card-vitrine-tel img {
+    object-fit: contain;
+    object-position: bottom;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Travail en entreprise : pas de capture, le code et les écrans sont confidentiels */
+.card-vitrine-vide i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    font-size: 3rem;
+    color: rgb(255 255 255 / 0.85);
+}
+
+.card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    font-size: var(--texte-xs);
+}
+
+/* Même dosage que les filtres de catégorie, dont elle reprend les jetons */
+.card-cat {
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--tech-libelle, var(--text-color));
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--tech-brut, transparent) 15%, transparent);
+    color: var(--tech-libelle, var(--text-color));
+    font-weight: 700;
+}
+
 /* Badge de statut : en cours, en production... */
 .card .badge-statut {
     display: inline-block;
-    margin-bottom: 0.6rem;
     padding: 0.25rem 0.7rem;
     background: color-mix(in srgb, var(--card-accent, var(--primary-color)) 15%, transparent);
     border: 1px solid color-mix(in srgb, var(--card-accent, var(--primary-color)) 40%, transparent);
@@ -341,4 +408,61 @@
     .card-body .card-desc {
         font-size: var(--texte-md);
     }
+}
+
+/* Dégradé de vitrine : à garder en accord avec heroColors de projet-details.js */
+.card[data-id="pendu"] {
+    --vitrine: linear-gradient(135deg, #b71c1c, #7f0000);
+}
+
+.card[data-id="france-mobilier"] {
+    --vitrine: linear-gradient(135deg, #e91e63, #880e4f);
+}
+
+.card[data-id="sio-shop"] {
+    --vitrine: linear-gradient(135deg, #607d8b, #37474f);
+}
+
+.card[data-id="speedcubing"] {
+    --vitrine: linear-gradient(135deg, #e64a19, #bf360c);
+}
+
+.card[data-id="meteo"] {
+    --vitrine: linear-gradient(135deg, #4a148c, #2a0054);
+}
+
+.card[data-id="generateur-mdp"] {
+    --vitrine: linear-gradient(135deg, #e062a1, #a8487b);
+}
+
+.card[data-id="mairie-cauffry"] {
+    --vitrine: linear-gradient(135deg, #1a5276, #b58412);
+}
+
+.card[data-id="panada-food"] {
+    --vitrine: linear-gradient(135deg, #ff6600, #cc4400);
+}
+
+.card[data-id="yabt"] {
+    --vitrine: linear-gradient(135deg, #FDC800 0%, #E95F3F 12%, #E3312D 37%, #CF07FF 68%, #0409AA 100%);
+}
+
+.card[data-id="entreprise"] {
+    --vitrine: linear-gradient(135deg, #009aff 0%, #0070d4 35%, #004f99 100%);
+}
+
+.card[data-id="grimoire-recettes"] {
+    --vitrine: linear-gradient(135deg, #c2703e, #6b7c3e);
+}
+
+.card[data-id="flouflix"] {
+    --vitrine: linear-gradient(135deg, #e80000, #008700);
+}
+
+.card[data-id="limite-limite"] {
+    --vitrine: linear-gradient(135deg, #4f5b93, #2c3361);
+}
+
+.card[data-id="keep-eat"] {
+    --vitrine: linear-gradient(135deg, #4f7d3e, #9a5c17);
 }

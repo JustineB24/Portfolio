@@ -219,7 +219,10 @@ const projets = {
             {src: "../assets/projets/sio_shop/AjoutEmploye.png", legende: "Création d'un employé"}
         ],
         description: "Application de gestion commerciale développée dans Visual Studio sous Windows Forms pour une concession automobile fictive, sujet d'un projet de BTS. Ce projet propose une interface permettant aux employés de gérer les clients, les véhicules en stock et les ventes. L'application intègre une connexion par identifiant, avec des droits différents pour l'administrateur et les employés, une liaison directe avec une base de données SQL, ainsi qu'un module de création de factures au format PDF. Les utilisateurs peuvent rechercher, ajouter et modifier clients et produits, saisir des ventes avec calcul automatique du prix TTC, et suivre l'évolution des stocks en temps réel. La structure suit les principes de la programmation orientée objet.",
-        technologies: ["WinForms", "C#", "MySQL", "XAMPP", "Visual Studio"]
+        technologies: ["WinForms", "C#", "MySQL", "XAMPP", "Visual Studio"],
+        liens: [
+            {libelle: "Dépôt GitHub", url: "https://github.com/JustineB24/sio-shop"}
+        ]
     },
     "speedcubing": {
         titre: "Speedcubing",
@@ -232,7 +235,10 @@ const projets = {
             {src: "../assets/projets/speedcubing/Connexion.jpg", legende: "Connexion"}
         ],
         description: "Site sur le thème d'une association de speedcubing, réalisé comme projet de BTS. Il permet aux passionnés de Rubik's Cube de s'entraîner en ligne, d'enregistrer leurs temps et de comparer leurs performances avec celles des autres. Il intègre un chronomètre interactif, une base de données des meilleurs temps et une section dédiée à la résolution d'un Rubik's Cube 3x3.",
-        technologies: ["PHP", "CSS", "JavaScript", "MySQL", "XAMPP"]
+        technologies: ["PHP", "CSS", "JavaScript", "MySQL", "XAMPP"],
+        liens: [
+            {libelle: "Dépôt GitHub", url: "https://github.com/JustineB24/speedcubing"}
+        ]
     },
     "meteo": {
         titre: "Application météo",

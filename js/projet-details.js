@@ -59,7 +59,7 @@ const projets = {
         // Pas de capture : le code et les données appartiennent à l'entreprise et à ses clients
         images: [],
         description: "Ces projets ont été réalisés chez Litesoft, une société de services qui développe des applications sur mesure, pour ses clients comme pour ses propres équipes. Ils restent anonymes ici : leur code appartient à l'entreprise ou à ses clients. Je travaille par tickets, que le chef de projet me transmet après avoir vu le besoin avec le client, et je les suis souvent du script SQL jusqu'à l'interface. J'utilise Claude Code au quotidien, en relisant chaque proposition.",
-        technologies: ["PHP", "JavaScript", "PostgreSQL", "jQuery", "Tailwind CSS", "DataTables", "React", "Node.js", "Socket.io", "GitLab", "MAMP", "pgAdmin", "Odoo", "Asana", "Playwright", "Vitest", "Claude Code"],
+        technologies: ["PHP", "JavaScript", "TypeScript", "PostgreSQL", "jQuery", "Tailwind CSS", "DataTables", "React", "Next.js", "SvelteKit", "Node.js", "Socket.io", "GitLab", "MAMP", "pgAdmin", "Odoo", "Asana", "Playwright", "Vitest", "Claude Code"],
         liens: [
             {libelle: "Litesoft", url: "https://www.litesoft.fr/"},
             {libelle: "Claude Code", url: "https://claude.com/product/claude-code"}
@@ -466,7 +466,10 @@ if (!projetId || !projets[projetId]) {
         "pgAdmin": "Administration de PostgreSQL",
         "Asana": "Gestion de projets",
         "Odoo": "ERP et CRM open source",
-        "Looping": "Modélisation de bases de données"
+        "Looping": "Modélisation de bases de données",
+        "TypeScript": "JavaScript typé",
+        "Next.js": "Framework React avec rendu serveur",
+        "SvelteKit": "Framework web pour Svelte"
     };
 
     const techList = document.getElementById("projet-technologies");
@@ -488,6 +491,7 @@ if (!projetId || !projets[projetId]) {
             "c#": "c-sharp",
             "node.js": "nodejs",
             "socket.io": "socket-io",
+            "next.js": "nextjs",
             "tailwind css": "tailwind", "react native": "react", "expo": "expo",
             "github actions": "github-actions",
             "claude code": "claude-code",
@@ -542,7 +546,10 @@ if (!projetId || !projets[projetId]) {
             "pgadmin": "tag-pgadmin",
             "asana": "tag-asana",
             "odoo": "tag-odoo",
-            "looping": "tag-looping"
+            "looping": "tag-looping",
+            "typescript": "tag-typescript",
+            "next.js": "tag-nextjs",
+            "sveltekit": "tag-sveltekit"
         };
         const tagClass = tagClasses[tech.toLowerCase()];
         if (tagClass) li.classList.add(tagClass);

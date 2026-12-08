@@ -72,6 +72,15 @@
     outline-color: var(--ecran-texte);
 }
 
+/* Le contour rouge disparaît sur le header rouge et sur le footer sombre du thème clair */
+body > header :focus-visible {
+    outline-color: var(--header-text-color);
+}
+
+footer :focus-visible {
+    outline-color: var(--button-text-color);
+}
+
 /* ===== Variables : thème sombre ===== */
 .dark-theme {
     --background-color: #121212;

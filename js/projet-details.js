@@ -137,7 +137,7 @@ const projets = {
             {src: "../assets/projets/grimoire_recettes/Fiche_sombre.png", legende: "Fiche recette en thème sombre"},
             {src: "../assets/projets/grimoire_recettes/Maquette.png", legende: "Maquette de départ, dessinée sur tablette"}
         ],
-        description: "Projet personnel réalisé dans le but de tester les capacités des intelligences artificielles en développement. Le point de départ : une simple idée de carnet de recettes numérique et une maquette rapide dessinée sur tablette, la dernière image de la galerie. Le cahier des charges a été rédigé avec Gemini (Google), puis l'intégralité du code a été générée par Claude Code (Anthropic). Le résultat est une application web complète (PWA installable comme une appli sur téléphone et utilisable hors ligne) avec recherche en temps réel, calculateur de portions, timer intégré, mode sombre et liste de courses, le tout en HTML, CSS et JavaScript vanilla, sans aucune ligne de code écrite manuellement.",
+        description: "Projet personnel réalisé dans le but de tester les capacités des intelligences artificielles en développement. Le point de départ : une simple idée de carnet de recettes numérique et une maquette rapide dessinée sur tablette, la dernière image de la galerie. Le cahier des charges a été rédigé avec Gemini (Google), puis l'intégralité du code a été générée par Claude Code (Anthropic). Le résultat est une application web complète (PWA installable comme une appli sur téléphone et utilisable hors ligne) avec recherche en temps réel, calculateur de portions, minuteur intégré, mode sombre et liste de courses, le tout en HTML, CSS et JavaScript vanilla, sans aucune ligne de code écrite manuellement.",
         technologies: ["HTML", "CSS", "JavaScript", "Claude Code"],
         liens: [
             {libelle: "Gemini", url: "https://gemini.google.com/"},
@@ -164,8 +164,8 @@ const projets = {
             {libelle: "Hébergeur OVH", url: "https://www.ovhcloud.com/fr/"}
         ],
         etudeDeCas: {
-            contexte: "Ni maquette ni cahier des charges au départ, et un maître de stage présent de 11h à 14h avec de longs délais de réponse. Les informations comme les décisions ont donc dû être cherchées auprès du gérant, puis assumées sans validation immédiate.",
-            reflexion: "Six semaines ne suffisaient pas pour finir le site vitrine et mener à bout la version PHP avec commande en ligne. On a tranché pour le site : un site complet valait mieux qu'une vitrine bâclée doublée d'un prototype à moitié fait, même si ça laissait la demande du gérant en suspens.",
+            contexte: "Ni maquette ni cahier des charges au départ, et un maître de stage présent de 11 h à 14 h avec de longs délais de réponse. Les informations comme les décisions ont donc dû être cherchées auprès du gérant, puis assumées sans validation immédiate.",
+            reflexion: "Six semaines ne suffisaient pas pour finir le site vitrine et mener à bien la version PHP avec commande en ligne. On a tranché pour le site : un site complet valait mieux qu'une vitrine bâclée doublée d'un prototype à moitié fait, même si ça laissait la demande du gérant en suspens.",
             defis: [
                 "Se coordonner en binôme, en partie en télétravail, pour se répartir les tâches efficacement",
                 "Assurer la conformité légale du site : mentions légales, crédits photographiques, respect du RGPD"
@@ -181,7 +181,7 @@ const projets = {
             {src: "../assets/projets/pendu/Mots.jpg", legende: "Gestion de la liste des mots"},
             {src: "../assets/projets/pendu/Scores.jpg", legende: "Tableau des scores"}
         ],
-        description: "Application mobile développée dans Visual Studio avec MAUI et XAML, recréant le célèbre jeu du pendu. L'utilisateur doit deviner un mot choisi aléatoirement, en proposant des lettres une par une. Chaque mauvaise réponse révèle progressivement une image du pendu. Le menu principal permet de jouer, de gérer la liste des mots à deviner, de consulter les meilleurs scores ou de quitter l'application. Les mots et les scores sont stockés localement, permettant une gestion dynamique des parties et une personnalisation du jeu. L'interface est responsive et s'adapte parfaitement aux différents formats mobiles.",
+        description: "Application mobile développée dans Visual Studio avec MAUI et XAML, recréant le célèbre jeu du pendu. L'utilisateur doit deviner un mot choisi aléatoirement, en proposant des lettres une par une. Chaque mauvaise réponse révèle progressivement une image du pendu. Le menu principal permet de jouer, de gérer la liste des mots à deviner, de consulter les meilleurs scores ou de quitter l'application. Les mots et les scores sont stockés localement, permettant une gestion dynamique des parties et une personnalisation du jeu. L'interface s'adapte aux différentes tailles d'écran.",
         technologies: ["C#", "XAML", "MAUI", "Visual Studio"]
     },
     "france-mobilier": {
@@ -194,7 +194,7 @@ const projets = {
             {src: "../assets/projets/france_mobilier/AjoutProduit.png", legende: "Ajout d'un produit"},
             {src: "../assets/projets/france_mobilier/AjoutMagasin.png", legende: "Ajout d'un magasin"}
         ],
-        description: "Site e-commerce développé pour France Mobilier, une société de mobilier d'intérieur fictive servant de support à un sujet de BTS. Conçu selon l'architecture MVC, il propose une page d'accueil présentant l'entreprise, un module de recherche de meubles par catégorie, ainsi qu'une page listant l'ensemble des magasins physiques. Le projet utilise une base de données pour gérer dynamiquement les meubles et les points de vente. Un panneau d'administration est également prévu pour permettre la modification des produits et des magasins. L'interface est pensée pour être claire et facilement maintenable.",
+        description: "Site e-commerce développé pour France Mobilier, une société de mobilier d'intérieur fictive servant de support à un sujet de BTS. Conçu selon l'architecture MVC, il propose une page d'accueil présentant l'entreprise, un module de recherche de meubles par catégorie, ainsi qu'une page listant l'ensemble des magasins physiques. Le projet utilise une base de données pour gérer dynamiquement les meubles et les points de vente. Un panneau d'administration est également prévu pour permettre la modification des produits et des magasins.",
         technologies: ["HTML", "CSS", "PHP", "MySQL", "XAMPP"]
     },
     "sio-shop": {
@@ -218,7 +218,7 @@ const projets = {
             {src: "../assets/projets/sio_shop/Employe.png", legende: "Fiche employé"},
             {src: "../assets/projets/sio_shop/AjoutEmploye.png", legende: "Création d'un employé"}
         ],
-        description: "Application de gestion commerciale développée dans Visual Studio sous Windows Forms pour une concession automobile fictive, sujet d'un projet de BTS. Ce projet propose une interface permettant aux employés de gérer les clients, les véhicules en stock et les ventes. L'application intègre une connexion par identifiant, avec des droits différents pour l'administrateur et les employés, une liaison directe avec une base de données SQL, ainsi qu'un module de création de factures au format PDF. Les utilisateurs peuvent rechercher, ajouter et modifier clients et produits, saisir des ventes avec calcul automatique du prix TTC, et suivre l'évolution des stocks en temps réel. La structure suit les principes de la programmation orientée objet, en assurant une navigation fluide et professionnelle entre les différentes fonctionnalités.",
+        description: "Application de gestion commerciale développée dans Visual Studio sous Windows Forms pour une concession automobile fictive, sujet d'un projet de BTS. Ce projet propose une interface permettant aux employés de gérer les clients, les véhicules en stock et les ventes. L'application intègre une connexion par identifiant, avec des droits différents pour l'administrateur et les employés, une liaison directe avec une base de données SQL, ainsi qu'un module de création de factures au format PDF. Les utilisateurs peuvent rechercher, ajouter et modifier clients et produits, saisir des ventes avec calcul automatique du prix TTC, et suivre l'évolution des stocks en temps réel. La structure suit les principes de la programmation orientée objet.",
         technologies: ["WinForms", "C#", "MySQL", "XAMPP", "Visual Studio"]
     },
     "speedcubing": {
@@ -238,7 +238,7 @@ const projets = {
         titre: "Application météo",
         date: "Septembre et octobre 2024",
         images: [{src: "../assets/projets/meteo/Meteo.jpg", legende: "Météo en temps réel d'une ville, ici Amiens"}],
-        description: "Application web développée pour afficher en temps réel les conditions météorologiques d'une ville choisie par l'utilisateur. En utilisant l'API OpenWeather, ce projet permet de consulter la température actuelle, l'humidité ainsi qu'une description du temps (ensoleillé, nuageux, etc.). L'interface propose une zone de recherche, un affichage centralisé des données principales, et un design épuré avec fond personnalisé. Le JavaScript assure la récupération dynamique des données météo et la mise à jour instantanée de l'affichage après chaque recherche.",
+        description: "Application web développée pour afficher en temps réel les conditions météorologiques d'une ville choisie par l'utilisateur. En utilisant l'API OpenWeather, ce projet permet de consulter la température actuelle, l'humidité ainsi qu'une description du temps (ensoleillé, nuageux, etc.). L'interface propose une zone de recherche, un affichage centralisé des données principales, et un fond personnalisé. Le JavaScript assure la récupération dynamique des données météo et la mise à jour instantanée de l'affichage après chaque recherche.",
         liens: [
             {libelle: "API OpenWeather", url: "https://openweathermap.org/api"}
         ],
@@ -248,7 +248,7 @@ const projets = {
         titre: "Générateur de mots de passe",
         date: "Septembre 2024",
         images: [{src: "../assets/projets/generateur_mdp/Generateur_mdp.png", legende: "Longueur réglable et copie en un clic"}],
-        description: "Outil conçu pour aider les utilisateurs à générer des mots de passe sécurisés en quelques clics. Ce générateur permet de créer des mots de passe aléatoires respectant des critères de sécurité stricts : majuscules, minuscules, chiffres et caractères spéciaux. Il intègre une interface interactive, incluant un slider pour définir la longueur du mot de passe (de 8 à 16 caractères), ainsi que des boutons pour copier rapidement le résultat.",
+        description: "Outil conçu pour aider les utilisateurs à générer des mots de passe sécurisés en quelques clics. Ce générateur permet de créer des mots de passe aléatoires selon les critères choisis : majuscules, minuscules, chiffres et caractères spéciaux. Il intègre une interface interactive, incluant un curseur pour définir la longueur du mot de passe (de 8 à 16 caractères), ainsi que des boutons pour copier rapidement le résultat.",
         technologies: ["HTML", "CSS", "JavaScript"]
     },
     "mairie-cauffry": {
@@ -263,7 +263,7 @@ const projets = {
             {src: "../assets/projets/mairie_de_cauffry/Prototypes_logo_1.png", legende: "Prototypes de logo réalisés sur Canva, autour du bâtiment et de la commune"},
             {src: "../assets/projets/mairie_de_cauffry/Prototypes_logo_2.png", legende: "Six autres pistes de logo sur Canva, du trait à l'aplat de couleur"}
         ],
-        description: "Stage de 4 semaines en première année de BTS SIO, à la mairie de Cauffry, pour le nouveau site de la commune. Le site lui-même est un produit de l'Adico (Association pour le développement et l'innovation numérique des collectivités), le prestataire de la commune, bâti sur leur plateforme mutualisée : je n'en ai pas écrit le code. Mon travail portait sur le contenu et la structure, après un premier prototype du site en HTML et CSS monté sur VS Code. L'ancien site étant devenu indisponible, j'ai récupéré ses pages via la Wayback Machine, rempli le recueil de besoins, conçu l'arborescence des rubriques, puis préparé les documents et les ai déposés sur Adicloud en les structurant pour qu'ils s'affichent correctement. En parallèle, j'ai sauvegardé les mails de la maire vers un disque dur externe et proposé à la commune des prototypes de logo réalisés sur Canva.",
+        description: "Stage de 4 semaines en première année de BTS SIO, à la mairie de Cauffry, pour le nouveau site de la commune. Le site lui-même est un produit de l'Adico (Association pour le développement et l'innovation numérique des collectivités), le prestataire de la commune, bâti sur leur plateforme mutualisée : je n'en ai pas écrit le code. Mon travail portait sur le contenu et la structure, après un premier prototype du site en HTML et CSS monté sur VS Code. L'ancien site étant devenu indisponible, j'ai récupéré ses pages via la Wayback Machine, rempli le recueil de besoins, conçu l'arborescence des rubriques, puis préparé et déposé les documents sur Adicloud, en les structurant pour qu'ils s'affichent correctement. En parallèle, j'ai sauvegardé les mails de la maire vers un disque dur externe et proposé à la commune des prototypes de logo réalisés sur Canva.",
         technologies: ["Canva", "VS Code"],
         liens: [
             {libelle: "Voir le projet en ligne", url: "https://mairiecauffry.fr/"},

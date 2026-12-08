@@ -440,6 +440,8 @@ main hr {
 body.dark-theme .comp-expo img,
 body.dark-theme .comp-express img,
 body.dark-theme .comp-github img,
-body.dark-theme .comp-socketio img {
+body.dark-theme .comp-nextjs img,
+body.dark-theme .comp-socketio img,
+body.dark-theme .comp-sql img {
     filter: invert(1);
 }

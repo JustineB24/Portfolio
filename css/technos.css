@@ -67,6 +67,38 @@
     --tech-filet: rgb(97, 129, 182);
 }
 
+.comp-typescript,
+.card-tags .tag-typescript,
+#projet-technologies .tag-typescript {
+    --tech-brut: rgb(49, 120, 198);
+    --tech-libelle: rgb(38, 94, 155);
+    --tech-filet: rgb(49, 120, 198);
+}
+
+.comp-sql,
+.card-tags .tag-sql,
+#projet-technologies .tag-sql {
+    --tech-brut: rgb(22, 22, 20);
+    --tech-libelle: rgb(22, 22, 20);
+    --tech-filet: rgb(22, 22, 20);
+}
+
+.comp-nextjs,
+.card-tags .tag-nextjs,
+#projet-technologies .tag-nextjs {
+    --tech-brut: rgb(22, 22, 20);
+    --tech-libelle: rgb(22, 22, 20);
+    --tech-filet: rgb(22, 22, 20);
+}
+
+.comp-sveltekit,
+.card-tags .tag-sveltekit,
+#projet-technologies .tag-sveltekit {
+    --tech-brut: rgb(255, 62, 0);
+    --tech-libelle: rgb(173, 42, 0);
+    --tech-filet: rgb(247, 60, 0);
+}
+
 .comp-nodejs,
 .filtre-btn[data-filtre="nodejs"],
 .card-tags .tag-nodejs,
@@ -427,6 +459,38 @@
     --tech-brut: rgb(97, 129, 182);
     --tech-libelle: rgb(131, 156, 198);
     --tech-filet: rgb(97, 129, 182);
+}
+
+.dark-theme .comp-typescript,
+.dark-theme .card-tags .tag-typescript,
+.dark-theme #projet-technologies .tag-typescript {
+    --tech-brut: rgb(49, 120, 198);
+    --tech-libelle: rgb(103, 158, 217);
+    --tech-filet: rgb(49, 120, 198);
+}
+
+.dark-theme .comp-sql,
+.dark-theme .card-tags .tag-sql,
+.dark-theme #projet-technologies .tag-sql {
+    --tech-brut: rgb(201, 201, 201);
+    --tech-libelle: rgb(201, 201, 201);
+    --tech-filet: rgb(201, 201, 201);
+}
+
+.dark-theme .comp-nextjs,
+.dark-theme .card-tags .tag-nextjs,
+.dark-theme #projet-technologies .tag-nextjs {
+    --tech-brut: rgb(201, 201, 201);
+    --tech-libelle: rgb(201, 201, 201);
+    --tech-filet: rgb(201, 201, 201);
+}
+
+.dark-theme .comp-sveltekit,
+.dark-theme .card-tags .tag-sveltekit,
+.dark-theme #projet-technologies .tag-sveltekit {
+    --tech-brut: rgb(255, 62, 0);
+    --tech-libelle: rgb(255, 104, 56);
+    --tech-filet: rgb(255, 62, 0);
 }
 
 .dark-theme .comp-nodejs,

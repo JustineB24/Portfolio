@@ -41,10 +41,6 @@ main hr {
     text-align: left;
 }
 
-.bloc-competences .section-eyebrow:not(:first-child) {
-    margin-top: 2.75rem;
-}
-
 /* Padding horizontal à 0 : celui de p décale le texte dès qu'il est aligné à gauche */
 .bloc-intro {
     max-width: 68ch;
@@ -85,7 +81,8 @@ main hr {
     padding: 1rem 1.1rem;
     background: var(--card-background);
     border-radius: var(--radius-lg);
-    border-left: 3px solid var(--tech-filet, var(--primary-color));
+    /* Couleur de la marque en barre sous la carte, en ombre intérieure pour ne pas décaler le contenu */
+    box-shadow: inset 0 -3px 0 var(--tech-filet, var(--primary-color));
 }
 
 .tech-logo {
@@ -139,7 +136,8 @@ main hr {
     background: var(--card-background);
     border-radius: var(--radius-md);
     /* Les classes .comp-* des <li> fournissent --tech-filet */
-    border-left: 3px solid var(--tech-filet, var(--primary-color));
+    /* Couleur de la marque en barre sous la carte, en ombre intérieure pour ne pas décaler le contenu */
+    box-shadow: inset 0 -3px 0 var(--tech-filet, var(--primary-color));
 }
 
 .outil-logo {

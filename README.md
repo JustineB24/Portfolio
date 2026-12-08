@@ -42,7 +42,7 @@ Quatorze projets, chacun avec sa fiche détaillée (contexte, réflexion, défis
 
 | Projet                               | En bref                                                |
 |--------------------------------------|--------------------------------------------------------|
-| 🦎 **Gecko**                         | ERP en production chez Litesoft, que je fais évoluer   |
+| 🏢 **Développement en entreprise**   | ERP, gestion de projet et intranet, chez Litesoft      |
 | 🎵 **YABT (Yet Another Blind Test)** | Blind test musical multijoueur en temps réel, à quatre |
 | 🍔 **Panada Food**                   | Site vitrine d'un restaurant, réalisé en stage de BTS  |
 | 📖 **Le Grimoire des Recettes**      | Carnet de recettes familial, PWA en réseau local       |

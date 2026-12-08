@@ -740,16 +740,29 @@ if (!projetId || !projets[projetId]) {
         btnNext.setAttribute("aria-label", "Image suivante");
         btnNext.innerHTML = '<i class="fas fa-chevron-right"></i>';
 
-        const dotsContainer = document.createElement("div");
-        dotsContainer.classList.add("carrousel-dots");
-
-        images.forEach((_, index) => {
-            const dot = document.createElement("button");
-            dot.classList.add("carrousel-dot");
-            if (index === 0) dot.classList.add("active");
-            dot.setAttribute("aria-label", "Image " + (index + 1));
-            dotsContainer.appendChild(dot);
-        });
+        // Trois vignettes sous la grande image : les suivantes, la dernière annonce le reste
+        const vignettes = document.createElement("div");
+        vignettes.classList.add("carrousel-vignettes");
+        const nbVignettes = Math.min(3, images.length - 1);
+        const boutonsVignette = [];
+        for (let k = 0; k < nbVignettes; k++) {
+            const bouton = document.createElement("button");
+            bouton.type = "button";
+            bouton.classList.add("carrousel-vignette");
+            const picture = document.createElement("picture");
+            const source = document.createElement("source");
+            source.type = "image/webp";
+            const img = document.createElement("img");
+            img.alt = "";
+            img.loading = "lazy";
+            img.width = 1200;
+            img.height = 800;
+            picture.appendChild(source);
+            picture.appendChild(img);
+            bouton.appendChild(picture);
+            vignettes.appendChild(bouton);
+            boutonsVignette.push(bouton);
+        }
 
         const counter = document.createElement("div");
         counter.classList.add("carrousel-counter");
@@ -776,14 +789,38 @@ if (!projetId || !projets[projetId]) {
         carrousel.appendChild(btnPrev);
         carrousel.appendChild(track);
         carrousel.appendChild(btnNext);
-        carrousel.appendChild(dotsContainer);
         carrousel.appendChild(counter);
+        carrousel.appendChild(vignettes);
         imagesContainer.appendChild(carrousel);
 
         // Logique du carrousel
         let diapoCourante = 0;
         const slides = track.querySelectorAll(".carrousel-slide");
-        const dots = dotsContainer.querySelectorAll(".carrousel-dot");
+        // Au-delà de quatre images, la troisième vignette ouvre la suite en plein écran
+        const avecReste = images.length > 4;
+
+        function indexVignette(k) {
+            return (diapoCourante + k + 1) % images.length;
+        }
+
+        function remplirVignettes() {
+            boutonsVignette.forEach((bouton, k) => {
+                const index = indexVignette(k);
+                const img = bouton.querySelector("img");
+                img.src = images[index].src;
+                bouton.querySelector("source").srcset = images[index].src.replace(/\.(png|jpg|jpeg|PNG|JPG)$/i, ".webp");
+                const texte = texteAlternatif(images[index], index);
+                const reste = images.length - 3;
+                if (avecReste && k === 2) {
+                    bouton.dataset.reste = "+" + reste;
+                    bouton.setAttribute("aria-label", "Voir les " + reste + " images suivantes en plein écran, à partir de : " + texte);
+                } else {
+                    bouton.setAttribute("aria-label", "Afficher : " + texte);
+                }
+            });
+        }
+
+        remplirVignettes();
 
         function boutonDeSlide(slide) {
             return slide.closest(".carrousel-slide-btn");
@@ -791,7 +828,6 @@ if (!projetId || !projets[projetId]) {
 
         function allerASlide(index) {
             slides[diapoCourante].classList.remove("active");
-            dots[diapoCourante].classList.remove("active");
             const ancienBouton = boutonDeSlide(slides[diapoCourante]);
             if (ancienBouton) {
                 ancienBouton.style.position = "absolute";
@@ -799,13 +835,13 @@ if (!projetId || !projets[projetId]) {
             }
             diapoCourante = (index + slides.length) % slides.length;
             slides[diapoCourante].classList.add("active");
-            dots[diapoCourante].classList.add("active");
             const nouveauBouton = boutonDeSlide(slides[diapoCourante]);
             if (nouveauBouton) {
                 nouveauBouton.style.position = "relative";
                 nouveauBouton.style.visibility = "visible";
             }
             remplirCompteur(counter, diapoCourante);
+            remplirVignettes();
         }
 
         function slideSuivant() {
@@ -816,21 +852,8 @@ if (!projetId || !projets[projetId]) {
             allerASlide(diapoCourante - 1);
         }
 
-        btnNext.addEventListener("click", function () {
-            slideSuivant();
-            relancerAuto();
-        });
-        btnPrev.addEventListener("click", function () {
-            slidePrecedent();
-            relancerAuto();
-        });
-
-        dots.forEach((dot, index) => {
-            dot.addEventListener("click", () => {
-                allerASlide(index);
-                relancerAuto();
-            });
-        });
+        btnNext.addEventListener("click", slideSuivant);
+        btnPrev.addEventListener("click", slidePrecedent);
 
         // Clic sur image → modale plein écran avec navigation
         let indexModale = 0;
@@ -967,34 +990,18 @@ if (!projetId || !projets[projetId]) {
         document.addEventListener("keydown", (e) => {
             if (modaleOuverte) return;
             if (!carrousel.contains(document.activeElement)) return;
-            if (e.key === "ArrowRight") {
-                slideSuivant();
-                relancerAuto();
-            }
-            if (e.key === "ArrowLeft") {
-                slidePrecedent();
-                relancerAuto();
-            }
+            if (e.key === "ArrowRight") slideSuivant();
+            if (e.key === "ArrowLeft") slidePrecedent();
         });
 
-        // Auto-play avec pause au survol. Toujours un seul timer à la fois,
-        // sinon ils s'empilent et le défilement accélère.
-        let intervalleLectureAuto = null;
-
-        function arreterAuto() {
-            clearInterval(intervalleLectureAuto);
-            intervalleLectureAuto = null;
-        }
-
-        function relancerAuto() {
-            arreterAuto();
-            intervalleLectureAuto = setInterval(slideSuivant, 4000);
-        }
-
-        relancerAuto(); // démarrage de l'auto-play
-
-        carrousel.addEventListener("mouseenter", arreterAuto);
-        carrousel.addEventListener("mouseleave", relancerAuto);
+        // Vignettes : la dernière ouvre le plein écran quand il reste des images à voir
+        boutonsVignette.forEach((bouton, k) => {
+            bouton.addEventListener("click", () => {
+                const index = indexVignette(k);
+                if (avecReste && k === 2) ouvrirModale(index);
+                else allerASlide(index);
+            });
+        });
 
     }
 

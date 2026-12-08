@@ -588,55 +588,51 @@
     right: 0.5rem;
 }
 
-/* ===== Puces du carrousel ===== */
-/* Le bouton est la zone cliquable de 24px, la puce visible est dans ::before.
-   flex-wrap car seize puces dépassent la largeur de la colonne sur mobile */
-.carrousel-dots {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0;
+/* ===== Vignettes du carrousel ===== */
+.carrousel-vignettes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
     margin-top: 1rem;
 }
 
-.carrousel-dot {
-    width: 24px;
-    height: 24px;
-    border: none;
-    background: transparent;
-    cursor: pointer;
+.carrousel-vignette {
+    position: relative;
     padding: 0;
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    background: var(--card-background);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+
+.carrousel-vignette:hover {
+    border-color: var(--accent);
+}
+
+/* Captures de formats variés : recadrées par le haut, là où se trouve l'en-tête des écrans */
+.carrousel-vignette img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+}
+
+/* Nombre d'images restantes, sur un voile sombre : texte clair dans les deux thèmes */
+.carrousel-vignette[data-reste]::after {
+    content: attr(data-reste);
+    position: absolute;
+    inset: 0;
     display: grid;
     place-items: center;
-}
-
-.carrousel-dot::before {
-    content: "";
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    border: 2px solid var(--text-color);
-    box-sizing: border-box;
-    transition: background-color 0.3s, border-color 0.3s;
-}
-
-.carrousel-dot:hover::before {
-    border-color: var(--primary-color);
-}
-
-.carrousel-dot.active::before {
-    background-color: var(--primary-color);
-    border-color: var(--primary-color);
-}
-
-/* Rouge éclairci en sombre, le rouge de marque y rend la puce active presque invisible */
-.dark-theme .carrousel-dot.active::before {
-    background-color: var(--primary-on-dark);
-    border-color: var(--primary-on-dark);
-}
-
-.dark-theme .carrousel-dot:hover::before {
-    border-color: var(--primary-on-dark);
+    background: rgb(0 0 0 / 0.6);
+    color: var(--tag-text-on-color);
+    font-family: var(--font-titre);
+    font-size: 1.5rem;
+    font-weight: 800;
 }
 
 /* ===== Modale plein écran ===== */
@@ -828,11 +824,6 @@
         width: 2rem;
         height: 2rem;
         font-size: var(--texte-sm);
-    }
-
-    .carrousel-dot::before {
-        width: 10px;
-        height: 10px;
     }
 
     .carrousel-modale .carrousel-btn {

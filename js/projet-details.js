@@ -31,6 +31,10 @@ const projets = {
             {src: "../assets/projets/yabt/Maquette_en_partie.png", legende: "Maquette d'une partie en cours"},
             {src: "../assets/projets/yabt/Maquette_resultats.png", legende: "Maquette des résultats"},
             {src: "../assets/projets/yabt/Maquette_profil.png", legende: "Maquette du profil"},
+            {src: "../assets/projets/yabt/Tests_backend.png", legende: "Les 391 tests du serveur, avec Jest"},
+            {src: "../assets/projets/yabt/Tests_frontend.png", legende: "Les 143 tests de l'interface, avec Vitest"},
+            {src: "../assets/projets/yabt/Integration_continue.png", legende: "Une exécution de l'intégration continue sur GitHub Actions"},
+            {src: "../assets/projets/yabt/Deploiement.png", legende: "Le déploiement conteneurisé, derrière Traefik"},
             {src: "../assets/projets/yabt/Logo.png", legende: "Logo, réalisé par un camarade en webdesign"},
             {src: "../assets/projets/yabt/Nuancier.png", legende: "Nuancier de l'identité visuelle"}
         ],
@@ -50,7 +54,7 @@ const projets = {
                 "L'intégration continue sur GitHub Actions, à partir du squelette d'un camarade. Un job consommait presque tout le quota mensuel parce qu'une connexion à la base n'était jamais fermée.",
                 "S'organiser à quatre avec Git et Jira, et accepter de réduire la version 1 pour livrer quelque chose qui marche."
             ],
-            resultat: "La version 1 est livrée et une partie se joue de bout en bout depuis fin juin 2026. Elle s'appuie sur 534 tests automatisés, avec Jest côté serveur et Vitest côté interface, et j'ai largement contribué à cette suite aux côtés de l'équipe. Le projet n'a pas été mis en production et continue. Il reste à brancher les blind tests créés sur le moteur de jeu, à rouvrir le quiz, puis à ajouter les autres modes. Les six premiers visuels sont des captures de l'application, les suivants les maquettes. Le projet a été soutenu devant le jury du titre professionnel Concepteur développeur d'applications."
+            resultat: "La version 1 est livrée et une partie se joue de bout en bout depuis fin juin 2026. Elle s'appuie sur 534 tests automatisés, avec Jest côté serveur et Vitest côté interface, et j'ai largement contribué à cette suite aux côtés de l'équipe. Le projet n'a pas été mis en production et continue. Il reste à brancher les blind tests créés sur le moteur de jeu, à rouvrir le quiz, puis à ajouter les autres modes. Les six premiers visuels sont des captures de l'application, puis viennent les maquettes, les tests, l'intégration continue et le déploiement. Le projet a été soutenu devant le jury du titre professionnel Concepteur développeur d'applications."
         }
     },
     "entreprise": {

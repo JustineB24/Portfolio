@@ -45,9 +45,16 @@
     }
 
     // Un seul conteneur, sinon le `gap` flex du h1 s'appliquerait entre chaque mot
+    // Lettres cachées aux lecteurs d'écran, qui liraient sinon le titre lettre par lettre
     const conteneurTitre = document.createElement('span');
     conteneurTitre.classList.add('titre-anime');
+    conteneurTitre.setAttribute('aria-hidden', 'true');
     h1.appendChild(conteneurTitre);
+
+    const titreLu = document.createElement('span');
+    titreLu.classList.add('sr-only');
+    titreLu.textContent = texte;
+    h1.appendChild(titreLu);
 
     const mots = texte.split(' ');
     let index = 0;

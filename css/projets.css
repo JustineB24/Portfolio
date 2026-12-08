@@ -81,64 +81,65 @@
 /* ===== Couleur des filtres ===== */
 /* Les technos sont dans technos.css, ne restent ici que les catégories, sans logo dont dériver une couleur */
 /* Couleur de l'institution quand il y en a une, sinon une teinte libre pour rester distincte */
+/* Libellés calculés sur le fond des cartes, plus défavorable que celui de la page */
 .filtre-btn[data-filtre="entreprise"],
 .card-cat[data-cat="entreprise"] {
     --tech-brut: #009aff;
-    --tech-libelle: rgb(0, 108, 180);
+    --tech-libelle: rgb(0, 97, 162);
 }
 
 .filtre-btn[data-filtre="bachelor"],
 .card-cat[data-cat="bachelor"] {
     --tech-brut: #e10098;
-    --tech-libelle: rgb(188, 0, 127);
+    --tech-libelle: rgb(170, 0, 115);
 }
 
 .filtre-btn[data-filtre="bts"],
 .card-cat[data-cat="bts"] {
     --tech-brut: #f34141;
-    --tech-libelle: rgb(205, 13, 13);
+    --tech-libelle: rgb(186, 12, 12);
 }
 
 .filtre-btn[data-filtre="stage"],
 .card-cat[data-cat="stage"] {
     --tech-brut: #0f9d58;
-    --tech-libelle: rgb(11, 119, 67);
+    --tech-libelle: rgb(10, 107, 60);
 }
 
 .filtre-btn[data-filtre="perso"],
 .card-cat[data-cat="perso"] {
     --tech-brut: #7c3aed;
-    --tech-libelle: rgb(121, 54, 237);
+    --tech-libelle: rgb(107, 33, 235);
 }
 
 .dark-theme .filtre-btn[data-filtre="entreprise"],
 .dark-theme .card-cat[data-cat="entreprise"] {
     --tech-brut: #009aff;
-    --tech-libelle: rgb(0, 154, 255);
+    --tech-libelle: rgb(26, 164, 255);
 }
 
 .dark-theme .filtre-btn[data-filtre="bachelor"],
 .dark-theme .card-cat[data-cat="bachelor"] {
     --tech-brut: #e10098;
-    --tech-libelle: rgb(248, 0, 167);
+    --tech-libelle: rgb(255, 67, 194);
 }
 
 .dark-theme .filtre-btn[data-filtre="bts"],
 .dark-theme .card-cat[data-cat="bts"] {
     --tech-brut: #f34141;
-    --tech-libelle: rgb(243, 73, 73);
+    --tech-libelle: rgb(245, 109, 109);
 }
 
 .dark-theme .filtre-btn[data-filtre="stage"],
 .dark-theme .card-cat[data-cat="stage"] {
     --tech-brut: #0f9d58;
-    --tech-libelle: rgb(15, 158, 88);
+    --tech-libelle: rgb(17, 179, 100);
 }
 
 .dark-theme .filtre-btn[data-filtre="perso"],
 .dark-theme .card-cat[data-cat="perso"] {
     --tech-brut: #7c3aed;
-    --tech-libelle: rgb(154, 104, 241);
+    --tech-libelle: rgb(170, 127, 243);
 }
 
 /* ===== Cartes ===== */

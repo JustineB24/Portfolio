@@ -22,7 +22,8 @@
     /* Pleine largeur sous le header fixe, comme les bandeaux des autres pages :
        --sous-header reprend la marge haute de main à chaque largeur */
     --sous-header: 10rem;
-    padding: calc(var(--sous-header) + 5.5rem) max(2rem, calc(50% - 560px + 1rem)) 2.75rem;
+    /* 3rem minimum : la marge de main plus le padding de .projet-wrap, pour s'aligner sur le texte */
+    padding: calc(var(--sous-header) + 5.5rem) max(3rem, calc(50% - 560px + 1rem)) 2.75rem;
     margin: calc(-1 * var(--sous-header)) -1rem 0;
     text-align: left; /* Calé sur la colonne de contenu, comme les bandeaux des autres pages */
     animation: fadeInUp 0.6s ease both;
@@ -97,7 +98,7 @@
 .back-button {
     position: absolute;
     top: calc(var(--sous-header) + 1.6rem);
-    left: max(2rem, calc(50% - 560px));
+    left: max(3rem, calc(50% - 560px));
     margin-left: -0.8rem;
     padding: 0.35rem 0.8rem;
     background: rgba(0, 0, 0, 0.45);
@@ -164,10 +165,11 @@
     }
 }
 
-/* Eyebrow à la couleur du projet */
+/* Eyebrow à la couleur du projet. padding: 0 annule celui des <p>, qui le décalait du titre */
 .eyebrow {
     display: block;
     margin: 0 0 0.5rem;
+    padding: 0;
     font-family: var(--font-titre);
     font-size: var(--texte-xs);
     font-weight: 800;
@@ -183,6 +185,8 @@
 }
 
 .projet-meta {
+    /* Mélange réduit : sur le fond de carte, le jaune de YABT passait sous 4,5:1 */
+    --accent: color-mix(in srgb, var(--hero-color, var(--primary-color)) 40%, var(--text-color));
     display: flex;
     flex-direction: column;
     gap: 0.9rem;
@@ -741,7 +745,7 @@
 @media (max-width: 768px) {
     .projet-hero {
         --sous-header: 100px;
-        padding: calc(var(--sous-header) + 4.5rem) 1.25rem 2.25rem;
+        padding: calc(var(--sous-header) + 4.5rem) 2.25rem 2.25rem;
     }
 
     .projet-wrap {
@@ -749,7 +753,7 @@
     }
 
     .back-button {
-        left: 1.25rem;
+        left: 2.25rem;
         top: calc(var(--sous-header) + 1.3rem);
     }
 
@@ -767,7 +771,7 @@
 @media (max-width: 480px) {
     .projet-hero {
         --sous-header: 90px;
-        padding: calc(var(--sous-header) + 4rem) 1rem 2rem;
+        padding: calc(var(--sous-header) + 4rem) 2rem 2rem;
     }
 
     /* Un mot long comme « DÉVELOPPEMENT » débordait du bandeau à 320px */
@@ -780,7 +784,7 @@
     }
 
     .back-button {
-        left: 1rem;
+        left: 2rem;
         font-size: var(--texte-xs);
     }
 

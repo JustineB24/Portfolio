@@ -967,6 +967,12 @@ footer {
     justify-content: center;
 }
 
+/* Titres calés à gauche : un titre sur deux lignes garderait sinon sa seconde ligne centrée */
+.bandeau .titre-anime,
+.projet-hero .titre-anime {
+    justify-content: flex-start;
+}
+
 .projet-introuvable {
     text-align: center;
     margin-top: 5rem;
@@ -1067,7 +1073,6 @@ footer {
 
 /* Transitions douces au changement de thème */
 .card-competence,
-.profil,
 .timeline-content,
 .card,
 .filtre-btn,
@@ -1183,7 +1188,10 @@ body.page-exit main {
 /* Pleine largeur sous le header fixe : annule les marges de main */
 .bandeau {
     margin: -10rem -1rem 3rem;
-    padding: 13rem 1.5rem 3.5rem;
+    /* Contenu calé à gauche sur une colonne de 1120px. Le pourcentage se calcule sur main,
+       plus étroit de 2rem que le bandeau : le +1rem rattrape ce décalage */
+    padding: 13rem max(1.5rem, calc(50% - 560px + 1rem)) 3.5rem;
+    text-align: left;
 }
 
 .bandeau .section-eyebrow,
@@ -1198,6 +1206,7 @@ body.page-exit main {
     border-bottom: none;
     color: var(--ecran-texte);
     background: repeating-linear-gradient(90deg, var(--ecran-rouge) 0 10px, transparent 10px 14px) bottom left / 100% 6px no-repeat;
+    justify-content: flex-start;
 }
 
 .bandeau h1 i,
@@ -1206,15 +1215,24 @@ body.page-exit main {
 }
 
 .bandeau .sous-titre-page {
-    margin-top: 1.5rem;
-    margin-bottom: 0;
+    max-width: 68ch;
+    margin: 1.5rem 0 0;
+    /* Le padding global des paragraphes décalerait l'intro par rapport au titre */
+    padding: 0;
     color: var(--ecran-gris);
+}
+
+.bandeau-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
 }
 
 @media (max-width: 768px) {
     .bandeau {
         margin-top: -100px;
-        padding: calc(100px + 2.5rem) 1rem 2.5rem;
+        padding: calc(100px + 2.5rem) 1.25rem 2.5rem;
     }
 }
 

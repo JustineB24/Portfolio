@@ -1,21 +1,4 @@
-/* apropos.css : page À propos, profil et timeline du parcours */
-
-/* ===== Profil ===== */
-.profil {
-    font-size: 1.05rem;
-    line-height: 1.7;
-    color: var(--text-color);
-    padding: 2rem 3rem;
-    border-radius: var(--radius-lg);
-    background: var(--card-background);
-    max-width: 800px;
-    margin: 1rem auto;
-}
-
-/* Apparence dans global.css, ici seulement l'écart avec le contenu autour */
-.btn-cv {
-    margin: 2rem;
-}
+/* apropos.css : page À propos, timeline du parcours */
 
 /* ===== Parcours ===== */
 main h4 {
@@ -185,10 +168,6 @@ main hr {
 
 @media screen and (max-width: 1024px) {
 
-    .profil {
-        margin: 1rem 2rem;
-        padding: 1.5rem 2rem;
-    }
 
     .timeline-container {
         flex-direction: column;
@@ -206,17 +185,7 @@ main hr {
 
 @media screen and (max-width: 768px) {
 
-    .profil {
-        margin: 1rem;
-        padding: 1.25rem;
-        font-size: var(--texte-xl);
-    }
 
-    .btn-cv {
-        font-size: var(--texte-lg);
-        padding: 0.7rem 1.4rem;
-        margin: 1.5rem;
-    }
 
     .timeline-container {
         flex-direction: column;
@@ -230,19 +199,7 @@ main hr {
 
 @media screen and (max-width: 480px) {
 
-    .profil {
-        margin: 1rem 0.5rem;
-        font-size: var(--texte-lg);
-        padding: 1rem;
-    }
 
-    .btn-cv {
-        font-size: var(--texte-md);
-        padding: 0.6rem 1.2rem;
-        margin: 1.5rem auto;
-        width: calc(100% - 1rem);
-        justify-content: center;
-    }
 
     .timeline-container {
         gap: 20px;

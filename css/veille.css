@@ -652,6 +652,8 @@ main > .bandeau {
 
 /* Pastilles de période sur l'écran sombre : sans l'opacité, qui rendait le texte illisible */
 .bandeau .veille-meta {
+    justify-content: flex-start;
+    gap: 0.75rem;
     margin: 1.5rem 0 0;
 }
 

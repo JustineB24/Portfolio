@@ -93,30 +93,6 @@ main hr {
     max-width: 100%;
 }
 
-/* ===== Bandeau d'entête ===== */
-/* Mélange plutôt qu'une couleur en dur : suit les deux thèmes sans double déclaration */
-.ml-bandeau {
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    margin: 0 0 2.5rem;
-    padding: 1rem 1.25rem;
-    background: color-mix(in srgb, var(--primary-color) 10%, var(--card-background));
-    border-left: 4px solid var(--primary-color);
-    border-radius: 0 var(--radius-md) var(--radius-md) 0;
-    font-weight: 600;
-}
-
-.ml-bandeau i {
-    color: var(--primary-color);
-    flex: none;
-}
-
-/* Le rouge de marque n'atteint pas 3:1 sur fond sombre, même pour une icône */
-.dark-theme .ml-bandeau i {
-    color: var(--primary-on-dark);
-}
-
 /* ===== Fiches label / valeur ===== */
 /* min(14rem, 100%) : sinon la piste reste à 14rem et déborde sur écran étroit */
 .ml-fiche {

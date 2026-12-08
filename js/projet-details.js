@@ -53,35 +53,28 @@ const projets = {
             resultat: "La version 1 est livrée et une partie se joue de bout en bout depuis fin juin 2026. Elle s'appuie sur 534 tests automatisés, avec Jest côté serveur et Vitest côté interface, et j'ai largement contribué à cette suite aux côtés de l'équipe. Le projet n'a pas été mis en production et continue. Il reste à brancher les blind tests créés sur le moteur de jeu, à rouvrir le quiz, puis à ajouter les autres modes. Les six premiers visuels sont des captures de l'application, les suivants les maquettes. Le projet a été soutenu devant le jury du titre professionnel Concepteur développeur d'applications."
         }
     },
-    "gecko": {
-        titre: "Gecko",
+    "entreprise": {
+        titre: "Développement en entreprise",
         date: "Depuis septembre 2025",
-        images: [
-            {src: "../assets/projets/gecko/Page_article.png", legende: "Tableau des articles avec le moteur de filtres (données masquées)"},
-            {src: "../assets/projets/gecko/Page_article_recherche.png", legende: "Filtres combinés par colonne, résultats en direct"},
-            {src: "../assets/projets/gecko/Filtres_favoris.png", legende: "Gestion des filtres favoris"},
-            {src: "../assets/projets/gecko/Stocks_Paris_preparation.png", legende: "Préparation des envois, dans le module de Paris"}
-        ],
-        description: "Application web métier d'un client du secteur de l'édition et de la distribution, développée par l'équipe de Litesoft où je suis en alternance. C'est un intranet utilisé chaque jour par des dizaines de personnes sur plusieurs sites, du catalogue à la facturation en passant par les stocks et l'expédition. Je travaille par tickets, que le chef de projet me transmet après avoir vu le besoin avec le client. Il en est passé plus de cinquante en un an, souvent du script SQL jusqu'à l'interface. Je fusionne moi-même sur l'environnement de test et j'applique les scripts de migration de la base en préproduction et en production. Le reste du temps, je modernise l'existant. J'utilise Claude Code au quotidien dans PhpStorm, en relisant chaque proposition. Je suis mes tickets dans Odoo, et dans Asana avant lui, et j'interroge la base PostgreSQL avec pgAdmin. Côté technique, c'est du PHP 8.3 en MVC avec PostgreSQL, une interface en JavaScript, jQuery et DataTables stylée avec Tailwind CSS, Node.js et Socket.io pour le temps réel, et un déploiement GitLab sur quatre environnements.",
-        technologies: ["PHP", "JavaScript", "PostgreSQL", "jQuery", "Tailwind CSS", "DataTables", "Node.js", "Socket.io", "GitLab", "MAMP", "pgAdmin", "Odoo", "Asana", "Playwright", "Claude Code"],
+        // Pas de capture : le code et les données appartiennent à l'entreprise et à ses clients
+        images: [],
+        description: "Ces projets ont été réalisés chez Litesoft, une société de services qui développe des applications sur mesure, pour ses clients comme pour ses propres équipes. Ils restent anonymes ici : leur code appartient à l'entreprise ou à ses clients. Je travaille par tickets, que le chef de projet me transmet après avoir vu le besoin avec le client, et je les suis souvent du script SQL jusqu'à l'interface. J'utilise Claude Code au quotidien, en relisant chaque proposition.",
+        technologies: ["PHP", "JavaScript", "PostgreSQL", "jQuery", "Tailwind CSS", "DataTables", "React", "Node.js", "Socket.io", "GitLab", "MAMP", "pgAdmin", "Odoo", "Asana", "Playwright", "Vitest", "Claude Code"],
         liens: [
             {libelle: "Litesoft", url: "https://www.litesoft.fr/"},
             {libelle: "Claude Code", url: "https://claude.com/product/claude-code"}
         ],
         statut: "En production",
         etudeDeCas: {
-            contexte: "Gecko est l'ERP interne d'un éditeur-distributeur de livres. L'équipe Litesoft le développe depuis 2021 et il couvre toute la chaîne, du catalogue à l'expédition. Je l'ai rejoint en septembre 2025 pour mon alternance, donc sur un gros projet déjà en production et toujours très actif.",
-            reflexion: "Sur une application de cette taille, il faut d'abord apprendre à s'y repérer. Un ticket touche souvent toute la chaîne, du contrôleur PHP à l'interface en passant par la requête SQL. J'essaie de moderniser par petites étapes, sans jamais tout basculer d'un coup sur une application que des gens utilisent tous les jours.",
+            contexte: "J'ai commencé sur un ERP déjà en production depuis plusieurs années, puis on m'a confié des projets plus récents. Les trois n'ont ni le même âge ni la même technique, et c'est ce qui m'a le plus appris.",
+            reflexion: "Sur une application de cette taille, il faut d'abord apprendre à s'y repérer. Je modernise par petites étapes, sans jamais tout basculer d'un coup sur un outil que des gens utilisent tous les jours. Sur les projets plus récents, je maquette un écran avant de le développer quand il est à refaire.",
             defis: [
-                "J'ai repris le filtre par colonne qui existait déjà dans Gecko pour en faire un moteur commun à tous les tableaux, avec des opérateurs adaptés au type de donnée et des filtres favoris. C'est le plus gros chantier de mon année, et toutes les équipes s'en servent chaque jour.",
-                "La migration de l'interface vers Tailwind CSS, écran par écran, jusqu'au retrait complet de Bootstrap en juin 2026. J'ai aussi remplacé jQuery UI par Flatpickr, SortableJS et Floating UI. Avant et après chaque changement, je rejoue près d'une centaine de tests navigateur, et un test Playwright rejoue les mêmes clics sur l'ancienne et la nouvelle interface pour les comparer.",
-                "Le passage à Composer et à l'autoload PSR-4 sur plus de 400 fichiers, puis la sortie des imports de deux contrôleurs devenus énormes vers des classes dédiées.",
-                "Des optimisations de performance et de sécurité, page par page. À l'ouverture d'une facture, on est passé de 201 requêtes à une seule.",
-                "Le module de stocks du site de Paris, six écrans livrés par lots à partir d'une maquette du client.",
-                "Près de la moitié du fichier d'intégration continue, dont un système qui évite de déployer un site sans CSS ou un JavaScript resté en cache.",
-                "Une page modèle que l'équipe reprend pour démarrer une nouvelle interface, avec une liste filtrable et son formulaire. Elle fonctionne sans base de données grâce à un jeu de démonstration."
+                "Un ERP en PHP et PostgreSQL, utilisé chaque jour sur plusieurs sites. J'ai fait d'un filtre existant un moteur commun à tous les tableaux, migré l'interface de Bootstrap vers Tailwind CSS écran par écran, et passé plus de 400 fichiers à l'autoload PSR-4. J'ai aussi optimisé des pages lentes : à l'ouverture d'une facture, on est passé de 201 requêtes à une seule.",
+                "Un outil de gestion de projet interne, en SvelteKit et TypeScript, déjà bien avancé quand je l'ai rejoint. J'ai maquetté puis refait plusieurs écrans (la journée, les projets, les équipes, les droits) et corrigé les défauts trouvés en m'en servant.",
+                "La réécriture en Next.js de l'intranet d'un client, à partir d'une maquette existante : connexion par l'annuaire LDAP, droits vérifiés côté serveur, annuaire, documents, galeries, et le pipeline GitLab qui contrôle et déploie.",
+                "Lors d'un challenge interne, une proposition de refonte du site vitrine de l'entreprise, faite à deux avec Claude. Mon collègue a posé la première version de la page, puis j'ai repris l'essentiel : contenus, références, accessibilité, référencement et performances."
             ],
-            resultat: "Un an d'alternance sur un ERP en production, avec un moteur de filtres utilisé par toutes les équipes, une interface entièrement passée à Tailwind CSS, un module de stocks pour Paris et une page modèle reprise par l'équipe. J'y ai surtout appris à travailler en autonomie dans une grosse base de code sans rien casser."
+            resultat: "Travailler dans une grosse base de code sans rien casser, et passer d'un projet ancien en PHP à des outils récents en SvelteKit ou en Next.js sans perdre ses repères."
         }
     },
     "flouflix": {
@@ -315,7 +308,8 @@ if (!projetId || !projets[projetId]) {
         "panada-food": ["#ff6600", "#cc4400"],
         // Jaune resserré dans le coin : étalé, il passait sous le titre
         "yabt": ["#FDC800 0%", "#E95F3F 12%", "#E3312D 37%", "#CF07FF 68%", "#0409AA 100%"],
-        "gecko": ["#4c7c13", "#4e73df"],   // local -> prod, vert assombri pour le contraste
+        // Bleu de Litesoft resserré dans le coin : étalé, il est trop clair pour le titre
+        "entreprise": ["#009aff 0%", "#0070d4 35%", "#004f99 100%"],
         "grimoire-recettes": ["#c2703e", "#6b7c3e"],
         // Rouge et vert de l'app, assombris pour que le titre clair reste lisible
         "flouflix": ["#e80000", "#008700"],
@@ -354,7 +348,7 @@ if (!projetId || !projets[projetId]) {
     }
 
     // `statut` remplace « En cours de développement » quand ce libellé tromperait,
-    // Gecko par exemple est en production.
+    // la fiche entreprise par exemple est en production.
     const statut = projets[projetId].statut || (projets[projetId].enCours ? "En cours de développement" : null);
     if (statut) {
         // Insérer après la date si elle existe, sinon après le titre
@@ -653,7 +647,10 @@ if (!projetId || !projets[projetId]) {
         // Pas de conteneur d'images : on saute tout le rendu d'images
     } else if (images.length === 0) {
         imagesContainer.innerHTML = "";
-        if (titreApercu) titreApercu.setAttribute("hidden", "");
+        // Toute la section, sinon l'étiquette « Galerie » et le titre restent seuls à l'écran
+        const sectionApercu = document.getElementById("projet-apercu");
+        if (sectionApercu) sectionApercu.hidden = true;
+        else if (titreApercu) titreApercu.setAttribute("hidden", "");
         imagesContainer.setAttribute("hidden", "");
     } else if (images.length === 1) {
         imagesContainer.innerHTML = "";

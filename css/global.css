@@ -123,6 +123,15 @@ body {
     outline-offset: 2px;
 }
 
+/* Le contour rouge disparaît sur le header rouge et sur le footer sombre du thème clair */
+body > header :focus-visible {
+    outline-color: var(--header-text-color);
+}
+
+footer :focus-visible {
+    outline-color: var(--button-text-color);
+}
+
 a {
     text-decoration: none;
 }

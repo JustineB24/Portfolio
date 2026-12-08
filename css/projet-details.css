@@ -73,6 +73,11 @@
     backdrop-filter: blur(4px);
 }
 
+/* Contour clair : le rouge de marque se perd sur le dégradé */
+.projet-hero :focus-visible {
+    outline-color: var(--header-text-color);
+}
+
 /* Bouton retour, ancré en haut à gauche du hero */
 /* Le retrait compense le padding de la pastille pour aligner le libellé sur la colonne */
 .back-button {
@@ -118,10 +123,11 @@
     box-sizing: border-box;
 }
 
-/* Eyebrow à la couleur du projet */
+/* Eyebrow à la couleur du projet. padding: 0 annule celui des <p>, qui le décalait du titre */
 .eyebrow {
     display: block;
     margin: 0 0 0.5rem;
+    padding: 0;
     font-family: var(--font-titre);
     font-size: var(--texte-xs);
     font-weight: 800;

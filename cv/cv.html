@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<!-- Source du CV. Pour régénérer cv_blin_justine.pdf : ouvrir dans Chrome, Imprimer, format A4,
+     marges « Aucune », cocher « Graphiques d'arrière-plan », puis enregistrer à la racine du site. -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CV Justine Blin</title>
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="../assets/fonts/google/fonts.css">
+    <style>
+        /* CV : une page A4, une seule colonne de texte pour que les logiciels de
+           recrutement lisent tout dans l'ordre */
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        :root {
+            --rouge: #960000;
+            --encre: #1a1a1a;
+            --gris: #595959;
+            --filet: #d9dbe3;
+            --ecran: #17171c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #e8eaf1;
+            font-family: 'Inter', sans-serif;
+            color: var(--encre);
+            font-size: 9pt;
+            line-height: 1.4;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 2rem auto;
+            background: #fff;
+            box-shadow: 0 10px 40px rgb(0 0 0 / 0.15);
+        }
+
+        /* Bandeau d'en-tête : le rappel de l'écran de jeu du site, quadrillage compris */
+        .tete {
+            padding: 8mm 14mm 6mm;
+            background:
+                linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px) 0 0 / 5mm 5mm,
+                linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px) 0 0 / 5mm 5mm,
+                var(--ecran);
+            color: #ececf1;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        h1 {
+            font-family: 'Raleway', sans-serif;
+            font-weight: 800;
+            font-size: 27pt;
+            line-height: 1;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .metier {
+            margin-top: 2.5mm;
+            font-family: 'Raleway', sans-serif;
+            font-weight: 700;
+            font-size: 11pt;
+            letter-spacing: 0.06em;
+            color: #ff6b6e;
+        }
+
+        .contacts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2mm 6mm;
+            margin-top: 4mm;
+            list-style: none;
+            font-size: 8.6pt;
+            color: #b8b8c4;
+        }
+
+        .contacts a {
+            color: #ececf1;
+            text-decoration: none;
+        }
+
+        .corps {
+            padding: 5.5mm 14mm 6mm;
+        }
+
+        .profil {
+            font-size: 9.4pt;
+            line-height: 1.5;
+        }
+
+        section {
+            margin-top: 4mm;
+        }
+
+        /* Titres soulignés de pointillés rouges, comme les bandeaux du site */
+        h2 {
+            display: inline-block;
+            padding-bottom: 1.4mm;
+            margin-bottom: 2.4mm;
+            font-family: 'Raleway', sans-serif;
+            font-weight: 800;
+            font-size: 10.5pt;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            background: repeating-linear-gradient(90deg, var(--rouge) 0 2.4mm, transparent 2.4mm 3.4mm) bottom / 100% 0.9mm no-repeat;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .entree + .entree {
+            margin-top: 2.8mm;
+        }
+
+        /* Date à droite, sur la même ligne que l'intitulé : lue juste après lui */
+        .entree-tete {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 4mm;
+        }
+
+        h3 {
+            font-family: 'Raleway', sans-serif;
+            font-weight: 800;
+            font-size: 10pt;
+        }
+
+        .date {
+            flex-shrink: 0;
+            font-size: 8.6pt;
+            font-weight: 600;
+            color: var(--gris);
+        }
+
+        .lieu {
+            font-weight: 600;
+            color: var(--rouge);
+        }
+
+        .entree ul {
+            margin-top: 1.2mm;
+            padding-left: 4mm;
+        }
+
+        .entree li + li {
+            margin-top: 0.6mm;
+        }
+
+        .entree li::marker {
+            color: var(--rouge);
+        }
+
+        .entree p {
+            margin-top: 0.8mm;
+        }
+
+        .technos {
+            color: var(--gris);
+            font-size: 8.6pt;
+        }
+
+        .liste-competences {
+            list-style: none;
+        }
+
+        .liste-competences li + li {
+            margin-top: 1mm;
+        }
+
+        .liste-competences strong {
+            font-weight: 700;
+        }
+
+        @media print {
+            body {
+                background: none;
+            }
+
+            .page {
+                margin: 0;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <header class="tete">
+        <h1>Justine Blin</h1>
+        <p class="metier">Développeuse web full stack</p>
+        <ul class="contacts">
+            <li>06 07 40 01 61</li>
+            <li><a href="mailto:blin.justine.sio@gmail.com">blin.justine.sio@gmail.com</a></li>
+            <li>Oise (60)</li>
+            <li><a href="https://justineb24.github.io/Portfolio/">justineb24.github.io/Portfolio</a></li>
+            <li><a href="https://www.linkedin.com/in/justine-blin-a88600292">linkedin.com/in/justine-blin-a88600292</a></li>
+            <li><a href="https://github.com/JustineB24">github.com/JustineB24</a></li>
+        </ul>
+    </header>
+
+    <main class="corps">
+        <p class="profil">Je maintiens un ERP utilisé tous les jours en production et je développe de nouvelles
+            applications, du script SQL jusqu'à l'interface, parfois à partir de mes propres maquettes.</p>
+
+        <section>
+            <h2>Expérience</h2>
+
+            <div class="entree">
+                <div class="entree-tete">
+                    <h3>Développeuse web en alternance, <span class="lieu">Litesoft</span></h3>
+                    <span class="date">Depuis septembre 2025</span>
+                </div>
+                <ul>
+                    <li>ERP en PHP et PostgreSQL utilisé sur plusieurs sites : moteur de filtres commun à tous
+                        les tableaux, migration de Bootstrap vers Tailwind CSS écran par écran, plus de 400
+                        fichiers passés à l'autoload PSR-4, ouverture d'une facture ramenée de 201 requêtes à
+                        une seule.</li>
+                    <li>Outil interne de gestion de projet en SvelteKit et TypeScript : maquette puis refonte de
+                        plusieurs écrans.</li>
+                    <li>Réécriture en Next.js de l'intranet d'un client : connexion par l'annuaire LDAP, droits
+                        vérifiés côté serveur, pipeline GitLab qui contrôle et déploie.</li>
+                </ul>
+            </div>
+
+            <div class="entree">
+                <div class="entree-tete">
+                    <h3>Stage de développement, <span class="lieu">Panada Food</span>, Amiens</h3>
+                    <span class="date">Novembre - décembre 2024</span>
+                </div>
+                <ul>
+                    <li>Site vitrine d'un restaurant qui venait d'ouvrir, en binôme : besoins recueillis auprès
+                        du gérant, développement en HTML, CSS et JavaScript, mise en ligne chez OVH, mentions
+                        légales conformes au RGPD.</li>
+                </ul>
+            </div>
+
+            <div class="entree">
+                <div class="entree-tete">
+                    <h3>Stage, <span class="lieu">Mairie de Cauffry</span></h3>
+                    <span class="date">Mai - juin 2024</span>
+                </div>
+                <ul>
+                    <li>Contenu et arborescence du nouveau site de la commune : recueil des besoins, reprise et
+                        vérification des pages de l'ancien site.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Projets</h2>
+
+            <div class="entree">
+                <div class="entree-tete">
+                    <h3>YABT, blind test multijoueur en temps réel</h3>
+                    <span class="date">Projet fil rouge du Bachelor, à quatre</span>
+                </div>
+                <p>API des quiz et des blind tests, proxy vers l'API Deezer, sécurité, et une large part des 534
+                    tests automatisés. Soutenu devant le jury du titre Concepteur développeur d'applications.</p>
+                <p class="technos">React, Node.js, Express, Socket.io, Sequelize, MySQL, Docker, Traefik, GitHub
+                    Actions</p>
+            </div>
+
+            <div class="entree">
+                <div class="entree-tete">
+                    <h3>API Limite Limite</h3>
+                    <span class="date">Bachelor, en binôme</span>
+                </div>
+                <p>API PHP conteneurisée, testée à chaque push puis déployée par SSH sur un VPS.</p>
+                <p class="technos">PHP, MySQL, Docker Compose, PHPUnit, PHP_CodeSniffer, GitHub Actions</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Formation</h2>
+
+            <div class="entree">
+                <div class="entree-tete">
+                    <h3>Mastère Manager de projet Expert IT, Data &amp; IA, <span class="lieu">La Manu</span></h3>
+                    <span class="date">2026 - 2028, en alternance</span>
+                </div>
+            </div>
+
+            <div class="entree">
+                <div class="entree-tete">
+                    <h3>Bachelor Chef de projet développement et data, <span class="lieu">La Manu</span></h3>
+                    <span class="date">2025 - 2026</span>
+                </div>
+                <p>Bac +3, titre professionnel Concepteur développeur d'applications (RNCP niveau 6) obtenu.</p>
+            </div>
+
+            <div class="entree">
+                <div class="entree-tete">
+                    <h3>BTS SIO, option SLAM, <span class="lieu">Lycée Édouard Gand</span>, Amiens</h3>
+                    <span class="date">2023 - 2025</span>
+                </div>
+            </div>
+
+            <div class="entree">
+                <div class="entree-tete">
+                    <h3>Baccalauréat général, mathématiques et NSI, <span class="lieu">Lycée Marie Curie</span>,
+                        Nogent-sur-Oise</h3>
+                    <span class="date">2023</span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Compétences</h2>
+            <ul class="liste-competences">
+                <li><strong>Langages :</strong> PHP, JavaScript, TypeScript, HTML, CSS, SQL, C#, Python</li>
+                <li><strong>Frameworks :</strong> React, Next.js, SvelteKit, Node.js, Express, Tailwind CSS,
+                    Bootstrap, jQuery, React Native</li>
+                <li><strong>Bases de données :</strong> PostgreSQL, MySQL</li>
+                <li><strong>Outils :</strong> Git, GitLab, GitHub Actions, Docker, Composer, Vite, Jest, Vitest,
+                    Playwright, ESLint, Figma, Jira</li>
+                <li><strong>Certifications :</strong> Pix, Introduction à la cybersécurité (Cisco), Responsive
+                    Web Design (freeCodeCamp)</li>
+                <li><strong>Langues :</strong> français, langue maternelle. Anglais, niveau intermédiaire</li>
+                <li><strong>Centres d'intérêt :</strong> musique et jeux vidéo</li>
+            </ul>
+        </section>
+
+    </main>
+</div>
+</body>
+</html>

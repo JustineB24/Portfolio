@@ -294,8 +294,8 @@
 }
 
 /* Couleurs d'accent par carte */
-/* YABT, Entreprise, Grimoire, Panada Food, Pendu, France Mobilier, Sio Shop, Speedcubing, Météo, Générateur MDP,
-   Mairie Cauffry, Flouflix, Limite Limite, Keep Eat */
+/* YABT, Entreprise, Grimoire, Panada Food, Sio Shop, Speedcubing, Mairie Cauffry, Flouflix,
+   Limite Limite, Keep Eat */
 .card-1 {
     --card-accent: #FDC800;
 }
@@ -312,28 +312,12 @@
     --card-accent: #ff6600;
 }
 
-.card-5 {
-    --card-accent: #b71c1c;
-}
-
-.card-6 {
-    --card-accent: #e91e63;
-}
-
 .card-7 {
     --card-accent: #607d8b;
 }
 
 .card-8 {
     --card-accent: #e64a19;
-}
-
-.card-9 {
-    --card-accent: #4a148c;
-}
-
-.card-10 {
-    --card-accent: #e991bd;
 }
 
 .card-11 {
@@ -409,28 +393,12 @@
 }
 
 /* Dégradé de vitrine : à garder en accord avec heroColors de projet-details.js */
-.card[data-id="pendu"] {
-    --vitrine: linear-gradient(135deg, #b71c1c, #7f0000);
-}
-
-.card[data-id="france-mobilier"] {
-    --vitrine: linear-gradient(135deg, #e91e63, #880e4f);
-}
-
 .card[data-id="sio-shop"] {
     --vitrine: linear-gradient(135deg, #607d8b, #37474f);
 }
 
 .card[data-id="speedcubing"] {
     --vitrine: linear-gradient(135deg, #e64a19, #bf360c);
-}
-
-.card[data-id="meteo"] {
-    --vitrine: linear-gradient(135deg, #4a148c, #2a0054);
-}
-
-.card[data-id="generateur-mdp"] {
-    --vitrine: linear-gradient(135deg, #e062a1, #a8487b);
 }
 
 .card[data-id="mairie-cauffry"] {

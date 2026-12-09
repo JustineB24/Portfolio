@@ -185,30 +185,6 @@ const projets = {
             resultat: "Livré dans les délais, et le compromis a tenu : le restaurant a eu un site complet plutôt que deux choses inachevées. C'est le premier projet où j'ai eu à décider seule de ce qu'on ne ferait pas."
         }
     },
-    "pendu": {
-        titre: "Pendu",
-        date: "Mars 2025",
-        images: [{src: "../assets/projets/pendu/Menu.jpg", legende: "Menu principal"},
-            {src: "../assets/projets/pendu/Jeu.jpg", legende: "Partie en cours : proposer une lettre"},
-            {src: "../assets/projets/pendu/Mots.jpg", legende: "Gestion de la liste des mots"},
-            {src: "../assets/projets/pendu/Scores.jpg", legende: "Tableau des scores"}
-        ],
-        description: "Application mobile développée dans Visual Studio avec MAUI et XAML, recréant le célèbre jeu du pendu. L'utilisateur doit deviner un mot choisi aléatoirement, en proposant des lettres une par une. Chaque mauvaise réponse révèle progressivement une image du pendu. Le menu principal permet de jouer, de gérer la liste des mots à deviner, de consulter les meilleurs scores ou de quitter l'application. Les mots et les scores sont stockés localement, permettant une gestion dynamique des parties et une personnalisation du jeu. L'interface s'adapte aux différentes tailles d'écran.",
-        technologies: ["C#", "XAML", "MAUI", "Visual Studio"]
-    },
-    "france-mobilier": {
-        titre: "France Mobilier",
-        date: "Février 2025",
-        images: [{src: "../assets/projets/france_mobilier/Accueil.png", legende: "Page d'accueil"},
-            {src: "../assets/projets/france_mobilier/Meuble.jpg", legende: "Le catalogue filtré sur les meubles TV"},
-            {src: "../assets/projets/france_mobilier/Magasins.png", legende: "Liste des magasins"},
-            {src: "../assets/projets/france_mobilier/Admin.png", legende: "Espace d'administration"},
-            {src: "../assets/projets/france_mobilier/AjoutProduit.png", legende: "Ajout d'un produit"},
-            {src: "../assets/projets/france_mobilier/AjoutMagasin.png", legende: "Ajout d'un magasin"}
-        ],
-        description: "Site e-commerce développé pour France Mobilier, une société de mobilier d'intérieur fictive servant de support à un sujet de BTS. Conçu selon l'architecture MVC, il propose une page d'accueil présentant l'entreprise, un module de recherche de meubles par catégorie, ainsi qu'une page listant l'ensemble des magasins physiques. Le projet utilise une base de données pour gérer dynamiquement les meubles et les points de vente. Un panneau d'administration est également prévu pour permettre la modification des produits et des magasins.",
-        technologies: ["HTML", "CSS", "PHP", "MySQL", "XAMPP"]
-    },
     "sio-shop": {
         titre: "Sio Shop",
         date: "Janvier 2025",
@@ -251,23 +227,6 @@ const projets = {
         liens: [
             {libelle: "Dépôt GitHub", url: "https://github.com/JustineB24/speedcubing"}
         ]
-    },
-    "meteo": {
-        titre: "Application météo",
-        date: "Septembre et octobre 2024",
-        images: [{src: "../assets/projets/meteo/Meteo.jpg", legende: "Météo en temps réel d'une ville, ici Amiens"}],
-        description: "Application web développée pour afficher en temps réel les conditions météorologiques d'une ville choisie par l'utilisateur. En utilisant l'API OpenWeather, ce projet permet de consulter la température actuelle, l'humidité ainsi qu'une description du temps (ensoleillé, nuageux, etc.). L'interface propose une zone de recherche, un affichage centralisé des données principales, et un fond personnalisé. Le JavaScript assure la récupération dynamique des données météo et la mise à jour instantanée de l'affichage après chaque recherche.",
-        liens: [
-            {libelle: "API OpenWeather", url: "https://openweathermap.org/api"}
-        ],
-        technologies: ["HTML", "CSS", "JavaScript"]
-    },
-    "generateur-mdp": {
-        titre: "Générateur de mots de passe",
-        date: "Septembre 2024",
-        images: [{src: "../assets/projets/generateur_mdp/Generateur_mdp.png", legende: "Longueur réglable et copie en un clic"}],
-        description: "Outil conçu pour aider les utilisateurs à générer des mots de passe sécurisés en quelques clics. Ce générateur permet de créer des mots de passe aléatoires selon les critères choisis : majuscules, minuscules, chiffres et caractères spéciaux. Il intègre une interface interactive, incluant un curseur pour définir la longueur du mot de passe (de 8 à 16 caractères), ainsi que des boutons pour copier rapidement le résultat.",
-        technologies: ["HTML", "CSS", "JavaScript"]
     },
     "mairie-cauffry": {
         titre: "Mairie de Cauffry",
@@ -315,13 +274,8 @@ if (!projetId || !projets[projetId]) {
     }
 } else {
     const heroColors = {
-        "pendu": ["#b71c1c", "#7f0000"],
-        "france-mobilier": ["#e91e63", "#880e4f"],
         "sio-shop": ["#607d8b", "#37474f"],
         "speedcubing": ["#e64a19", "#bf360c"],
-        "meteo": ["#4a148c", "#2a0054"],
-        // Rose assombri pour que le titre du bandeau passe le seuil de 3:1
-        "generateur-mdp": ["#e062a1", "#a8487b"],
         "mairie-cauffry": ["#1a5276", "#b58412"],   // ocre plutôt que jaune, pour le titre clair
         "panada-food": ["#ff6600", "#cc4400"],
         // Jaune resserré dans le coin : étalé, il passait sous le titre
@@ -448,8 +402,6 @@ if (!projetId || !projets[projetId]) {
         "PHP": "Logique serveur et back-end",
         "C#": "Applications Windows et web .NET",
         "MYSQL": "Base de données relationnelle",
-        "XAML": "Interface déclarative .NET",
-        "MAUI": "Framework mobile multiplateforme",
         "WinForms": "Interface graphique Windows",
         "jQuery": "Bibliothèque JavaScript",
         "Bootstrap": "Framework CSS responsive",
@@ -528,8 +480,6 @@ if (!projetId || !projets[projetId]) {
             "php": "tag-php",
             "c#": "tag-csharp",
             "mysql": "tag-mysql",
-            "xaml": "tag-xaml",
-            "maui": "tag-maui",
             "winforms": "tag-winforms",
             "jquery": "tag-jquery",
             "bootstrap": "tag-bootstrap",

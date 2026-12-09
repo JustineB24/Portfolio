@@ -1293,8 +1293,6 @@ body.page-exit main {
 .card-tags .tag-php::before { background-image: url(../assets/competences/php.svg); }
 .card-tags .tag-csharp::before { background-image: url(../assets/competences/c-sharp.svg); }
 .card-tags .tag-mysql::before { background-image: url(../assets/competences/mysql.svg); }
-.card-tags .tag-xaml::before { background-image: url(../assets/competences/xaml.svg); }
-.card-tags .tag-maui::before { background-image: url(../assets/competences/maui.svg); }
 .card-tags .tag-winforms::before { background-image: url(../assets/competences/winforms.svg); }
 .card-tags .tag-jquery::before { background-image: url(../assets/competences/jquery.svg); }
 .card-tags .tag-bootstrap::before { background-image: url(../assets/competences/bootstrap.svg); }

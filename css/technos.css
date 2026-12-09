@@ -139,22 +139,6 @@
     --tech-filet: rgb(57, 0, 145);
 }
 
-.comp-xaml,
-.card-tags .tag-xaml,
-#projet-technologies .tag-xaml {
-    --tech-brut: rgb(13, 79, 178);
-    --tech-libelle: rgb(13, 79, 178);
-    --tech-filet: rgb(13, 79, 178);
-}
-
-.comp-maui,
-.card-tags .tag-maui,
-#projet-technologies .tag-maui {
-    --tech-brut: rgb(162, 19, 236);
-    --tech-libelle: rgb(138, 16, 201);
-    --tech-filet: rgb(162, 19, 236);
-}
-
 .comp-winforms,
 .card-tags .tag-winforms,
 #projet-technologies .tag-winforms {
@@ -531,22 +515,6 @@
     --tech-brut: rgb(161, 121, 220);
     --tech-libelle: rgb(175, 142, 225);
     --tech-filet: rgb(161, 121, 220);
-}
-
-.dark-theme .comp-xaml,
-.dark-theme .card-tags .tag-xaml,
-.dark-theme #projet-technologies .tag-xaml {
-    --tech-brut: rgb(13, 79, 178);
-    --tech-libelle: rgb(81, 146, 242);
-    --tech-filet: rgb(17, 105, 236);
-}
-
-.dark-theme .comp-maui,
-.dark-theme .card-tags .tag-maui,
-.dark-theme #projet-technologies .tag-maui {
-    --tech-brut: rgb(162, 19, 236);
-    --tech-libelle: rgb(197, 107, 243);
-    --tech-filet: rgb(170, 38, 238);
 }
 
 .dark-theme .comp-winforms,

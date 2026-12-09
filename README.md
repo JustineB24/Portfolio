@@ -38,7 +38,7 @@ nouvelles applications.
 
 ## 🗂 Projets présentés
 
-Quatorze projets, chacun avec sa fiche détaillée (contexte, réflexion, défis, résultat) :
+Dix projets, chacun avec sa fiche détaillée :
 
 | Projet                               | En bref                                                |
 |--------------------------------------|--------------------------------------------------------|
@@ -47,13 +47,9 @@ Quatorze projets, chacun avec sa fiche détaillée (contexte, réflexion, défis
 | 🍔 **Panada Food**                   | Site vitrine d'un restaurant, réalisé en stage de BTS  |
 | 📖 **Le Grimoire des Recettes**      | Carnet de recettes familial, PWA en réseau local       |
 | 🎬 **Flouflix**                      | Films et séries en React Native : la pire UI possible  |
-| 🪑 **France Mobilier**               | E-commerce MVC pour une société de mobilier fictive    |
 | 🛒 **Sio Shop**                      | Gestion commerciale d'une concession fictive, en C#    |
 | 🏛 **Mairie de Cauffry**             | Contenu et arborescence du site de la commune          |
 | 🧊 **Speedcubing**                   | Chronomètre et classement en ligne de Rubik's Cube     |
-| 🌦 **Application météo**             | Météo en temps réel via l'API OpenWeather              |
-| 🔐 **Générateur de mots de passe**   | Mots de passe sécurisés, critères au choix             |
-| 🔤 **Pendu**                         | Jeu du pendu sur mobile, scores et mots gérés          |
 | 🃏 **API Limite Limite**             | API PHP testée et déployée par une CI/CD GitHub        |
 | 🥔 **Keep Eat**                      | Maquettes Figma d'une appli anti-gaspi, à trois        |
 
@@ -67,7 +63,7 @@ Quatorze projets, chacun avec sa fiche détaillée (contexte, réflexion, défis
 | 🌙 **Mode sombre / clair**       | Thème persistant via `localStorage`                          |
 | ♿ **Accessibilité**             | Lien d'évitement, navigation au clavier, attributs ARIA      |
 | 🔍 **SEO**                       | Sitemap XML, robots.txt, carte de partage par page, JSON-LD  |
-| 🗂 **Fiches projet dynamiques**  | Une seule page `projet-details.html?id=…` pour les 14 fiches |
+| 🗂 **Fiches projet dynamiques**  | Une seule page `projet-details.html?id=…` pour les 10 fiches |
 | 📜 **Timeline interactive**      | Parcours scolaire et professionnel                           |
 | 🏅 **Galerie de certifications** | Modale plein écran, navigation aux flèches et au clavier     |
 | 🎬 **Animations**                | Texte rotatif, compteurs animés, révélation au défilement    |

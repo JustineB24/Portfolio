@@ -144,10 +144,6 @@
 
 /* ===== Qui suis-je ===== */
 .qui-suis-je {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: 3rem;
     max-width: 900px;
     margin: 2rem auto 3rem;
     padding: 2.5rem;
@@ -155,7 +151,7 @@
     border-radius: var(--radius-lg);
 }
 
-/* Texte aligné à gauche, à côté de l'égaliseur. Le h2 global est centré en flex */
+/* Texte aligné à gauche. Le h2 global est centré en flex */
 .qui-suis-je-texte {
     text-align: left;
 }
@@ -177,24 +173,6 @@
     gap: 1rem;
 }
 
-/* Barres d'égaliseur en pointillés rouges, sans animation */
-.egaliseur {
-    display: flex;
-    align-items: flex-end;
-    gap: 6px;
-    height: 6rem;
-}
-
-.egaliseur span {
-    width: 14px;
-    height: calc(var(--n) * 14px - 4px);
-    background: repeating-linear-gradient(to top, var(--primary-color) 0 10px, transparent 10px 14px);
-}
-
-.dark-theme .egaliseur span {
-    background: repeating-linear-gradient(to top, var(--primary-on-dark) 0 10px, transparent 10px 14px);
-}
-
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
     .hero {
@@ -203,8 +181,6 @@
     }
 
     .qui-suis-je {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 1.5rem;
         padding: 2rem 1.25rem;
     }
 

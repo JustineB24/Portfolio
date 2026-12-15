@@ -406,6 +406,7 @@
 }
 
 .card[data-id="panada-food"] {
+    --logo-fond: #000;
     --vitrine: linear-gradient(135deg, #ff6600, #cc4400);
 }
 

@@ -106,8 +106,7 @@ main hr {
     min-width: 0;
 }
 
-.ml-fiche dt,
-.ml-contacts dt {
+.ml-fiche dt {
     margin-bottom: 0.3rem;
     font-size: var(--texte-xs);
     font-weight: 700;
@@ -116,43 +115,10 @@ main hr {
     color: var(--text-muted);
 }
 
-.ml-fiche dd,
-.ml-contacts dd {
+.ml-fiche dd {
     margin: 0;
     line-height: 1.6;
     overflow-wrap: anywhere; /* L'adresse mail ne doit pas élargir la colonne */
-}
-
-/* ===== Contact ===== */
-.ml-contacts {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    margin: 0;
-}
-
-.ml-contact {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1.5rem;
-    padding: 0.85rem 1.25rem;
-    background: var(--card-background);
-    border-radius: var(--radius-md);
-}
-
-.ml-contact dt {
-    margin-bottom: 0;
-    min-width: 9rem;
-}
-
-.ml-contact dt i {
-    margin-right: 0.4rem;
-    color: var(--primary-color);
-}
-
-.dark-theme .ml-contact dt i {
-    color: var(--primary-on-dark);
 }
 
 /* ===== Encarts ===== */
@@ -196,11 +162,5 @@ main hr {
     .ml-sommaire ol a:focus-visible,
     .ml-sommaire ol a.active {
         border-left: none;
-    }
-}
-
-@media screen and (max-width: 480px) {
-    .ml-contact dt {
-        min-width: 0;
     }
 }

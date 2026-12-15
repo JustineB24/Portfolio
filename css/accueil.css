@@ -52,7 +52,7 @@
     margin-top: 2rem;
     padding: 1rem 1.25rem;
     border: 3px solid var(--ecran-texte);
-    background: rgb(0 0 0 / 0.35);
+    background: var(--ecran-voile);
     text-align: left;
     font-size: 1.15rem;
     font-weight: 600;
@@ -84,7 +84,7 @@
 .hero-stats a {
     display: block;
     padding: 0.5rem 1rem;
-    border: 2px solid rgb(255 255 255 / 0.18);
+    border: 2px solid color-mix(in srgb, var(--ecran-texte) 18%, transparent);
     border-radius: 6px;
     color: var(--ecran-gris);
     font-size: var(--texte-lg);

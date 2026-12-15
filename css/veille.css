@@ -659,7 +659,7 @@ main > .bandeau {
 
 .bandeau .veille-meta span {
     opacity: 1;
-    background: rgb(255 255 255 / 0.08);
+    background: color-mix(in srgb, var(--ecran-texte) 8%, transparent);
     color: var(--ecran-gris);
 }
 

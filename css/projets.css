@@ -433,6 +433,20 @@
     --vitrine: linear-gradient(135deg, #4f5b93, #2c3361);
 }
 
+/* La réponse de l'API n'occupe que le haut de la capture : zoom dessus pour qu'elle se lise */
+.card[data-id="limite-limite"] .card-vitrine picture {
+    display: block;
+    overflow: hidden;
+    border-radius: 6px 6px 0 0;
+    box-shadow: 0 -4px 24px rgb(0 0 0 / 0.25);
+}
+
+.card[data-id="limite-limite"] .card-vitrine img {
+    transform: scale(2.4);
+    transform-origin: 0 7%;
+    box-shadow: none;
+}
+
 .card[data-id="keep-eat"] {
     --vitrine: linear-gradient(135deg, #4f7d3e, #9a5c17);
 }

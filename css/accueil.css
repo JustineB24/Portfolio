@@ -160,8 +160,10 @@
     justify-content: flex-start;
 }
 
-/* :not() sinon cette règle, plus spécifique, grossit aussi l'eyebrow de section */
+/* :not() sinon cette règle, plus spécifique, grossit aussi l'eyebrow de section.
+   Padding à 0 : celui de tous les p décalait le texte du titre et des boutons */
 .qui-suis-je p:not(.section-eyebrow) {
+    padding: 0;
     font-size: 1.05rem;
     line-height: 1.8;
     margin-bottom: 2rem;

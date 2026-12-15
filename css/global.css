@@ -892,9 +892,12 @@ footer {
         padding: 5px;
     }
 
-    /* Doit dépasser le burger, en position absolue de 16 à 46px, sinon le logo y paraît collé */
+    /* Doit dépasser le burger, en position absolue de 16 à 46px, sinon le logo y paraît collé.
+       Taille et espacement resserrés pour que le nom tienne en entier dès 375px */
     .titre-nom {
-        font-size: 1.2rem;
+        font-size: 1.05rem;
+        letter-spacing: 1px;
+        gap: 0.5rem;
         padding: 3px 6px;
         margin-left: 3.5rem;
     }
@@ -1427,7 +1430,7 @@ body.page-exit main {
     }
 
     .titre-nom {
-        font-size: 1rem;
+        font-size: 0.85rem;
         padding: 2px 4px;
         margin-left: 3rem;
         gap: 0.4rem;

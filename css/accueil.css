@@ -20,6 +20,8 @@
 }
 
 .nom-pixel {
+    /* Un pixel du dessin : les lettres font 7 pixels de haut */
+    --pixel: calc(clamp(3rem, 7vw, 6rem) / 7);
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -29,7 +31,7 @@
 .nom-pixel img {
     display: block;
     width: auto;
-    height: clamp(3rem, 7vw, 6rem);
+    height: calc(var(--pixel) * 7);
     max-width: 100%;
     object-fit: contain;
     image-rendering: pixelated;
@@ -100,6 +102,120 @@
     font-family: var(--font-titre);
     font-size: 1.1rem;
     color: var(--ecran-texte);
+}
+
+/* ===== Décors de saison (saisons.js) ===== */
+/* isolation : le ciel passe sous le contenu sans passer sous le fond de l'écran */
+.hero[class*="saison-"] {
+    position: relative;
+    isolation: isolate;
+}
+
+.saison-ancre {
+    position: relative;
+    max-width: 100%;
+}
+
+.nom-pixel .saison-bonnet,
+.nom-pixel .saison-citrouille {
+    position: absolute;
+    width: calc(var(--pixel) * 7);
+    height: auto;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.45));
+    pointer-events: none;
+}
+
+/* Posé droit sur la barre du J, pour rester sur la grille des lettres */
+.nom-pixel .saison-bonnet {
+    bottom: 100%;
+    left: 0;
+}
+
+/* Assise sur la ligne des lettres, juste après le N */
+.nom-pixel .saison-citrouille {
+    bottom: 0;
+    left: calc(100% + var(--pixel) * 1.5);
+}
+
+.saison-halloween {
+    --ecran-rouge: #c2410c;
+}
+
+.dark-theme .saison-halloween {
+    --ecran-rouge: #ff8a3d;
+}
+
+.saison-halloween .nom-pixel img:not(.saison-citrouille) {
+    filter: drop-shadow(0 0 18px rgb(247 103 7 / 0.45));
+}
+
+.saison-ciel {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    container-type: size;
+    pointer-events: none;
+}
+
+.saison-ciel span {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    width: var(--taille);
+    height: var(--taille);
+    background: var(--saison-teinte);
+    animation: saison-chute var(--duree) linear var(--delai) infinite;
+}
+
+.saison-noel .saison-ciel span {
+    --saison-teinte: #8fa9cc;
+}
+
+.dark-theme .saison-noel .saison-ciel span {
+    --saison-teinte: #e6ecf5;
+}
+
+/* Les confettis reprennent les couleurs des filtres de la page Projets */
+.saison-nouvel-an .saison-ciel span {
+    --saison-teinte: #f34141;
+}
+
+.saison-nouvel-an .saison-ciel [data-teinte="1"] {
+    --saison-teinte: #0f9d58;
+}
+
+.saison-nouvel-an .saison-ciel [data-teinte="2"] {
+    --saison-teinte: #009aff;
+}
+
+.saison-nouvel-an .saison-ciel [data-teinte="3"] {
+    --saison-teinte: #7c3aed;
+}
+
+.saison-nouvel-an .saison-ciel [data-teinte="4"] {
+    --saison-teinte: #f5b700;
+}
+
+@keyframes saison-chute {
+    from {
+        transform: translate(0, -12px);
+    }
+    50% {
+        transform: translate(var(--derive), 50cqh);
+    }
+    to {
+        transform: translate(0, 100cqh);
+    }
+}
+
+/* Sans mouvement : les flocons restent posés là où ils sont tirés au sort */
+@media (prefers-reduced-motion: reduce) {
+    .saison-ciel span {
+        animation: none;
+        transform: translateY(var(--y));
+    }
 }
 
 /* ===== Aperçu projets ===== */

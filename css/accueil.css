@@ -151,6 +151,120 @@
     }
 }
 
+/* ===== Décors de saison (saisons.js) ===== */
+/* isolation : le ciel passe sous le contenu sans passer sous le fond du hero */
+.hero[class*="saison-"] {
+    isolation: isolate;
+}
+
+.saison-ancre {
+    position: relative;
+    line-height: 0;
+}
+
+.saison-bonnet,
+.saison-citrouille {
+    position: absolute;
+    height: auto;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.45));
+    pointer-events: none;
+    opacity: 0;
+    animation: logoAppear 1s ease-out forwards;
+}
+
+/* Posé de travers en haut à gauche du logo rond */
+.saison-bonnet {
+    width: 48%;
+    top: -18%;
+    left: -6%;
+    rotate: -18deg;
+}
+
+/* Assise au pied du logo, à droite */
+.saison-citrouille {
+    width: 30%;
+    right: -12%;
+    bottom: 0;
+}
+
+.saison-halloween {
+    background: radial-gradient(ellipse at 50% 0%, rgb(247 103 7 / 0.2) 0%, transparent 60%),
+    var(--background-color);
+}
+
+.saison-halloween .initials {
+    filter: drop-shadow(0 4px 24px rgb(247 103 7 / 0.35));
+}
+
+.saison-ciel {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    container-type: size;
+    pointer-events: none;
+}
+
+.saison-ciel span {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    width: var(--taille);
+    height: var(--taille);
+    background: var(--saison-teinte);
+    animation: saison-chute var(--duree) linear var(--delai) infinite;
+}
+
+.saison-noel .saison-ciel span {
+    --saison-teinte: #8fa9cc;
+}
+
+.dark-theme .saison-noel .saison-ciel span {
+    --saison-teinte: #e6ecf5;
+}
+
+/* Les confettis reprennent les couleurs des filtres de la page Projets */
+.saison-nouvel-an .saison-ciel span {
+    --saison-teinte: #f34141;
+}
+
+.saison-nouvel-an .saison-ciel [data-teinte="1"] {
+    --saison-teinte: #0f9d58;
+}
+
+.saison-nouvel-an .saison-ciel [data-teinte="2"] {
+    --saison-teinte: #009aff;
+}
+
+.saison-nouvel-an .saison-ciel [data-teinte="3"] {
+    --saison-teinte: #7c3aed;
+}
+
+.saison-nouvel-an .saison-ciel [data-teinte="4"] {
+    --saison-teinte: #f5b700;
+}
+
+@keyframes saison-chute {
+    from {
+        transform: translate(0, -12px);
+    }
+    50% {
+        transform: translate(var(--derive), 50cqh);
+    }
+    to {
+        transform: translate(0, 100cqh);
+    }
+}
+
+/* Sans mouvement : les flocons restent posés là où ils sont tirés au sort */
+@media (prefers-reduced-motion: reduce) {
+    .saison-ciel span {
+        animation: none;
+        transform: translateY(var(--y));
+    }
+}
+
 /* ===== Compteurs ===== */
 .compteurs {
     display: flex;

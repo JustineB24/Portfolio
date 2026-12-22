@@ -479,3 +479,13 @@ body.dark-theme .comp-socketio img,
 body.dark-theme .comp-sql img {
     filter: invert(1);
 }
+
+/* Logos en couleur trop foncés pour la carte sombre, éclaircis sans perdre leur teinte */
+body.dark-theme .comp-odoo img {
+    filter: brightness(1.8);
+}
+
+/* Le mot de jQuery est noir : l'inversion le passe en blanc, la rotation rend son bleu */
+body.dark-theme .comp-jquery img {
+    filter: invert(1) hue-rotate(180deg);
+}

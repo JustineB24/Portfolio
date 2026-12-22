@@ -40,9 +40,6 @@ const projets = {
         ],
         description: "Projet fil rouge du Bachelor Chef de projet développement et data, mené à quatre depuis février 2026. YABT est une application web de blind test musical multijoueur en temps réel. Les joueurs créent ou rejoignent une partie par un code ou un QR code, discutent dans le salon et s'affrontent sur des extraits musicaux issus de l'API Deezer. La version 1 livrée propose le mode Classique, des comptes avec avatar et l'historique des parties. Les quatre autres modes (Speedrun, Battle Royale, Jackpot, Combo Breaker) sont annoncés dans l'interface comme à venir. Le mode quiz et la création de blind tests sont développés et testés, mais restent fermés tant que le moteur de jeu ne sait pas les dérouler : l'équipe a préféré ne pas ouvrir une fonctionnalité qui mène à une impasse. L'identité visuelle est un travail à plusieurs mains : le logo a été réalisé par un camarade en webdesign, et les icônes néon ont été générées par IA. Le projet suit une méthode Agile, Scrum et Kanban sur Jira.",
         technologies: ["React", "Vite", "Tailwind CSS", "Node.js", "Express", "Socket.io", "Sequelize", "MySQL", "Looping", "Docker", "Traefik", "Jest", "Vitest", "ESLint", "GitHub Actions", "Figma", "GitHub"],
-        liens: [
-            {libelle: "API Deezer", url: "https://developers.deezer.com/api"}
-        ],
         statut: "V1 livrée",
         etudeDeCas: {
             contexte: "L'idée vient d'abord d'une passion pour la musique : c'est ce qui a orienté le choix du sujet parmi tous ceux possibles en Bachelor. Le constat a suivi. Les blind tests entre amis se font souvent sur des applications payantes, limitées en fonctionnalités ou sans vrai mode multijoueur en temps réel. On voulait une alternative gratuite, complète et jouable directement dans le navigateur.",
@@ -65,8 +62,7 @@ const projets = {
         description: "Ces projets ont été réalisés chez Litesoft, une société de services qui développe des applications sur mesure, pour ses clients comme pour ses propres équipes. Ils restent anonymes ici : leur code appartient à l'entreprise ou à ses clients. Je travaille par tickets, que le chef de projet me transmet après avoir vu le besoin avec le client, et je les suis souvent du script SQL jusqu'à l'interface. J'utilise Claude Code au quotidien, en relisant chaque proposition.",
         technologies: ["PHP", "JavaScript", "TypeScript", "PostgreSQL", "jQuery", "Tailwind CSS", "DataTables", "React", "Next.js", "SvelteKit", "Node.js", "Socket.io", "GitLab", "MAMP", "pgAdmin", "Odoo", "Asana", "Playwright", "Vitest", "Claude Code"],
         liens: [
-            {libelle: "Litesoft", url: "https://www.litesoft.fr/"},
-            {libelle: "Claude Code", url: "https://claude.com/product/claude-code"}
+            {libelle: "Litesoft", url: "https://www.litesoft.fr/"}
         ],
         statut: "En production",
         etudeDeCas: {

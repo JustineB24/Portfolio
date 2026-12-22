@@ -36,8 +36,10 @@
 
     const dots = dotsContainer.querySelectorAll(".carrousel-dot");
 
-    // Le <picture> parent fournit la version WebP, sinon on garde le src
+    // La vignette est une petite image : la modale ouvre la grande, portée par data-grande.
+    // Sans elle, le <picture> parent fournit la version WebP, sinon on garde le src
     function obtenirSrcWebp(img) {
+        if (img.dataset.grande) return img.dataset.grande;
         const picture = img.closest("picture");
         if (picture) {
             const source = picture.querySelector('source[type="image/webp"]');

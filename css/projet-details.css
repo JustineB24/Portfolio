@@ -26,7 +26,6 @@
     padding: calc(var(--sous-header) + 5.5rem) max(3rem, calc(50% - 560px + 1rem)) 2.75rem;
     margin: calc(-1 * var(--sous-header)) -1rem 0;
     text-align: left; /* Calé sur la colonne de contenu, comme les bandeaux des autres pages */
-    animation: fadeInUp 0.6s ease both;
 }
 
 /* Quadrillage de l'écran de jeu par-dessus le dégradé, posé en couche à part parce que

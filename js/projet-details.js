@@ -1009,4 +1009,7 @@ if (!projetId || !projets[projetId]) {
             projetLinkContainer.setAttribute('hidden', '');
         }
     }
+
+    // La fiche est complète : elle peut s'afficher sans que rien ne bouge (voir projet-details.css)
+    if (detailsWrap) detailsWrap.classList.add("est-rempli");
 }

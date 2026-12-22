@@ -14,6 +14,13 @@
     --accent-dark: var(--hero-color-dark, var(--primary-dark));
 }
 
+/* Masquée jusqu'au remplissage par le script, sinon tout le contenu saute d'un coup.
+   La hauteur réservée garde le pied de page hors de l'écran pendant ce temps */
+.projet-details:not(.est-rempli) {
+    visibility: hidden;
+    min-height: 100vh;
+}
+
 /* ===== Hero ===== */
 /* Dégradé pleine largeur, contenu recentré sur la colonne de lecture */
 .projet-hero {

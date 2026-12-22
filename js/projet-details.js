@@ -38,7 +38,7 @@ const projets = {
             {src: "../assets/projets/yabt/Logo.png", legende: "Logo, réalisé par un camarade en webdesign"},
             {src: "../assets/projets/yabt/Nuancier.png", legende: "Nuancier de l'identité visuelle"}
         ],
-        description: "Projet fil rouge du Bachelor Chef de projet développement et data, mené à quatre depuis février 2026. YABT est une application web de blind test musical multijoueur en temps réel. Les joueurs créent ou rejoignent une partie par un code ou un QR code, discutent dans le salon et s'affrontent sur des extraits musicaux issus de l'API Deezer. La version 1 livrée propose le mode Classique, des comptes avec avatar et l'historique des parties. Les quatre autres modes (Speedrun, Battle Royale, Jackpot, Combo Breaker) sont annoncés dans l'interface comme à venir. Le mode quiz et la création de blind tests sont développés et testés, mais restent fermés tant que le moteur de jeu ne sait pas les dérouler : l'équipe a préféré ne pas ouvrir une fonctionnalité qui mène à une impasse. L'identité visuelle est un travail à plusieurs mains : le logo a été réalisé par un camarade en webdesign, et les icônes néon ont été générées par IA. Le projet suit une méthode Agile, Scrum et Kanban sur Jira.",
+        description: "Projet fil rouge du Bachelor Chef de projet développement et data, mené à quatre depuis février 2026. YABT est une application web de blind test musical multijoueur en temps réel. Les joueurs créent ou rejoignent une partie par un code ou un QR code, discutent dans le salon et s'affrontent sur des extraits musicaux issus de l'API Deezer.\n\nLa version 1 livrée propose le mode Classique, des comptes avec avatar et l'historique des parties. Les quatre autres modes (Speedrun, Battle Royale, Jackpot, Combo Breaker) sont annoncés dans l'interface comme à venir. Le mode quiz et la création de blind tests sont développés et testés, mais restent fermés tant que le moteur de jeu ne sait pas les dérouler : l'équipe a préféré ne pas ouvrir une fonctionnalité qui mène à une impasse.\n\nL'identité visuelle est un travail à plusieurs mains : le logo a été réalisé par un camarade en webdesign, et les icônes néon ont été générées par IA. Le projet suit une méthode Agile, Scrum et Kanban sur Jira.",
         technologies: ["React", "Vite", "Tailwind CSS", "Node.js", "Express", "Socket.io", "Sequelize", "MySQL", "Looping", "Docker", "Traefik", "Jest", "Vitest", "ESLint", "GitHub Actions", "Figma", "GitHub"],
         statut: "V1 livrée",
         etudeDeCas: {
@@ -88,7 +88,7 @@ const projets = {
             {src: "../assets/projets/flouflix/Detail.jpg", legende: "Le détail d'une série, avec son bouton favori à presser huit fois"},
             {src: "../assets/projets/flouflix/Favoris.jpg", legende: "Un favori, signalé en rouge vif"}
         ],
-        description: "Application mobile de recherche de films et de séries, construite à deux en deux jours pendant le Bachelor. La contrainte était inversée : produire volontairement l'interface la plus laide et la moins utilisable possible. L'exercice avait deux objectifs, découvrir React Native et Expo, et pousser les mauvaises pratiques d'ergonomie assez loin pour comprendre pourquoi ce sont de mauvaises pratiques. Sous la couche ratée, l'application fonctionne vraiment. Trois écrans, liste, détail et favoris, avec recherche et filtres construits sur les données de l'API TVmaze. Les favoris sont gérés en CRUD, leur état partagé entre les écrans par un contexte React.",
+        description: "Application mobile de recherche de films et de séries, construite à deux en deux jours pendant le Bachelor. La contrainte était inversée : produire volontairement l'interface la plus laide et la moins utilisable possible. L'exercice avait deux objectifs, découvrir React Native et Expo, et pousser les mauvaises pratiques d'ergonomie assez loin pour comprendre pourquoi ce sont de mauvaises pratiques.\n\nSous la couche ratée, l'application fonctionne vraiment. Trois écrans, liste, détail et favoris, avec recherche et filtres construits sur les données de l'API TVmaze. Les favoris sont gérés en CRUD, leur état partagé entre les écrans par un contexte React.",
         liens: [
             {libelle: "Dépôt GitHub", url: "https://github.com/JustineB24/flouflix"},
             {libelle: "API TVmaze", url: "https://www.tvmaze.com/api"}
@@ -99,7 +99,7 @@ const projets = {
         titre: "API Limite Limite",
         date: "Septembre 2026",
         images: [{src: "../assets/projets/limite_limite/Reponse_API.png", legende: "Une question et une réponse tirées au hasard par l'API"}],
-        description: "Exercice de Bachelor réalisé en binôme, dont le sujet était la chaîne d'intégration et de déploiement continus plus que l'application elle-même. L'application est volontairement petite : une API PHP 8.2 qui renvoie en JSON une association tirée au hasard entre une carte question à trou et une carte réponse, sur le principe du jeu Limite Limite. Le code suit une architecture MVC légère, et le contrôleur reçoit sa connexion à la base par injection de dépendances, ce qui permet de le tester avec un mock sans base réelle. L'environnement tient dans Docker Compose, un service PHP et un service MySQL 8 initialisé par un script SQL. À chaque push ou pull request sur les branches develop et prod, GitHub Actions audite les dépendances avec Composer, vérifie le respect du standard PSR-12 avec PHP_CodeSniffer et lance les tests PHPUnit. À la fin de cette intégration, un second workflow déploie le code par SSH sur un VPS, dans un environnement de développement puis de production. Le travail suit le même circuit : développement sur develop, puis passage en production par pull request.",
+        description: "Exercice de Bachelor réalisé en binôme, dont le sujet était la chaîne d'intégration et de déploiement continus plus que l'application elle-même. L'application est volontairement petite : une API PHP 8.2 qui renvoie en JSON une association tirée au hasard entre une carte question à trou et une carte réponse, sur le principe du jeu Limite Limite.\n\nLe code suit une architecture MVC légère, et le contrôleur reçoit sa connexion à la base par injection de dépendances, ce qui permet de le tester avec un mock sans base réelle. L'environnement tient dans Docker Compose, un service PHP et un service MySQL 8 initialisé par un script SQL.\n\nÀ chaque push ou pull request sur les branches develop et prod, GitHub Actions audite les dépendances avec Composer, vérifie le respect du standard PSR-12 avec PHP_CodeSniffer et lance les tests PHPUnit. À la fin de cette intégration, un second workflow déploie le code par SSH sur un VPS, dans un environnement de développement puis de production. Le travail suit le même circuit : développement sur develop, puis passage en production par pull request.",
         technologies: ["PHP", "MySQL", "Docker", "GitHub"],
         liens: [
             {libelle: "Dépôt GitHub", url: "https://github.com/JustineB24/limite-limite"}
@@ -122,7 +122,7 @@ const projets = {
             {src: "../assets/projets/keep_eat/User_stories.jpg", legende: "Les user stories et les catégories du frigo"},
             {src: "../assets/projets/keep_eat/Parcours.jpg", legende: "Le parcours utilisateur pour trouver une recette"}
         ],
-        description: "Défi de conception UX/UI mené en équipe de trois au début du Bachelor. Il fallait imaginer et maquetter sur Figma une application mobile qui propose des recettes à partir de ce qu'on a déjà dans son frigo, pour moins gaspiller. On est partis d'une carte des fonctionnalités, de user stories et d'un parcours utilisateur, puis on est passés par le zoning et les wireframes avant les maquettes finales, avec un petit design system de couleurs, de typographies et de composants. Le projet a aussi son identité, une mascotte pomme de terre et l'histoire de Marc, un ancien cuisinier écœuré par le gaspillage. C'était un exercice de conception, sans code. Sur les maquettes, la photo de profil d'un camarade a été remplacée par la mascotte.",
+        description: "Défi de conception UX/UI mené en équipe de trois au début du Bachelor. Il fallait imaginer et maquetter sur Figma une application mobile qui propose des recettes à partir de ce qu'on a déjà dans son frigo, pour moins gaspiller.\n\nOn est partis d'une carte des fonctionnalités, de user stories et d'un parcours utilisateur, puis on est passés par le zoning et les wireframes avant les maquettes finales, avec un petit design system de couleurs, de typographies et de composants.\n\nLe projet a aussi son identité, une mascotte pomme de terre et l'histoire de Marc, un ancien cuisinier écœuré par le gaspillage. C'était un exercice de conception, sans code. Sur les maquettes, la photo de profil d'un camarade a été remplacée par la mascotte.",
         technologies: ["Figma"],
     },
     "grimoire-recettes": {
@@ -137,7 +137,7 @@ const projets = {
             {src: "../assets/projets/grimoire_recettes/Fiche_sombre.png", legende: "Fiche recette en thème sombre"},
             {src: "../assets/projets/grimoire_recettes/Maquette.png", legende: "Maquette de départ, dessinée sur tablette"}
         ],
-        description: "Projet personnel réalisé dans le but de tester les capacités des intelligences artificielles en développement. Le point de départ : une simple idée de carnet de recettes numérique et une maquette rapide dessinée sur tablette, la dernière image de la galerie. Le cahier des charges a été rédigé avec Gemini (Google), puis l'intégralité du code a été générée par Claude Code (Anthropic). Le résultat est une application web complète (PWA installable comme une appli sur téléphone et utilisable hors ligne) avec recherche en temps réel, calculateur de portions, minuteur intégré, mode sombre et liste de courses, le tout en HTML, CSS et JavaScript vanilla, sans aucune ligne de code écrite manuellement.",
+        description: "Projet personnel réalisé dans le but de tester les capacités des intelligences artificielles en développement. Le point de départ : une simple idée de carnet de recettes numérique et une maquette rapide dessinée sur tablette, la dernière image de la galerie. Le cahier des charges a été rédigé avec Gemini (Google), puis l'intégralité du code a été générée par Claude Code (Anthropic).\n\nLe résultat est une application web complète (PWA installable comme une appli sur téléphone et utilisable hors ligne) avec recherche en temps réel, calculateur de portions, minuteur intégré, mode sombre et liste de courses, le tout en HTML, CSS et JavaScript vanilla, sans aucune ligne de code écrite manuellement.",
         technologies: ["HTML", "CSS", "JavaScript", "Claude Code"],
         liens: [
             {libelle: "Gemini", url: "https://gemini.google.com/"},
@@ -164,7 +164,7 @@ const projets = {
             {src: "../assets/projets/panada_food/Ecran_chargement.jpg", legende: "Écran de chargement"},
             {src: "../assets/projets/panada_food/Palette.png", legende: "La palette de couleurs du site, montée sur Coolors"}
         ],
-        description: "Développement d'un site web vitrine pour le restaurant Panada Food sur une durée de 6 semaines en deuxième année de BTS SIO, en binôme avec une collègue. Le restaurant venait d'ouvrir et ne possédait aucune présence en ligne. On s'est déplacées sur place pour récolter les informations et comprendre les attentes du gérant, puis on a conçu et développé le site de A à Z. Le site inclut une page d'accueil, le menu du restaurant, un formulaire de contact et les mentions légales conformes au RGPD. Il a été mis en ligne via un hébergement OVH. Le gérant souhaitait aussi pouvoir prendre les commandes en ligne : on a commencé une seconde version en PHP avec une base MySQL, où le menu, les boissons et les sauces devenaient des tables et où un panier apparaissait. Elle n'a pas abouti, faute de temps sur six semaines, et n'a jamais été mise en ligne.",
+        description: "Développement d'un site web vitrine pour le restaurant Panada Food sur une durée de 6 semaines en deuxième année de BTS SIO, en binôme avec une collègue. Le restaurant venait d'ouvrir et ne possédait aucune présence en ligne. On s'est déplacées sur place pour récolter les informations et comprendre les attentes du gérant, puis on a conçu et développé le site de A à Z.\n\nLe site inclut une page d'accueil, le menu du restaurant, un formulaire de contact et les mentions légales conformes au RGPD. Il a été mis en ligne via un hébergement OVH.\n\nLe gérant souhaitait aussi pouvoir prendre les commandes en ligne : on a commencé une seconde version en PHP avec une base MySQL, où le menu, les boissons et les sauces devenaient des tables et où un panier apparaissait. Elle n'a pas abouti, faute de temps sur six semaines, et n'a jamais été mise en ligne.",
         technologies: ["HTML", "CSS", "JavaScript"],
         liens: [
             {libelle: "Voir le projet en ligne", url: "https://panadafood.ovh"},
@@ -202,7 +202,7 @@ const projets = {
             {src: "../assets/projets/sio_shop/Employe.png", legende: "Fiche employé"},
             {src: "../assets/projets/sio_shop/AjoutEmploye.png", legende: "Création d'un employé"}
         ],
-        description: "Application de gestion commerciale développée dans Visual Studio sous Windows Forms pour une concession automobile fictive, sujet d'un projet de BTS. Ce projet propose une interface permettant aux employés de gérer les clients, les véhicules en stock et les ventes. L'application intègre une connexion par identifiant, avec des droits différents pour l'administrateur et les employés, une liaison directe avec une base de données SQL, ainsi qu'un module de création de factures au format PDF. Les utilisateurs peuvent rechercher, ajouter et modifier clients et produits, saisir des ventes avec calcul automatique du prix TTC, et suivre l'évolution des stocks en temps réel. La structure suit les principes de la programmation orientée objet.",
+        description: "Application de gestion commerciale développée dans Visual Studio sous Windows Forms pour une concession automobile fictive, sujet d'un projet de BTS. Ce projet propose une interface permettant aux employés de gérer les clients, les véhicules en stock et les ventes.\n\nL'application intègre une connexion par identifiant, avec des droits différents pour l'administrateur et les employés, une liaison directe avec une base de données SQL, ainsi qu'un module de création de factures au format PDF. Les utilisateurs peuvent rechercher, ajouter et modifier clients et produits, saisir des ventes avec calcul automatique du prix TTC, et suivre l'évolution des stocks en temps réel. La structure suit les principes de la programmation orientée objet.",
         technologies: ["WinForms", "C#", "MySQL", "XAMPP", "Visual Studio"],
         liens: [
             {libelle: "Dépôt GitHub", url: "https://github.com/JustineB24/sio-shop"}
@@ -236,7 +236,7 @@ const projets = {
             {src: "../assets/projets/mairie_de_cauffry/Prototypes_logo_1.png", legende: "Prototypes de logo réalisés sur Canva, autour du bâtiment et de la commune"},
             {src: "../assets/projets/mairie_de_cauffry/Prototypes_logo_2.png", legende: "Six autres pistes de logo sur Canva, du trait à l'aplat de couleur"}
         ],
-        description: "Stage de 4 semaines en première année de BTS SIO, à la mairie de Cauffry, pour le nouveau site de la commune. Le site lui-même est un produit de l'Adico (Association pour le développement et l'innovation numérique des collectivités), le prestataire de la commune, bâti sur leur plateforme mutualisée : je n'en ai pas écrit le code. Mon travail portait sur le contenu et la structure, après un premier prototype du site en HTML et CSS monté sur VS Code. L'ancien site étant devenu indisponible, j'ai récupéré ses pages via la Wayback Machine, rempli le recueil de besoins, conçu l'arborescence des rubriques, puis préparé et déposé les documents sur Adicloud, en les structurant pour qu'ils s'affichent correctement. En parallèle, j'ai sauvegardé les mails de la maire vers un disque dur externe et proposé à la commune des prototypes de logo réalisés sur Canva.",
+        description: "Stage de 4 semaines en première année de BTS SIO, à la mairie de Cauffry, pour le nouveau site de la commune. Le site lui-même est un produit de l'Adico (Association pour le développement et l'innovation numérique des collectivités), le prestataire de la commune, bâti sur leur plateforme mutualisée : je n'en ai pas écrit le code. Mon travail portait sur le contenu et la structure, après un premier prototype du site en HTML et CSS monté sur VS Code.\n\nL'ancien site étant devenu indisponible, j'ai récupéré ses pages via la Wayback Machine, rempli le recueil de besoins, conçu l'arborescence des rubriques, puis préparé et déposé les documents sur Adicloud, en les structurant pour qu'ils s'affichent correctement. En parallèle, j'ai sauvegardé les mails de la maire vers un disque dur externe et proposé à la commune des prototypes de logo réalisés sur Canva.",
         technologies: ["Canva", "VS Code"],
         liens: [
             {libelle: "Voir le projet en ligne", url: "https://mairiecauffry.fr/"},
@@ -331,7 +331,10 @@ if (!projetId || !projets[projetId]) {
 
     // Meta sociales (Open Graph + Twitter Cards)
     const metaTitre = 'Portfolio | ' + projets[projetId].titre;
-    const metaDesc = projets[projetId].description.substring(0, 200);
+    // Une ligne vide dans la description sépare deux paragraphes
+    const paragraphes = projets[projetId].description.split("\n\n");
+    const descriptionPlate = paragraphes.join(" ");
+    const metaDesc = descriptionPlate.substring(0, 200);
 
     const ogTitle = document.querySelector('meta[property="og:title"]');
     const ogDesc = document.querySelector('meta[property="og:description"]');
@@ -371,14 +374,20 @@ if (!projetId || !projets[projetId]) {
     }
 
     const descriptionEl = document.getElementById("projet-description");
-    if (descriptionEl) descriptionEl.textContent = projets[projetId].description;
+    if (descriptionEl) {
+        descriptionEl.replaceChildren(...paragraphes.map(function (texte) {
+            const p = document.createElement("p");
+            p.textContent = texte;
+            return p;
+        }));
+    }
 
     // Données structurées du projet (JSON-LD CreativeWork) pour le SEO
     const donneesProjet = {
         "@context": "https://schema.org",
         "@type": "CreativeWork",
         "name": projets[projetId].titre,
-        "description": projets[projetId].description.substring(0, 300),
+        "description": descriptionPlate.substring(0, 300),
         "author": {"@type": "Person", "name": "Justine BLIN"},
         "keywords": (projets[projetId].technologies || []).join(", "),
         "inLanguage": "fr",

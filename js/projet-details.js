@@ -14,6 +14,9 @@ function normaliserImage(image) {
     return typeof image === "string" ? {src: image, legende: ""} : image;
 }
 
+// Chaque capture existe aussi en .webp, servie par <picture>
+const versWebp = src => src.replace(/\.(png|jpe?g)$/i, ".webp");
+
 const projets = {
     "yabt": {
         titre: "YABT (Yet Another Blind Test)",
@@ -653,7 +656,7 @@ if (!projetId || !projets[projetId]) {
         wrapper.classList.add("projet-image-wrapper");
         const picture = document.createElement("picture");
         const source = document.createElement("source");
-        source.srcset = images[0].src.replace(/\.(png|jpg|jpeg|PNG|JPG)$/i, ".webp");
+        source.srcset = versWebp(images[0].src);
         source.type = "image/webp";
         const img = document.createElement("img");
         img.src = images[0].src;
@@ -713,7 +716,7 @@ if (!projetId || !projets[projetId]) {
 
             const picture = document.createElement("picture");
             const source = document.createElement("source");
-            source.srcset = image.src.replace(/\.(png|jpg|jpeg|PNG|JPG)$/i, ".webp");
+            source.srcset = versWebp(image.src);
             source.type = "image/webp";
             const img = document.createElement("img");
             img.src = image.src;
@@ -802,7 +805,7 @@ if (!projetId || !projets[projetId]) {
                 const index = indexVignette(k);
                 const img = bouton.querySelector("img");
                 img.src = images[index].src;
-                bouton.querySelector("source").srcset = images[index].src.replace(/\.(png|jpg|jpeg|PNG|JPG)$/i, ".webp");
+                bouton.querySelector("source").srcset = versWebp(images[index].src);
                 const texte = texteAlternatif(images[index], index);
                 const reste = images.length - 3;
                 if (avecReste && k === 2) {
@@ -872,7 +875,7 @@ if (!projetId || !projets[projetId]) {
 
             const pictureModale = document.createElement("picture");
             const sourceModale = document.createElement("source");
-            sourceModale.srcset = slides[indexModale].src.replace(/\.(png|jpg|jpeg|PNG|JPG)$/i, ".webp");
+            sourceModale.srcset = versWebp(slides[indexModale].src);
             sourceModale.type = "image/webp";
             const imgModale = document.createElement("img");
             imgModale.src = slides[indexModale].src;
@@ -911,7 +914,7 @@ if (!projetId || !projets[projetId]) {
             function mettreAJourImage() {
                 imgModale.src = slides[indexModale].src;
                 imgModale.alt = slides[indexModale].alt;
-                sourceModale.srcset = slides[indexModale].src.replace(/\.(png|jpg|jpeg|PNG|JPG)$/i, ".webp");
+                sourceModale.srcset = versWebp(slides[indexModale].src);
                 remplirCompteur(compteurModale, indexModale);
             }
 

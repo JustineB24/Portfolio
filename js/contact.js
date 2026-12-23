@@ -39,10 +39,10 @@
             champsInvalides.push(champs.nom);
         }
         if (!email) {
-            erreurs.push('L\'email est requis.');
+            erreurs.push('L\'adresse e-mail est requise.');
             champsInvalides.push(champs.email);
         } else if (!regexEmail.test(email)) {
-            erreurs.push('L\'email n\'est pas valide.');
+            erreurs.push('L\'adresse e-mail n\'est pas valide.');
             champsInvalides.push(champs.email);
         }
         if (!sujet) {

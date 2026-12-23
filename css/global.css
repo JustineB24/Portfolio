@@ -93,7 +93,7 @@ footer :focus-visible {
     --main-bg-rgb: 18, 18, 18;
     --card-background: #23242b;
     --text-muted: #9e9e9e;
-    /* Écran un ton au-dessus du fond de page. Rouge éclairci : 4,66:1 en texte sur ce fond */
+    /* Écran un ton au-dessus du fond de page, rouge éclairci pour rester lisible en texte */
     --ecran-fond: #25262f;
     --ecran-texte: #ececf1;
     --ecran-gris: #b8b8c4;
@@ -1109,7 +1109,6 @@ footer {
 }
 
 /* Transitions douces au changement de thème */
-.card-competence,
 .timeline-content,
 .card,
 .filtre-btn,
@@ -1317,8 +1316,7 @@ body.page-exit main {
 }
 
 /* Container queries des cartes */
-.projet-container,
-.card-container {
+.projet-container {
     container-type: inline-size;
 }
 
@@ -1445,7 +1443,7 @@ body.page-exit main {
     }
 
     .titre-nom {
-        font-size: 0.85rem;
+        font-size: var(--texte-md);
         padding: 2px 4px;
         margin-left: 3rem;
         gap: 0.4rem;

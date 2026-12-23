@@ -197,7 +197,8 @@ function genererFooter(chemin) {
 
 // Chargé en defer, le DOM est déjà prêt
 (function () {
-    const chemin = window.location.pathname.includes('/pages/') ? '../' : './';
+    // Une page à <base> (la 404) a ses liens déjà résolus depuis la racine du site
+    const chemin = document.querySelector('base[href]') ? './' : (window.location.pathname.includes('/pages/') ? '../' : './');
 
     genererHeader(chemin);
     genererFooter(chemin);

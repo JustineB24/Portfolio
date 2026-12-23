@@ -9,6 +9,10 @@
 
 <head>
     <meta charset="UTF-8">
+    <!-- GitHub Pages sert cette page à toute adresse absente, à n'importe quelle profondeur :
+         les chemins partent donc de la racine du site, ramenée à / quand il est servi en local -->
+    <base href="/Portfolio/">
+    <script>if (!location.pathname.startsWith('/Portfolio/')) document.querySelector('base').href = '/'</script>
     <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="strict-origin-when-cross-origin">

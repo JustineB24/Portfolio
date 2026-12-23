@@ -204,6 +204,7 @@
 .tech-logo {
     width: 1.4rem;
     height: 1.4rem;
+    object-fit: contain;
     vertical-align: middle;
 }
 

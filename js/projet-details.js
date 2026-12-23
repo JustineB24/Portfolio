@@ -72,7 +72,7 @@ const projets = {
                 "Un ERP en PHP et PostgreSQL, utilisé chaque jour sur plusieurs sites. J'ai fait d'un filtre existant un moteur commun à tous les tableaux, migré l'interface de Bootstrap vers Tailwind CSS écran par écran, et passé plus de 400 fichiers à l'autoload PSR-4. J'ai aussi optimisé des pages lentes : à l'ouverture d'une facture, on est passé de 201 requêtes à une seule.",
                 "Un outil de gestion de projet interne, en SvelteKit et TypeScript, déjà bien avancé quand je l'ai rejoint. J'ai maquetté puis refait plusieurs écrans (la journée, les projets, les équipes, les droits) et corrigé les défauts trouvés en m'en servant.",
                 "La réécriture en Next.js de l'intranet d'un client, à partir d'une maquette existante : connexion par l'annuaire LDAP, droits vérifiés côté serveur, annuaire, documents, galeries, et le pipeline GitLab qui contrôle et déploie.",
-                "Lors d'un challenge interne, une proposition de refonte du site vitrine de l'entreprise, faite à deux avec Claude. Mon collègue a posé la première version de la page, puis j'ai repris l'essentiel : contenus, références, accessibilité, référencement et performances."
+                "Lors d'un challenge interne, une proposition de refonte du site vitrine de l'entreprise, faite avec un collègue et Claude Code. Il a posé la première version de la page, puis j'ai repris l'essentiel : contenus, références, accessibilité, référencement et performances."
             ],
             resultat: "Travailler dans une grosse base de code sans rien casser, et passer d'un projet ancien en PHP à des outils récents en SvelteKit ou en Next.js sans perdre ses repères."
         }

@@ -259,9 +259,13 @@ if (!projetId || !projets[projetId]) {
     const main = document.querySelector("main");
     if (main) {
         main.textContent = "";
+        const h1 = document.createElement("h1");
+        h1.classList.add('projet-introuvable-titre');
+        h1.textContent = "Projet introuvable";
+        main.appendChild(h1);
         const p = document.createElement("p");
         p.classList.add('projet-introuvable');
-        p.textContent = "Projet introuvable. ";
+        p.textContent = "Ce projet n'existe pas ou a changé d'adresse. ";
         const a = document.createElement("a");
         a.href = "projets.html";
         a.textContent = "Retour aux projets";
@@ -591,7 +595,7 @@ if (!projetId || !projets[projetId]) {
 
             const iconeDiv = document.createElement("div");
             iconeDiv.classList.add("etude-etape-icone");
-            iconeDiv.innerHTML = '<i class="fas ' + etape.icone + '"></i>';
+            iconeDiv.innerHTML = '<i class="fas ' + etape.icone + '" aria-hidden="true"></i>';
             bloc.appendChild(iconeDiv);
 
             const contenuDiv = document.createElement("div");

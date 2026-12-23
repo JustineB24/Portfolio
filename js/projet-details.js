@@ -694,22 +694,10 @@ if (!projetId || !projets[projetId]) {
         track.classList.add("carrousel-track");
 
         images.forEach((image, index) => {
-            // Vrai bouton pour Entrée/Espace. Styles inline pour garder l'empilement
-            // des slides sans toucher au CSS.
             const boutonSlide = document.createElement("button");
             boutonSlide.type = "button";
             boutonSlide.classList.add("carrousel-slide-btn");
             boutonSlide.setAttribute("aria-label", "Agrandir : " + texteAlternatif(image, index));
-            boutonSlide.style.position = index === 0 ? "relative" : "absolute";
-            boutonSlide.style.top = "0";
-            boutonSlide.style.left = "0";
-            boutonSlide.style.width = "100%";
-            boutonSlide.style.height = "100%";
-            boutonSlide.style.padding = "0";
-            boutonSlide.style.border = "none";
-            boutonSlide.style.background = "none";
-            boutonSlide.style.cursor = "pointer";
-            boutonSlide.style.display = "block";
             // Slides empilées : sans `visibility`, les boutons invisibles restaient cliquables
             // et la modale s'ouvrait sur la dernière image au lieu de celle affichée.
             boutonSlide.style.visibility = index === 0 ? "visible" : "hidden";

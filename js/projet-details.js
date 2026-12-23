@@ -334,18 +334,26 @@ if (!projetId || !projets[projetId]) {
     // Une ligne vide dans la description sépare deux paragraphes
     const paragraphes = projets[projetId].description.split("\n\n");
     const descriptionPlate = paragraphes.join(" ");
-    const metaDesc = descriptionPlate.substring(0, 200);
+    // Coupée à un espace pour ne pas finir sur un demi-mot dans un résultat de recherche
+    const metaDesc = descriptionPlate.length > 160
+        ? descriptionPlate.slice(0, descriptionPlate.lastIndexOf(" ", 157)).replace(/[.,:]+$/, "") + "…"
+        : descriptionPlate;
+    // Adresse de la fiche sans paramètre parasite (?saison=, suivi…)
+    const adresseFiche = window.location.origin + window.location.pathname + "?id=" + encodeURIComponent(projetId);
 
     const ogTitle = document.querySelector('meta[property="og:title"]');
     const ogDesc = document.querySelector('meta[property="og:description"]');
     const ogUrl = document.querySelector('meta[property="og:url"]');
+    const metaDescription = document.querySelector('meta[name="description"]');
     if (ogTitle) ogTitle.setAttribute('content', metaTitre);
     if (ogDesc) ogDesc.setAttribute('content', metaDesc);
-    if (ogUrl) ogUrl.setAttribute('content', window.location.href);
+    if (metaDescription) metaDescription.setAttribute('content', metaDesc);
+    if (ogUrl) ogUrl.setAttribute('content', adresseFiche);
 
-    // Canonical propre à chaque projet (inclut le ?id=)
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', window.location.href);
+    // Canonical créé ici seulement : un canonical statique sans ?id= désignerait « Projet introuvable »
+    const canonical = document.querySelector('link[rel="canonical"]')
+        || document.head.appendChild(Object.assign(document.createElement("link"), {rel: "canonical"}));
+    canonical.href = adresseFiche;
 
     // Twitter accepte aussi bien property="twitter:*" que name="twitter:*"
     const twitterTitle = document.querySelector('meta[name="twitter:title"], meta[property="twitter:title"]');

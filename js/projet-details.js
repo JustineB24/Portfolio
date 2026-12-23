@@ -575,8 +575,7 @@ if (!projetId || !projets[projetId]) {
         titreEtude.classList.add("title-blocs");
         // Une fiche peut renommer le bloc et ses étapes, comme le Grimoire qui décrit une méthode
         const intertitres = etude.intertitres || ["Le contexte", "La réflexion", "Les défis rencontrés", "Le résultat"];
-        titreEtude.innerHTML = '<i class="fas fa-lightbulb" aria-hidden="true"></i> ';
-        titreEtude.append(etude.titre || "Étude de cas");
+        titreEtude.textContent = etude.titre || "Étude de cas";
         sectionEtude.appendChild(titreEtude);
 
         const etapes = [

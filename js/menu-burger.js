@@ -13,8 +13,9 @@ if (menuLateral && caseMenu) {
     // Élément à qui rendre le focus à la fermeture
     let dernierFocus = null;
 
+    // La case en tête de la boucle de tabulation : sans elle, seul Échap refermait le menu au clavier
     function liensMenu() {
-        return Array.from(menuLateral.querySelectorAll('a[href]'));
+        return [caseMenu, ...menuLateral.querySelectorAll('a[href]')];
     }
 
     function appliquerEtat(estOuvert) {
@@ -26,9 +27,10 @@ if (menuLateral && caseMenu) {
 
         if (estOuvert) {
             dernierFocus = caseMenu;
+            // Focus sur le premier lien, la case qui ferme le menu vient juste avant
             const liens = liensMenu();
-            if (liens.length > 0) {
-                liens[0].focus();
+            if (liens.length > 1) {
+                liens[1].focus();
             }
         } else if (dernierFocus) {
             dernierFocus.focus();
@@ -57,24 +59,15 @@ if (menuLateral && caseMenu) {
             return;
         }
 
-        // Tab reste piégé dans le panneau ouvert
+        // Tab reste piégé dans le panneau ouvert, case comprise. Géré ici en entier : la case est
+        // hors du panneau, et Safari saute les liens au Tab
         if (e.key === 'Tab') {
             const liens = liensMenu();
-            if (liens.length === 0) return;
-            const premier = liens[0];
-            const dernier = liens[liens.length - 1];
-
-            if (e.shiftKey) {
-                if (document.activeElement === premier || !menuLateral.contains(document.activeElement)) {
-                    e.preventDefault();
-                    dernier.focus();
-                }
-            } else {
-                if (document.activeElement === dernier || !menuLateral.contains(document.activeElement)) {
-                    e.preventDefault();
-                    premier.focus();
-                }
-            }
+            const position = liens.indexOf(document.activeElement);
+            const pas = e.shiftKey ? -1 : 1;
+            const suivant = position === -1 ? (e.shiftKey ? liens.length - 1 : 0) : position + pas;
+            e.preventDefault();
+            liens[(suivant + liens.length) % liens.length].focus();
         }
     });
 }

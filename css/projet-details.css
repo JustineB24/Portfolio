@@ -310,11 +310,6 @@
     margin: 0 0 2rem;
 }
 
-.etude-de-cas .title-blocs i {
-    color: var(--accent);
-    margin-right: 0.4rem;
-}
-
 .etude-timeline {
     position: relative;
     counter-reset: etape;

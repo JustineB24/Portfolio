@@ -6,7 +6,6 @@
 
 # Dossiers locales
 audit/
-problemes-ide/
 
 # Claude Code
 .claude/

@@ -482,7 +482,7 @@ if (!projetId || !projets[projetId]) {
             "node.js": "nodejs",
             "socket.io": "socket-io",
             "next.js": "nextjs",
-            "tailwind css": "tailwind", "react native": "react", "expo": "expo",
+            "tailwind css": "tailwind", "react native": "react",
             "github actions": "github-actions",
             "claude code": "claude-code",
             "visual studio": "visual-studio",

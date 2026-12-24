@@ -366,7 +366,6 @@
 .qui-suis-je p:not(.section-eyebrow) {
     font-size: 1.1rem;
     line-height: 1.8;
-    opacity: 0.85;
     margin-bottom: 2rem;
 }
 

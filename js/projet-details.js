@@ -313,7 +313,7 @@ if (!projetId || !projets[projetId]) {
 
     const titreProjet = document.getElementById("projet-title");
     if (titreProjet) titreProjet.textContent = projets[projetId].titre;
-    document.title = projets[projetId].titre + " | Justine Blin";
+    document.title = projets[projetId].titre + " | Justine BLIN";
 
     if (titreProjet && projets[projetId].date) {
         const dateEl = document.createElement("span");
@@ -337,7 +337,7 @@ if (!projetId || !projets[projetId]) {
     }
 
     // Meta sociales (Open Graph + Twitter Cards)
-    const metaTitre = projets[projetId].titre + ' | Justine Blin';
+    const metaTitre = projets[projetId].titre + ' | Justine BLIN';
     // Une ligne vide dans la description sépare deux paragraphes
     const paragraphes = projets[projetId].description.split("\n\n");
     const descriptionPlate = paragraphes.join(" ");

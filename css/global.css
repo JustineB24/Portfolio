@@ -609,6 +609,12 @@ p {
     transition: bottom 200ms, transform 200ms 100ms;
 }
 
+/* La case est masquée : son focus clavier se montre sur l'icône */
+.check-icon:focus-visible + .icon-menu {
+    outline: 2px solid var(--header-text-color);
+    outline-offset: 4px;
+}
+
 .check-icon:checked + .icon-menu {
     --pos-y-bar-one: calc(var(--gap) + var(--height-bar));
     --pos-y-bar-three: calc(var(--gap) + var(--height-bar));

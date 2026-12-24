@@ -164,7 +164,7 @@ const projets = {
             {src: "../assets/projets/panada_food/Ecran_chargement.jpg", legende: "Écran de chargement"},
             {src: "../assets/projets/panada_food/Palette.png", legende: "La palette de couleurs du site, montée sur Coolors"}
         ],
-        description: "Développement d'un site web vitrine pour le restaurant Panada Food sur une durée de 6 semaines en deuxième année de BTS SIO, en binôme avec une collègue. Le restaurant venait d'ouvrir et ne possédait aucune présence en ligne. On s'est déplacées sur place pour récolter les informations et comprendre les attentes du gérant, puis on a conçu et développé le site de A à Z.\n\nLe site inclut une page d'accueil, le menu du restaurant, un formulaire de contact et les mentions légales conformes au RGPD. Il a été mis en ligne via un hébergement OVH.\n\nLe gérant souhaitait aussi pouvoir prendre les commandes en ligne : on a commencé une seconde version en PHP avec une base MySQL, où le menu, les boissons et les sauces devenaient des tables et où un panier apparaissait. Elle n'a pas abouti, faute de temps sur six semaines, et n'a jamais été mise en ligne.",
+        description: "Développement d'un site web vitrine pour le restaurant Panada Food sur une durée de 6 semaines en deuxième année de BTS SIO, en binôme avec une collègue. Le restaurant venait d'ouvrir et ne possédait aucune présence en ligne. On s'est déplacées sur place pour récolter les informations et comprendre les attentes du gérant, puis on a conçu et développé tout le site.\n\nLe site inclut une page d'accueil, le menu du restaurant, un formulaire de contact et les mentions légales. Il a été mis en ligne via un hébergement OVH.\n\nLe gérant souhaitait aussi pouvoir prendre les commandes en ligne : on a commencé une seconde version en PHP avec une base MySQL, où le menu, les boissons et les sauces devenaient des tables et où un panier apparaissait. Elle n'a pas abouti, faute de temps sur six semaines, et n'a jamais été mise en ligne.",
         technologies: ["HTML", "CSS", "JavaScript"],
         liens: [
             {libelle: "Voir le projet en ligne", url: "https://panadafood.ovh"},
@@ -175,8 +175,8 @@ const projets = {
             contexte: "Ni maquette ni cahier des charges au départ, et un maître de stage présent de 11 h à 14 h avec de longs délais de réponse. Les informations comme les décisions ont donc dû être cherchées auprès du gérant, puis assumées sans validation immédiate.",
             reflexion: "Six semaines ne suffisaient pas pour finir le site vitrine et mener à bien la version PHP avec commande en ligne. On a tranché pour le site : un site complet valait mieux qu'une vitrine bâclée doublée d'un prototype à moitié fait, même si ça laissait la demande du gérant en suspens.",
             defis: [
-                "Se coordonner en binôme, en partie en télétravail, pour se répartir les tâches efficacement",
-                "Assurer la conformité légale du site : mentions légales, crédits photographiques, respect du RGPD"
+                "Se coordonner en binôme, en partie en télétravail, pour se répartir les tâches efficacement.",
+                "Assurer la conformité légale du site : mentions légales, crédits photographiques, respect du RGPD."
             ],
             resultat: "Livré dans les délais, et le compromis a tenu : le restaurant a eu un site complet plutôt que deux choses inachevées. C'est le premier projet où j'ai eu à décider seule de ce qu'on ne ferait pas."
         }
@@ -244,13 +244,13 @@ const projets = {
         ],
         etudeDeCas: {
             contexte: "Le site n'était pas à écrire mais à remplir : la plateforme et le gabarit venaient du prestataire. Tout l'enjeu tenait donc au contenu, à l'arborescence, et à un délai de quatre semaines pour que toutes les rubriques soient prêtes.",
-            reflexion: "Récupérer les pages archivées ne suffisait pas. Une mairie change d'horaires, d'élus et de tarifs, donc chaque information reprise de l'ancien site devait être revérifiée avant d'être réinjectée. C'est ce tri, et non la récupération, qui a pris le plus de temps.",
+            reflexion: "Récupérer les pages archivées ne suffisait pas. Une mairie change d'horaires, d'élus et de tarifs, donc chaque information reprise de l'ancien site devait être revérifiée avant d'être réinjectée. C'est ce tri qui a pris le plus de temps.",
             defis: [
-                "Corriger une erreur dans l'arborescence Adico : le dossier « Services aux administrés » était manquant, ce qui a nécessité un appel au support",
-                "Gérer en parallèle d'autres missions : sauvegarde des mails Gmail de la maire vers un disque dur avec Mbox Viewer, et propositions de prototypes de logo",
-                "Tenir un délai de 4 semaines pour que le contenu de toutes les rubriques soit prêt"
+                "Corriger une erreur dans l'arborescence Adico : le dossier « Services aux administrés » était manquant, ce qui a nécessité un appel au support.",
+                "Gérer en parallèle d'autres missions : sauvegarde des mails Gmail de la maire vers un disque dur avec Mbox Viewer, et propositions de prototypes de logo.",
+                "Tenir un délai de 4 semaines pour que le contenu de toutes les rubriques soit prêt."
             ],
-            resultat: "Mis en ligne dans les délais, avec son contenu et son arborescence. C'est un stage de découverte, pas un projet de développement : ce que j'en retiens tient au métier plus qu'au code. Travailler avec un prestataire externe et son outil, tenir un délai de quatre semaines en contexte professionnel, et voir fonctionner une collectivité territoriale de l'intérieur."
+            resultat: "Mis en ligne dans les délais, avec son contenu et son arborescence. C'était un stage de découverte, et ce que j'en retiens tient au métier. Travailler avec un prestataire externe et son outil, tenir un délai de quatre semaines en contexte professionnel, et voir fonctionner une collectivité territoriale de l'intérieur."
         }
     }
 };

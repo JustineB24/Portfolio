@@ -341,6 +341,57 @@
     transform: translateY(-2px);
 }
 
+/* ===== Repères chiffrés ===== */
+.projet-chiffres {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.75rem 0;
+}
+
+/* La valeur passe au-dessus de son libellé, qui reste lu en premier */
+.projet-chiffres > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    padding: 1.1rem 1.25rem;
+    border-top: 4px solid var(--accent);
+    background: var(--card-background);
+    text-align: left;
+}
+
+.projet-chiffres dd {
+    margin: 0;
+    color: var(--text-color);
+    font-family: var(--font-titre);
+    font-size: clamp(1.4rem, 3.2vw, 2rem);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.projet-chiffres dt {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    color: var(--text-muted);
+    font-size: var(--texte-lg);
+    line-height: 1.4;
+}
+
+@media (max-width: 480px) {
+    .projet-chiffres {
+        gap: 0.5rem;
+    }
+
+    .projet-chiffres > div {
+        padding: 0.8rem 0.7rem;
+    }
+
+    .projet-chiffres dt {
+        font-size: var(--texte-sm);
+    }
+}
+
 /* ===== Étude de cas ===== */
 /* Les numéros 01 à 04 encodent l'ordre de lecture */
 .etude-de-cas {

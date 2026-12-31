@@ -47,7 +47,7 @@ Dix projets, chacun avec sa fiche détaillée :
 | 🍔 **Panada Food**                   | Site vitrine d'un restaurant, réalisé en stage de BTS  |
 | 📖 **Le Grimoire des Recettes**      | Carnet de recettes familial, PWA en réseau local       |
 | 🎬 **Flouflix**                      | Films et séries en React Native : la pire UI possible  |
-| 🛒 **Sio Shop**                      | Gestion commerciale d'une concession fictive, en C#    |
+| 🛒 **SIO Shop**                      | Gestion commerciale d'une concession fictive, en C#    |
 | 🏛 **Mairie de Cauffry**             | Contenu et arborescence du site de la commune          |
 | 🧊 **Speedcubing**                   | Chronomètre et classement en ligne de Rubik's Cube     |
 | 🃏 **API Limite Limite**             | API PHP testée et déployée par une CI/CD GitHub        |

@@ -41,20 +41,24 @@ const projets = {
             {src: "../assets/projets/yabt/Logo.png", legende: "Logo, réalisé par un camarade en webdesign"},
             {src: "../assets/projets/yabt/Nuancier.png", legende: "Nuancier de l'identité visuelle"}
         ],
-        description: "Projet fil rouge du Bachelor Chef de projet développement et data, mené à quatre depuis février 2026. YABT est une application web de blind test musical multijoueur en temps réel. Les joueurs créent ou rejoignent une partie par un code ou un QR code, discutent dans le salon et s'affrontent sur des extraits musicaux issus de l'API Deezer.\n\nLa version 1 livrée propose le mode Classique, des comptes avec avatar et l'historique des parties. Les quatre autres modes (Speedrun, Battle Royale, Jackpot, Combo Breaker) sont annoncés dans l'interface comme à venir. Le mode quiz et la création de blind tests sont développés et testés, mais restent fermés tant que le moteur de jeu ne sait pas les dérouler : l'équipe a préféré ne pas ouvrir une fonctionnalité qui mène à une impasse.\n\nL'identité visuelle est un travail à plusieurs mains : le logo a été réalisé par un camarade en webdesign, et les icônes néon ont été générées par IA. Le projet suit une méthode Agile, Scrum et Kanban sur Jira.",
+        description: "Un blind test musical multijoueur en temps réel : on rejoint une partie par un code ou un QR code, on discute dans le salon et on s'affronte sur des extraits de l'API Deezer. C'est le projet fil rouge du Bachelor, mené à quatre.\n\nLe logo a été réalisé par un camarade en webdesign, et les icônes néon ont été générées par IA.",
+        chiffres: [
+            {valeur: "4", libelle: "dans l'équipe"},
+            {valeur: "534", libelle: "tests automatisés"},
+            {valeur: "5", libelle: "bugs trouvés par mes tests"}
+        ],
         technologies: ["React", "Vite", "Tailwind CSS", "Node.js", "Express", "Socket.io", "Sequelize", "MySQL", "Looping", "Docker", "Traefik", "Jest", "Vitest", "ESLint", "GitHub Actions", "Figma", "GitHub"],
         statut: "V1 livrée",
         etudeDeCas: {
-            contexte: "L'idée vient d'abord d'une passion pour la musique : c'est ce qui a orienté le choix du sujet parmi tous ceux possibles en Bachelor. Le constat a suivi. Les blind tests entre amis se font souvent sur des applications payantes, limitées en fonctionnalités ou sans vrai mode multijoueur en temps réel. On voulait une alternative gratuite, complète et jouable directement dans le navigateur.",
-            reflexion: "On a commencé par le cahier des charges, les user stories et les maquettes Figma, puis on s'est réparti les rôles. Le socle technique (dépôts, Docker derrière un reverse proxy Traefik, base de données modélisée sur Looping) a été posé dès le début. Au départ, je m'occupais de la création de contenu : l'API des quiz et des blind tests, un proxy vers Deezer et les écrans de création, avec la recherche de morceaux en direct. Mon rôle s'est ensuite étendu à la chaîne musicale, à la sécurité, aux tests et à l'installation du projet. C'est aussi avec ce projet que j'ai appris Figma.",
+            contexte: "Les blind tests entre amis se font souvent sur des applications payantes ou sans vrai temps réel. On voulait une alternative gratuite, jouable dans le navigateur.",
+            reflexion: "Je me suis d'abord occupée de la création de contenu : l'API des quiz et des blind tests, un proxy vers Deezer et les écrans de création. Mon rôle s'est ensuite étendu à la chaîne musicale, à la sécurité, aux tests et à l'installation du projet. J'y ai aussi appris Figma.",
             defis: [
-                "Construire la playlist d'une partie. J'ai écrit un mélange de Fisher-Yates pour que chaque ordre ait autant de chances de sortir, et regroupé les différentes versions d'un même titre.",
-                "Les tests que j'ai écrits sur le moteur de jeu, que je n'avais pas développé, ont trouvé cinq vrais bugs, corrigés dans la foulée.",
-                "Fermer plusieurs failles, dont une qui permettait de lire n'importe quel fichier du serveur en passant par le service des extraits audio.",
-                "L'intégration continue sur GitHub Actions, à partir du squelette d'un camarade. Un job consommait presque tout le quota mensuel parce qu'une connexion à la base n'était jamais fermée.",
-                "S'organiser à quatre avec Git et Jira, et accepter de réduire la version 1 pour livrer quelque chose qui marche."
+                "La playlist : un mélange de Fisher-Yates, et les différentes versions d'un même titre regroupées.",
+                "La sécurité : plusieurs failles fermées, dont une qui laissait lire n'importe quel fichier du serveur.",
+                "L'intégration continue : un job consommait presque tout le quota du mois, à cause d'une connexion jamais fermée.",
+                "L'équipe : s'organiser à quatre avec Git et Jira, et réduire la version 1 pour livrer quelque chose qui marche."
             ],
-            resultat: "La version 1 est livrée et une partie se joue de bout en bout depuis fin juin 2026. Elle s'appuie sur 534 tests automatisés, avec Jest côté serveur et Vitest côté interface, et j'ai largement contribué à cette suite aux côtés de l'équipe. Le projet n'a pas été mis en production et continue. Il reste à brancher les blind tests créés sur le moteur de jeu, à rouvrir le quiz, puis à ajouter les autres modes. Les six premiers visuels sont des captures de l'application, puis viennent les maquettes, les tests, l'intégration continue et le déploiement. Le projet a été soutenu devant le jury du titre professionnel Concepteur développeur d'applications."
+            resultat: "Une partie en mode Classique se joue de bout en bout depuis fin juin 2026, et le projet a été soutenu devant le jury du titre professionnel. Il n'est pas en production. La suite : ouvrir le quiz et les blind tests créés par les joueurs, puis les quatre autres modes."
         }
     },
     "entreprise": {
@@ -62,22 +66,27 @@ const projets = {
         date: "Depuis septembre 2025",
         // Pas de capture : le code et les données appartiennent à l'entreprise et à ses clients
         images: [],
-        description: "Ces projets ont été réalisés chez Litesoft, une société de services qui développe des applications sur mesure, pour ses clients comme pour ses propres équipes. Ils restent anonymes ici : leur code appartient à l'entreprise ou à ses clients. Je travaille par tickets, que le chef de projet me transmet après avoir vu le besoin avec le client, et je les suis souvent du script SQL jusqu'à l'interface. J'utilise Claude Code au quotidien, en relisant chaque proposition.",
+        description: "Mon alternance chez Litesoft, qui développe des applications sur mesure. Les projets restent anonymes : leur code appartient à l'entreprise ou à ses clients. Je travaille par tickets, souvent du script SQL jusqu'à l'interface, avec Claude Code dont je relis chaque proposition.",
+        chiffres: [
+            {valeur: "3", libelle: "applications"},
+            {valeur: "+ de 400", libelle: "fichiers passés en PSR-4"},
+            {valeur: "201 → 1", libelle: "requêtes à l'ouverture d'une facture"}
+        ],
         technologies: ["PHP", "JavaScript", "TypeScript", "PostgreSQL", "jQuery", "Tailwind CSS", "DataTables", "React", "Next.js", "SvelteKit", "Node.js", "Socket.io", "GitLab", "MAMP", "pgAdmin", "Odoo", "Asana", "Playwright", "Vitest", "Claude Code"],
         liens: [
             {libelle: "Litesoft", url: "https://www.litesoft.fr/"}
         ],
         statut: "En production",
         etudeDeCas: {
-            contexte: "J'ai commencé sur un ERP déjà en production depuis plusieurs années, puis on m'a confié des projets plus récents. Les trois n'ont ni le même âge ni la même technique, et c'est ce qui m'a le plus appris.",
-            reflexion: "Sur une application de cette taille, il faut d'abord apprendre à s'y repérer. Je modernise par petites étapes, sans jamais tout basculer d'un coup sur un outil que des gens utilisent tous les jours. Sur les projets plus récents, je maquette un écran avant de le développer quand il est à refaire.",
+            contexte: "J'ai commencé sur un ERP en production depuis plusieurs années, puis on m'a confié des projets plus récents. Les trois n'ont ni le même âge ni la même technique.",
+            reflexion: "Je modernise par petites étapes, sans tout basculer d'un coup sur un outil utilisé tous les jours. Quand un écran est à refaire, je le maquette avant de le développer.",
             defis: [
-                "Un ERP en PHP et PostgreSQL, utilisé chaque jour sur plusieurs sites. J'ai fait d'un filtre existant un moteur commun à tous les tableaux, migré l'interface de Bootstrap vers Tailwind CSS écran par écran, et passé plus de 400 fichiers à l'autoload PSR-4. J'ai aussi optimisé des pages lentes : à l'ouverture d'une facture, on est passé de 201 requêtes à une seule.",
-                "Un outil de gestion de projet interne, en SvelteKit et TypeScript, déjà bien avancé quand je l'ai rejoint. J'ai maquetté puis refait plusieurs écrans (la journée, les projets, les équipes, les droits) et corrigé les défauts trouvés en m'en servant.",
-                "La réécriture en Next.js de l'intranet d'un client, à partir d'une maquette existante : connexion par l'annuaire LDAP, droits vérifiés côté serveur, annuaire, documents, galeries, et le pipeline GitLab qui contrôle et déploie.",
-                "Lors d'un challenge interne, une proposition de refonte du site vitrine de l'entreprise, faite avec un collègue et Claude Code. Il a posé la première version de la page, puis j'ai repris l'essentiel : contenus, références, accessibilité, référencement et performances."
+                "Un ERP en PHP et PostgreSQL : un moteur de filtres commun à tous les tableaux, l'interface migrée de Bootstrap vers Tailwind CSS et des pages lentes optimisées.",
+                "Un outil de gestion de projet en SvelteKit : plusieurs écrans maquettés puis refaits (la journée, les projets, les équipes, les droits).",
+                "L'intranet d'un client réécrit en Next.js : connexion LDAP, droits vérifiés côté serveur, documents, galeries et pipeline GitLab.",
+                "Un challenge interne : une proposition de refonte du site vitrine, avec un collègue et Claude Code."
             ],
-            resultat: "Travailler dans une grosse base de code sans rien casser, et passer d'un projet ancien en PHP à des outils récents en SvelteKit ou en Next.js sans perdre ses repères."
+            resultat: "J'ai appris à travailler dans une grosse base de code sans rien casser, et à passer d'un projet ancien à des outils récents."
         }
     },
     "flouflix": {
@@ -91,7 +100,12 @@ const projets = {
             {src: "../assets/projets/flouflix/Detail.jpg", legende: "Le détail d'une série, avec son bouton favori à presser huit fois"},
             {src: "../assets/projets/flouflix/Favoris.jpg", legende: "Un favori, signalé en rouge vif"}
         ],
-        description: "Application mobile de recherche de films et de séries, construite à deux en deux jours pendant le Bachelor. La contrainte était inversée : produire volontairement l'interface la plus laide et la moins utilisable possible. L'exercice avait deux objectifs, découvrir React Native et Expo, et pousser les mauvaises pratiques d'ergonomie assez loin pour comprendre pourquoi ce sont de mauvaises pratiques.\n\nSous la couche ratée, l'application fonctionne vraiment. Trois écrans, liste, détail et favoris, avec recherche et filtres construits sur les données de l'API TVmaze. Les favoris sont gérés en CRUD, leur état partagé entre les écrans par un contexte React.",
+        description: "Une application de films et de séries à l'interface ratée exprès : la consigne était de faire la plus laide et la moins utilisable possible, pour comprendre les mauvaises pratiques et découvrir React Native.\n\nDessous, tout fonctionne : recherche et filtres sur l'API TVmaze, détail et favoris.",
+        chiffres: [
+            {valeur: "2", libelle: "jours"},
+            {valeur: "2", libelle: "en binôme"},
+            {valeur: "3", libelle: "écrans"}
+        ],
         liens: [
             {libelle: "Dépôt GitHub", url: "https://github.com/JustineB24/flouflix"},
             {libelle: "API TVmaze", url: "https://www.tvmaze.com/api"}
@@ -102,7 +116,12 @@ const projets = {
         titre: "API Limite Limite",
         date: "Septembre 2026",
         images: [{src: "../assets/projets/limite_limite/Reponse_API.png", legende: "Une question et une réponse tirées au hasard par l'API"}],
-        description: "Exercice de Bachelor réalisé en binôme, dont le sujet était la chaîne d'intégration et de déploiement continus plus que l'application elle-même. L'application est volontairement petite : une API PHP 8.2 qui renvoie en JSON une association tirée au hasard entre une carte question à trou et une carte réponse, sur le principe du jeu Limite Limite.\n\nLe code suit une architecture MVC légère, et le contrôleur reçoit sa connexion à la base par injection de dépendances, ce qui permet de le tester avec un mock sans base réelle. L'environnement tient dans Docker Compose, un service PHP et un service MySQL 8 initialisé par un script SQL.\n\nÀ chaque push ou pull request sur les branches develop et prod, GitHub Actions audite les dépendances avec Composer, vérifie le respect du standard PSR-12 avec PHP_CodeSniffer et lance les tests PHPUnit. À la fin de cette intégration, un second workflow déploie le code par SSH sur un VPS, dans un environnement de développement puis de production. Le travail suit le même circuit : développement sur develop, puis passage en production par pull request.",
+        description: "Un exercice sur l'intégration et le déploiement continus. L'API, en PHP, est petite exprès : elle tire au hasard une carte question et une carte réponse, comme dans le jeu Limite Limite.\n\nÀ chaque push, GitHub Actions audite les dépendances, vérifie le standard PSR-12 et lance les tests PHPUnit. Un second workflow déploie ensuite le code par SSH sur un VPS.",
+        chiffres: [
+            {valeur: "2", libelle: "en binôme"},
+            {valeur: "2", libelle: "workflows GitHub Actions"},
+            {valeur: "2", libelle: "environnements déployés"}
+        ],
         technologies: ["PHP", "MySQL", "Docker", "GitHub"],
         liens: [
             {libelle: "Dépôt GitHub", url: "https://github.com/JustineB24/limite-limite"}
@@ -140,7 +159,12 @@ const projets = {
             {src: "../assets/projets/grimoire_recettes/Fiche_sombre.png", legende: "Fiche recette en thème sombre"},
             {src: "../assets/projets/grimoire_recettes/Maquette.png", legende: "Maquette de départ, dessinée sur tablette"}
         ],
-        description: "Projet personnel réalisé dans le but de tester les capacités des intelligences artificielles en développement. Le point de départ : une simple idée de carnet de recettes numérique et une maquette rapide dessinée sur tablette, la dernière image de la galerie. Le cahier des charges a été rédigé avec Gemini (Google), puis l'intégralité du code a été générée par Claude Code (Anthropic).\n\nLe résultat est une application web complète (PWA installable comme une appli sur téléphone et utilisable hors ligne) avec recherche en temps réel, calculateur de portions, minuteur intégré, mode sombre et liste de courses, le tout en HTML, CSS et JavaScript vanilla, sans aucune ligne de code écrite manuellement.",
+        description: "Un carnet de recettes créé entièrement par IA, pour voir de quoi elle est capable. J'ai fourni l'idée et une maquette dessinée sur tablette, la dernière image de la galerie. L'application s'installe sur le téléphone et marche hors ligne : recherche, calcul des portions, minuteur, liste de courses.",
+        chiffres: [
+            {valeur: "0", libelle: "ligne de code écrite à la main"},
+            {valeur: "2", libelle: "IA : Gemini et Claude Code"},
+            {valeur: "75", libelle: "recettes au menu"}
+        ],
         technologies: ["HTML", "CSS", "JavaScript", "Claude Code"],
         liens: [
             {libelle: "Gemini", url: "https://gemini.google.com/"},
@@ -150,10 +174,10 @@ const projets = {
         etudeDeCas: {
             titre: "Ma méthode avec l'IA",
             intertitres: ["Cadrer", "Faire produire", "Vérifier", "Ce que j'en retiens"],
-            contexte: "Au départ, une idée de carnet de recettes et une maquette dessinée sur tablette. J'ai rédigé le cahier des charges avec Gemini : les fonctionnalités, les écrans, les données d'une recette. C'est ce document qui a servi de consigne de départ.",
-            reflexion: "Claude Code a écrit tout le code. Mon travail était de lui donner des consignes précises, une fonctionnalité à la fois, puis de tester chacune dans le navigateur avant de passer à la suivante. Le site de base est sorti en quelques jours, puis sont venus le calcul des portions, le planificateur de repas, les collections et le mode cuisine.",
-            defis: "Une application que personne n'utilise cache ses bugs. J'ai donc fait auditer le projet entier, puis je l'ai utilisé pour de vrai, sur les vieilles tablettes et les vieux téléphones que j'avais sous la main. Entre l'IA et moi, on a trouvé des ajouts et des imports qui perdaient des données sans prévenir, un comptage faux dans la page des placards et des textes restés en français dans quinze modules de la version anglaise. L'application a aussi dû apprendre à tourner sur ces vieux navigateurs, et sans serveur.",
-            resultat: "L'IA écrit vite. Ce qui prend du temps, c'est de savoir quoi lui demander et de vérifier ce qu'elle rend. Les tests à la main et les audits ont trouvé ce qu'elle n'avait pas vu seule."
+            contexte: "J'ai rédigé le cahier des charges avec Gemini : les fonctionnalités, les écrans, les données d'une recette. Il a servi de consigne de départ.",
+            reflexion: "Claude Code a écrit le code, une fonctionnalité à la fois. Je testais chacune dans le navigateur avant de passer à la suivante.",
+            defis: "J'ai fait auditer le projet entier, puis je l'ai utilisé pour de vrai, sur de vieilles tablettes et de vieux téléphones. Entre l'IA et moi, on a trouvé des imports qui perdaient des données sans prévenir, un comptage faux et des textes restés en français dans la version anglaise, retirée depuis.",
+            resultat: "L'IA écrit vite. Ce qui prend du temps, c'est de savoir quoi lui demander et de vérifier ce qu'elle rend."
         }
     },
     "panada-food": {
@@ -167,7 +191,12 @@ const projets = {
             {src: "../assets/projets/panada_food/Ecran_chargement.jpg", legende: "Écran de chargement"},
             {src: "../assets/projets/panada_food/Palette.png", legende: "La palette de couleurs du site, montée sur Coolors"}
         ],
-        description: "Développement d'un site web vitrine pour le restaurant Panada Food sur une durée de 6 semaines en deuxième année de BTS SIO, en binôme avec une collègue. Le restaurant venait d'ouvrir et ne possédait aucune présence en ligne. On s'est déplacées sur place pour récolter les informations et comprendre les attentes du gérant, puis on a conçu et développé tout le site.\n\nLe site inclut une page d'accueil, le menu du restaurant, un formulaire de contact et les mentions légales. Il a été mis en ligne via un hébergement OVH.\n\nLe gérant souhaitait aussi pouvoir prendre les commandes en ligne : on a commencé une seconde version en PHP avec une base MySQL, où le menu, les boissons et les sauces devenaient des tables et où un panier apparaissait. Elle n'a pas abouti, faute de temps sur six semaines, et n'a jamais été mise en ligne.",
+        description: "Le site vitrine d'un restaurant qui venait d'ouvrir et n'avait rien en ligne. On est allées sur place comprendre ce que voulait le gérant, puis on a conçu et développé tout le site, avec le menu et un formulaire de contact.",
+        chiffres: [
+            {valeur: "6", libelle: "semaines de stage"},
+            {valeur: "2", libelle: "en binôme"},
+            {valeur: "1", libelle: "site mis en ligne"}
+        ],
         technologies: ["HTML", "CSS", "JavaScript"],
         liens: [
             {libelle: "Voir le projet en ligne", url: "https://panadafood.ovh"},
@@ -175,17 +204,17 @@ const projets = {
             {libelle: "Hébergeur OVH", url: "https://www.ovhcloud.com/fr/"}
         ],
         etudeDeCas: {
-            contexte: "Ni maquette ni cahier des charges au départ, et un maître de stage présent de 11 h à 14 h avec de longs délais de réponse. Les informations comme les décisions ont donc dû être cherchées auprès du gérant, puis assumées sans validation immédiate.",
-            reflexion: "Six semaines ne suffisaient pas pour finir le site vitrine et mener à bien la version PHP avec commande en ligne. On a tranché pour le site : un site complet valait mieux qu'une vitrine bâclée doublée d'un prototype à moitié fait, même si ça laissait la demande du gérant en suspens.",
+            contexte: "Ni maquette ni cahier des charges, et un maître de stage présent de 11 h à 14 h. Il a fallu aller chercher les informations auprès du gérant, et décider sans attendre de validation.",
+            reflexion: "Le gérant voulait aussi la commande en ligne. On a commencé une version en PHP et MySQL, avec un panier, mais six semaines ne suffisaient pas pour les deux : on a choisi de finir le site vitrine.",
             defis: [
-                "Se coordonner en binôme, en partie en télétravail, pour se répartir les tâches efficacement.",
-                "Assurer la conformité légale du site : mentions légales, crédits photographiques, respect du RGPD."
+                "Se répartir le travail en binôme, en partie en télétravail.",
+                "Mettre le site en règle : mentions légales, crédits photo, RGPD."
             ],
-            resultat: "Livré dans les délais, et le compromis a tenu : le restaurant a eu un site complet plutôt que deux choses inachevées. C'est le premier projet où j'ai eu à décider seule de ce qu'on ne ferait pas."
+            resultat: "Livré dans les délais. C'est le premier projet où on a eu à décider nous-mêmes de ce qu'on ne ferait pas."
         }
     },
     "sio-shop": {
-        titre: "Sio Shop",
+        titre: "SIO Shop",
         date: "Janvier 2025",
         images: [
             {src: "../assets/projets/sio_shop/Connexion.png", legende: "Connexion"},
@@ -239,21 +268,25 @@ const projets = {
             {src: "../assets/projets/mairie_de_cauffry/Prototypes_logo_1.png", legende: "Prototypes de logo réalisés sur Canva, autour du bâtiment et de la commune"},
             {src: "../assets/projets/mairie_de_cauffry/Prototypes_logo_2.png", legende: "Six autres pistes de logo sur Canva, du trait à l'aplat de couleur"}
         ],
-        description: "Stage de 4 semaines en première année de BTS SIO, à la mairie de Cauffry, pour le nouveau site de la commune. Le site lui-même est un produit de l'Adico (Association pour le développement et l'innovation numérique des collectivités), le prestataire de la commune, bâti sur leur plateforme mutualisée : je n'en ai pas écrit le code. Mon travail portait sur le contenu et la structure, après un premier prototype du site en HTML et CSS monté sur VS Code.\n\nL'ancien site étant devenu indisponible, j'ai récupéré ses pages via la Wayback Machine, rempli le recueil de besoins, conçu l'arborescence des rubriques, puis préparé et déposé les documents sur Adicloud, en les structurant pour qu'ils s'affichent correctement. En parallèle, j'ai sauvegardé les mails de la maire vers un disque dur externe et proposé à la commune des prototypes de logo réalisés sur Canva.",
+        description: "Le contenu et l'arborescence du nouveau site de la commune. Le site est un produit de l'Adico, le prestataire de la mairie : je n'en ai pas écrit le code. J'ai aussi monté un premier prototype en HTML et CSS et proposé des logos réalisés sur Canva.",
+        chiffres: [
+            {valeur: "4", libelle: "semaines de stage"},
+            {valeur: "1re", libelle: "année de BTS"},
+            {valeur: "1", libelle: "site mis en ligne"}
+        ],
         technologies: ["Canva", "VS Code"],
         liens: [
             {libelle: "Voir le projet en ligne", url: "https://mairiecauffry.fr/"},
             {libelle: "Site de l'Adico", url: "https://www.adico.fr/"}
         ],
         etudeDeCas: {
-            contexte: "Le site n'était pas à écrire mais à remplir : la plateforme et le gabarit venaient du prestataire. Tout l'enjeu tenait donc au contenu, à l'arborescence, et à un délai de quatre semaines pour que toutes les rubriques soient prêtes.",
-            reflexion: "Récupérer les pages archivées ne suffisait pas. Une mairie change d'horaires, d'élus et de tarifs, donc chaque information reprise de l'ancien site devait être revérifiée avant d'être réinjectée. C'est ce tri qui a pris le plus de temps.",
+            contexte: "L'ancien site n'était plus disponible. J'ai récupéré ses pages avec la Wayback Machine, puis rempli le recueil de besoins.",
+            reflexion: "Une mairie change d'horaires, d'élus et de tarifs : chaque information reprise de l'ancien site devait être revérifiée. C'est ce tri qui a pris le plus de temps.",
             defis: [
-                "Corriger une erreur dans l'arborescence Adico : le dossier « Services aux administrés » était manquant, ce qui a nécessité un appel au support.",
-                "Gérer en parallèle d'autres missions : sauvegarde des mails Gmail de la maire vers un disque dur avec Mbox Viewer, et propositions de prototypes de logo.",
-                "Tenir un délai de 4 semaines pour que le contenu de toutes les rubriques soit prêt."
+                "Un dossier manquait dans l'arborescence de l'Adico, il a fallu passer par le support.",
+                "D'autres missions en parallèle, dont la sauvegarde des mails de la maire sur un disque dur."
             ],
-            resultat: "Mis en ligne dans les délais, avec son contenu et son arborescence. C'était un stage de découverte, et ce que j'en retiens tient au métier. Travailler avec un prestataire externe et son outil, tenir un délai de quatre semaines en contexte professionnel, et voir fonctionner une collectivité territoriale de l'intérieur."
+            resultat: "Mis en ligne dans les délais. J'y ai appris à travailler avec un prestataire et son outil, et découvert une collectivité de l'intérieur."
         }
     }
 };
@@ -397,6 +430,22 @@ if (!projetId || !projets[projetId]) {
         }));
     }
 
+    // Repères chiffrés, lisibles sans lire le texte
+    if (descriptionEl && projets[projetId].chiffres) {
+        const liste = document.createElement("dl");
+        liste.classList.add("projet-chiffres");
+        projets[projetId].chiffres.forEach(function (chiffre) {
+            const bloc = document.createElement("div");
+            const libelle = document.createElement("dt");
+            libelle.textContent = chiffre.libelle;
+            const valeur = document.createElement("dd");
+            valeur.textContent = chiffre.valeur;
+            bloc.append(libelle, valeur);
+            liste.appendChild(bloc);
+        });
+        descriptionEl.after(liste);
+    }
+
     // Données structurées du projet (JSON-LD CreativeWork) pour le SEO
     const donneesProjet = {
         "@context": "https://schema.org",
@@ -421,7 +470,7 @@ if (!projetId || !projets[projetId]) {
         "JavaScript": "Interactivité et logique côté client",
         "PHP": "Logique serveur et back-end",
         "C#": "Applications Windows et web .NET",
-        "MYSQL": "Base de données relationnelle",
+        "MySQL": "Base de données relationnelle",
         "WinForms": "Interface graphique Windows",
         "jQuery": "Bibliothèque JavaScript",
         "Bootstrap": "Framework CSS responsive",
@@ -627,11 +676,9 @@ if (!projetId || !projets[projetId]) {
 
         sectionEtude.appendChild(timeline);
 
-        // Insérer avant la section Aperçu (dans la colonne de lecture)
+        // Après la galerie : les images d'abord, le récit pour qui veut en savoir plus
         const apercu = document.getElementById("projet-apercu");
-        if (apercu && apercu.parentNode) {
-            apercu.parentNode.insertBefore(sectionEtude, apercu);
-        }
+        if (apercu) apercu.after(sectionEtude);
     }
 
     const imagesContainer = document.getElementById("projet-images");

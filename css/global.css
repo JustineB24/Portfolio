@@ -813,6 +813,8 @@ footer {
 
 /* Desktop (1025px et plus) */
 @media (min-width: 1025px) {
+    /* La case aussi : masquée à l'œil seulement, elle restait un arrêt invisible au clavier */
+    .check-icon,
     .icon-menu {
         display: none;
     }

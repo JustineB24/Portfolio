@@ -542,7 +542,7 @@ if (!projetId || !projets[projetId]) {
         const tagClass = tagClasses[tech.toLowerCase()];
         if (tagClass) li.classList.add(tagClass);
 
-        const extensionsSpeciales = {"datatables": "png", "sequelize": "png", "jest": "png", "eslint": "png"};
+        const extensionsSpeciales = {"datatables": "webp", "sequelize": "webp", "jest": "webp", "eslint": "webp"};
         const ext = extensionsSpeciales[nomFichier] || "svg";
         let logo = document.createElement("img");
         logo.src = `../assets/competences/${nomFichier}.${ext}`;

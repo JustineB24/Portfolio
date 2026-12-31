@@ -14,6 +14,9 @@ function normaliserImage(image) {
     return typeof image === "string" ? {src: image, legende: ""} : image;
 }
 
+// Espace insécable avant « : », « ! », « ? » et dans les guillemets, pour ne pas les isoler en bout de ligne
+const insecables = texte => texte.replace(/ (?=[:!?»](?:\s|$|[.,]))/g, "\u00a0").replace(/« /g, "«\u00a0");
+
 // Chaque capture existe aussi en .webp, servie par <picture>
 const versWebp = src => src.replace(/\.(png|jpe?g)$/i, ".webp");
 
@@ -517,7 +520,7 @@ if (!projetId || !projets[projetId]) {
     if (descriptionEl) {
         descriptionEl.replaceChildren(...paragraphes.map(function (texte) {
             const p = document.createElement("p");
-            p.textContent = texte;
+            p.textContent = insecables(texte);
             return p;
         }));
     }
@@ -752,13 +755,13 @@ if (!projetId || !projets[projetId]) {
                 const ul = document.createElement("ul");
                 etape.contenu.forEach(function (item) {
                     const li = document.createElement("li");
-                    li.textContent = item;
+                    li.textContent = insecables(item);
                     ul.appendChild(li);
                 });
                 contenuDiv.appendChild(ul);
             } else {
                 const p = document.createElement("p");
-                p.textContent = etape.contenu;
+                p.textContent = insecables(etape.contenu);
                 contenuDiv.appendChild(p);
             }
 

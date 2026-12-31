@@ -151,12 +151,14 @@ const projets = {
         titre: "Le Grimoire des Recettes",
         date: "Depuis 2025",
         images: [
-            {src: "../assets/projets/grimoire_recettes/Accueil.jpg", legende: "L'accueil, avec la bannière de saison"},
+            {src: "../assets/projets/grimoire_recettes/Accueil.jpg", legende: "L'accueil : une idée de plat au hasard, les catégories et les recettes de saison"},
+            {src: "../assets/projets/grimoire_recettes/Recettes.png", legende: "Les recettes, avec la recherche et les filtres"},
             {src: "../assets/projets/grimoire_recettes/Fiche_recette.png", legende: "Une fiche recette avec ses ingrédients à cocher"},
-            {src: "../assets/projets/grimoire_recettes/Planificateur.png", legende: "Planificateur des repas de la semaine"},
-            {src: "../assets/projets/grimoire_recettes/Placards.png", legende: "« Qu'est-ce que j'ai dans mes placards ? » et recettes réalisables"},
-            {src: "../assets/projets/grimoire_recettes/Liste_de_courses.png", legende: "Liste de courses générée à partir de trois recettes"},
-            {src: "../assets/projets/grimoire_recettes/Fiche_sombre.png", legende: "Fiche recette en thème sombre"},
+            {src: "../assets/projets/grimoire_recettes/Mode_cuisine.png", legende: "Le mode cuisine, une étape à la fois"},
+            {src: "../assets/projets/grimoire_recettes/Planificateur.png", legende: "Les repas de la semaine"},
+            {src: "../assets/projets/grimoire_recettes/Liste_de_courses.png", legende: "La liste de courses, calculée à partir de trois recettes"},
+            {src: "../assets/projets/grimoire_recettes/Placards.png", legende: "Les recettes possibles avec ce qu'il y a dans les placards"},
+            {src: "../assets/projets/grimoire_recettes/Fiche_sombre.png", legende: "Une fiche en thème sombre"},
             {src: "../assets/projets/grimoire_recettes/Maquette.png", legende: "Maquette de départ, dessinée sur tablette"}
         ],
         description: "Un carnet de recettes créé entièrement par IA, pour voir de quoi elle est capable. J'ai fourni l'idée et une maquette dessinée sur tablette, la dernière image de la galerie. L'application s'installe sur le téléphone et marche hors ligne : recherche, calcul des portions, minuteur, liste de courses.",
@@ -318,7 +320,7 @@ if (!projetId || !projets[projetId]) {
         "yabt": ["#FDC800 0%", "#E95F3F 12%", "#E3312D 37%", "#CF07FF 68%", "#0409AA 100%"],
         // Bleu de Litesoft resserré dans le coin : étalé, il est trop clair pour le titre
         "entreprise": ["#009aff 0%", "#0070d4 35%", "#004f99 100%"],
-        "grimoire-recettes": ["#c2703e", "#6b7c3e"],
+        "grimoire-recettes": ["#17614a", "#174034"],
         // Rouge et vert de l'app, assombris pour que le titre clair reste lisible
         "flouflix": ["#e80000", "#008700"],
         // Pas de marque : l'indigo du logo PHP, langage de l'API, vers un bleu nuit

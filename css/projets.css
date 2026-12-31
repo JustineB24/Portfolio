@@ -319,7 +319,7 @@
 }
 
 .card-3 {
-    --card-accent: #c2703e;
+    --card-accent: #1f7a5c;
 }
 
 .card-4 {
@@ -413,8 +413,7 @@
 }
 
 .card[data-id="grimoire-recettes"] {
-    --logo-fond: #faf6f0;
-    --vitrine: linear-gradient(135deg, #c2703e, #6b7c3e);
+    --vitrine: linear-gradient(135deg, #17614a, #174034);
 }
 
 .card[data-id="flouflix"] {

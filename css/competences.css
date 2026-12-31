@@ -485,7 +485,9 @@ body.dark-theme .comp-odoo img {
     filter: brightness(1.8);
 }
 
-/* Le mot de jQuery est noir : l'inversion le passe en blanc, la rotation rend son bleu */
+/* Mot noir ou bleu nuit : l'inversion l'éclaircit, la rotation rend sa teinte */
+body.dark-theme .comp-asana img,
+body.dark-theme .comp-looping img,
 body.dark-theme .comp-jquery img {
     filter: invert(1) hue-rotate(180deg);
 }

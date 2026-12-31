@@ -1145,6 +1145,11 @@ footer {
     filter: invert(1);
 }
 
+/* Le mot de jQuery est noir : passé en blanc, son bleu gardé */
+.dark-theme .card-tags .tag-jquery::before {
+    filter: invert(1) hue-rotate(180deg);
+}
+
 /* ===== Infobulles des badges ===== */
 [data-tooltip] {
     position: relative;

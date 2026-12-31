@@ -208,6 +208,13 @@
     vertical-align: middle;
 }
 
+/* Mot noir ou bleu nuit : l'inversion l'éclaircit, la rotation rend sa teinte */
+.dark-theme #projet-technologies .tag-asana .tech-logo,
+.dark-theme #projet-technologies .tag-looping .tech-logo,
+.dark-theme #projet-technologies .tag-jquery .tech-logo {
+    filter: invert(1) hue-rotate(180deg);
+}
+
 /* Logos noirs, invisibles sur la pastille sombre sans inversion */
 .dark-theme #projet-technologies .tag-express .tech-logo,
 .dark-theme #projet-technologies .tag-socketio .tech-logo,

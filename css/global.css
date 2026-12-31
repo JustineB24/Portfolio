@@ -1243,7 +1243,7 @@ body.page-exit main {
     margin: -10rem -1rem 3rem;
     /* Contenu calé à gauche sur une colonne de 1120px. Le pourcentage se calcule sur main,
        plus étroit de 2rem que le bandeau : le +1rem rattrape ce décalage */
-    padding: 13rem max(1.5rem, calc(50% - 560px + 1rem)) 3.5rem;
+    padding: 10.5rem max(1.5rem, calc(50% - 560px + 1rem)) 3.5rem;
     text-align: left;
 }
 

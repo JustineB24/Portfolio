@@ -55,6 +55,11 @@
         } else {
             btnRetourHaut.classList.remove('visible');
         }
+
+        // Remonte le bouton au-dessus du footer, sinon il cache « Mentions légales »
+        const footer = document.getElementById('footer');
+        const footerVisible = footer ? Math.max(0, window.innerHeight - footer.getBoundingClientRect().top) : 0;
+        btnRetourHaut.style.setProperty('--footer-visible', `${footerVisible}px`);
     }, {passive: true});
 
     btnRetourHaut.addEventListener('click', () => {

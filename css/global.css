@@ -1070,7 +1070,7 @@ footer {
 /* Bouton retour en haut */
 .btn-retour-haut {
     position: fixed;
-    bottom: 2rem;
+    bottom: max(2rem, var(--footer-visible, 0px) + 1rem);
     right: 2rem;
     width: 3rem;
     height: 3rem;

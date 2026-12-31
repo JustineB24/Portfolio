@@ -66,10 +66,10 @@ Treize projets, chacun avec sa fiche détaillée :
 | 🌙 **Mode sombre / clair**       | Thème persistant via `localStorage`                          |
 | ♿ **Accessibilité**             | Lien d'évitement, navigation au clavier, attributs ARIA      |
 | 🔍 **SEO**                       | Sitemap XML, robots.txt, carte de partage par page, JSON-LD  |
-| 🗂 **Fiches projet dynamiques**  | Une seule page `projet-details.html?id=…` pour les 10 fiches |
+| 🗂 **Fiches projet dynamiques**  | Une seule page `projet-details.html?id=…` pour les 13 fiches |
 | 📜 **Timeline interactive**      | Parcours scolaire et professionnel                           |
 | 🏅 **Galerie de certifications** | Modale plein écran, navigation aux flèches et au clavier     |
-| 🎬 **Animations**                | Texte rotatif, compteurs animés, révélation au défilement    |
+| 🎬 **Animations**                | Texte rotatif, chiffres animés, révélation au défilement     |
 | 🔒 **Zéro appel tiers**          | Polices et icônes auto-hébergées (RGPD, fonctionne hors CDN) |
 | 🥚 **Easter eggs**               | Surprises cachées à découvrir (Konami code et autres…)       |
 
@@ -122,7 +122,9 @@ Portfolio/
 ├── js/                         # Un script par fonctionnalité
 └── assets/
     ├── competences/            # Logos des technos
-    ├── projets/                # Captures des projets
+    ├── projets/                # Vignettes et captures des projets
+    ├── ecoles/                 # Logos des écoles
+    ├── pixel/                  # Dessins en pixels
     ├── certifications/
     ├── bts/                    # Documents BTS
     ├── og/                     # Cartes de partage + générateur

@@ -287,11 +287,12 @@ main {
     color: var(--header-text-color);
     text-transform: uppercase;
     letter-spacing: 2px;
-    margin: 1rem;
+    /* Rien à droite : la place va au menu, qui passait sur deux lignes vers 1025px */
+    margin: 1rem 0 1rem 1rem;
     display: inline-flex;
     align-items: center;
     gap: 0.8rem;
-    padding: 2rem;
+    padding: 2rem 0 2rem 2rem;
     text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
     transition: font-size 0.3s, padding 0.3s;
 }
@@ -564,7 +565,7 @@ p {
     position: relative;
     font-family: var(--font-titre);
     /* Se resserrent pour tenir sur une ligne quand la fenêtre rétrécit */
-    margin: 0 clamp(0.2rem, 1.5vw - 0.95rem, 0.95rem);
+    margin: 0 clamp(0.2rem, 1.9vw - 1.02rem, 0.95rem);
     text-transform: uppercase;
     font-size: clamp(0.78rem, 1.4vw - 0.3rem, 1.05rem);
     white-space: nowrap;

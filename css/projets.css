@@ -242,14 +242,6 @@
     box-shadow: 0 -4px 24px rgb(0 0 0 / 0.25);
 }
 
-/* Écran de téléphone : en entier plutôt que rogné à sa barre d'état */
-.card-vitrine-tel img {
-    object-fit: contain;
-    object-position: bottom;
-    border-radius: 0;
-    box-shadow: none;
-}
-
 /* Logo du projet en entier, centré sur un fond à sa couleur */
 .card-vitrine-logo img {
     object-fit: contain;
@@ -293,7 +285,7 @@
 }
 
 /* Couleurs d'accent par carte */
-/* YABT, Entreprise, Grimoire, Panada Food, Sio Shop, Speedcubing, Mairie Cauffry, Flouflix,
+/* YABT, Entreprise, Grimoire, Panada Food, SIO Shop, Speedcubing, Mairie Cauffry, Flouflix,
    Limite Limite, Keep Eat */
 .card-1 {
     --card-accent: #FDC800;
@@ -430,20 +422,6 @@
 
 .card[data-id="limite-limite"] {
     --vitrine: linear-gradient(135deg, #4f5b93, #2c3361);
-}
-
-/* La réponse de l'API n'occupe que le haut de la capture : zoom dessus pour qu'elle se lise */
-.card[data-id="limite-limite"] .card-vitrine picture {
-    display: block;
-    overflow: hidden;
-    border-radius: 6px 6px 0 0;
-    box-shadow: 0 -4px 24px rgb(0 0 0 / 0.25);
-}
-
-.card[data-id="limite-limite"] .card-vitrine img {
-    transform: scale(2.4);
-    transform-origin: 0 7%;
-    box-shadow: none;
 }
 
 .card[data-id="keep-eat"] {

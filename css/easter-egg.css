@@ -1,422 +1,449 @@
 /* easter-egg.css : effets des easter eggs */
 
-.ee-matrix-canvas {
+/* ===== Fenêtre commune (Snake, Big Bang) ===== */
+.ee-voile {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 10000;
-    pointer-events: none;
-    opacity: 0.85;
-}
-
-/* ===== Glitch ===== */
-.ee-glitch {
-    animation: ee-glitch-anim 0.15s linear infinite;
-}
-
-@keyframes ee-glitch-anim {
-    0% {
-        transform: translate(0);
-        filter: hue-rotate(0deg);
-    }
-    20% {
-        transform: translate(-3px, 2px);
-        filter: hue-rotate(90deg);
-    }
-    40% {
-        transform: translate(3px, -2px);
-        filter: hue-rotate(180deg);
-    }
-    60% {
-        transform: translate(-2px, -3px);
-        filter: hue-rotate(270deg);
-    }
-    80% {
-        transform: translate(2px, 3px);
-        filter: hue-rotate(360deg);
-    }
-    100% {
-        transform: translate(0);
-        filter: hue-rotate(0deg);
-    }
-}
-
-/* ===== Notification de succès ===== */
-.ee-achievement {
-    position: fixed;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%) translateY(150%);
+    inset: 0;
     z-index: 10002;
     display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem 1.5rem;
-    background: linear-gradient(135deg, #1a1a2e, #16213e);
-    border: 2px solid var(--primary-color);
-    border-radius: var(--radius-lg);
-    box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.4), 0 0 60px rgba(var(--primary-rgb), 0.1);
-    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-    overflow: hidden;
-    white-space: nowrap;
+    padding: 1rem;
+    overflow-y: auto;
+    background: rgb(0 0 0 / 0.75);
+    animation: ee-apparait 0.25s ease-out;
 }
 
-.ee-achievement.visible {
-    transform: translateX(-50%) translateY(0);
-}
-
-.ee-achievement-icone {
-    font-size: 2.5rem;
-    animation: ee-trophy-bounce 0.6s ease-out 0.6s both;
-}
-
-@keyframes ee-trophy-bounce {
-    0% {
-        transform: scale(0) rotate(-20deg);
-    }
-    60% {
-        transform: scale(1.3) rotate(5deg);
-    }
-    100% {
-        transform: scale(1) rotate(0deg);
-    }
-}
-
-.ee-achievement-textes {
+/* Même quadrillage et mêmes couleurs que les bandeaux de page */
+.ee-fenetre {
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
+    align-items: center;
+    gap: 1.25rem;
+    width: min(30rem, 100%);
+    margin: auto;
+    padding: 2rem 1.5rem;
+    background: var(--ecran-grille), var(--ecran-fond);
+    border: 4px solid var(--ecran-rouge);
+    color: var(--ecran-texte);
 }
 
-.ee-achievement-titre {
-    font-family: 'Raleway', sans-serif;
-    font-size: var(--texte-xs);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    /* Fond sombre dans les deux thèmes, donc rouge toujours éclairci */
-    color: var(--primary-on-dark);
+.ee-fenetre h2 {
+    margin: 0;
+    padding: 0 0 0.75rem;
+    border: none;
+    /* Pointillés des titres de page */
+    background: repeating-linear-gradient(90deg, var(--ecran-rouge) 0 10px, transparent 10px 14px) bottom left / 100% 6px no-repeat;
+    color: var(--ecran-texte);
+    font-size: clamp(1.25rem, 5vw, 1.75rem);
+    text-shadow: none;
 }
 
-.ee-achievement-desc {
-    font-family: monospace;
-    font-size: var(--texte-lg);
-    color: #ccc;
+.ee-fenetre p {
+    padding: 0;
+    color: var(--ecran-gris);
+    font-size: 1.05rem;
+    line-height: 1.7;
 }
 
-.ee-achievement-barre {
+.ee-fenetre .btn-secondaire:not(:hover) {
+    border-color: var(--ecran-rouge);
+    color: var(--ecran-texte);
+}
+
+.ee-fenetre :focus-visible {
+    outline-color: var(--ecran-texte);
+}
+
+@keyframes ee-apparait {
+    from {
+        opacity: 0;
+    }
+}
+
+/* ===== Snake ===== */
+.ee-fenetre .ee-snake-score {
+    color: var(--ecran-texte);
+    font-family: var(--font-titre);
+    font-weight: 800;
+    white-space: pre;
+}
+
+.ee-snake-plateau {
+    position: relative;
+    border: 3px solid var(--ecran-texte);
+    /* Sinon le doigt fait défiler la page au lieu de diriger le serpent */
+    touch-action: none;
+}
+
+.ee-snake-plateau canvas {
+    display: block;
+}
+
+/* Le plateau est sombre dans les deux thèmes */
+.ee-fenetre .ee-snake-message {
     position: absolute;
-    bottom: 0;
-    left: 0;
-    height: 3px;
-    width: 100%;
-    background: var(--primary-color);
-    transform: scaleX(1);
-    transform-origin: left;
-    transition: transform 3.9s linear;
+    inset: auto 0 15%;
+    padding: 0 1rem;
+    color: #fafafa;
+    font-weight: 700;
+    pointer-events: none;
 }
 
-.ee-achievement-barre.active {
-    transform: scaleX(0);
+.ee-snake-boutons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
 }
 
-.ee-modale {
+/* Le display de .btn l'emporte sur [hidden] */
+.ee-snake-boutons [hidden] {
+    display: none;
+}
+
+/* ===== Konami ===== */
+/* Sur main et non sur body : un body transformé entraînerait le header fixe */
+.ee-secousse main {
+    animation: ee-secousse 0.5s steps(1);
+}
+
+@keyframes ee-secousse {
+    0%, 40% {
+        transform: translate(-6px, 4px);
+    }
+    20%, 60% {
+        transform: translate(6px, -4px);
+    }
+    80% {
+        transform: translate(-3px, 2px);
+    }
+}
+
+.ee-succes {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.85);
+    inset: auto 0 2rem;
     z-index: 10002;
     display: flex;
     align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: opacity 0.5s;
-    cursor: pointer;
+    gap: 1.25rem;
+    width: fit-content;
+    max-width: calc(100% - 2rem);
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    background: var(--ecran-grille), var(--ecran-fond);
+    border: 4px solid var(--ecran-rouge);
+    color: var(--ecran-texte);
+    text-align: left;
+    animation: ee-monte 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s backwards;
 }
 
-.ee-modale.visible {
-    opacity: 1;
+.ee-succes-icone {
+    flex-shrink: 0;
+    image-rendering: pixelated;
 }
 
-.ee-modale-contenu {
-    text-align: center;
-    color: #fff;
-    font-family: sans-serif;
-    animation: ee-modale-pop 0.5s ease-out;
+.ee-succes-textes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
 }
 
-@keyframes ee-modale-pop {
+.ee-succes strong {
+    font-family: var(--font-titre);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ecran-rouge);
+}
+
+@keyframes ee-monte {
     from {
-        transform: scale(0.3);
-        opacity: 0;
-    }
-    to {
-        transform: scale(1);
-        opacity: 1;
+        transform: translateY(200%);
     }
 }
 
-.ee-modale-contenu h2 {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-    color: #ff4444;
+/* ===== Terminal ===== */
+/* Le thème du site est remplacé par ses variables : les icônes gardent ainsi leur police */
+body.ee-terminal {
+    --background-color: #050a06;
+    --text-color: #4dff7c;
+    --text-muted: #2fbf57;
+    --card-background: #0b160d;
+    --primary-color: #0f5c26;
+    --primary-light: #17803a;
+    --primary-dark: #0a3d1a;
+    --primary-rgb: 10, 40, 18;
+    --primary-on-dark: #4dff7c;
+    --header-text-color: #4dff7c;
+    --tag-text-on-color: #d6ffe0;
+    --footer-fond: #0b160d;
+    --footer-texte: #4dff7c;
+    --ecran-fond: #0b160d;
+    --ecran-texte: #4dff7c;
+    --ecran-gris: #2fbf57;
+    --ecran-rouge: #2fbf57;
+    --font-titre: 'Courier New', monospace;
+    --font-corps: 'Courier New', monospace;
 }
 
-.ee-modale-contenu p {
-    font-size: 1.3rem;
-    color: #ccc;
-    line-height: 2;
+/* Images, cartes et réseaux passent en vert monochrome */
+.ee-terminal :is(.card, main > :not(.card) img, .logo-header, .reseaux, .theme-switch) {
+    filter: grayscale(1) sepia(1) hue-rotate(75deg) saturate(3);
 }
 
-.ee-modale-contenu .ee-fermer {
-    display: inline-block;
-    margin-top: 2rem;
-    padding: 0.7rem 2rem;
-    border: 2px solid #ff4444;
-    border-radius: 25px;
-    color: #ff4444;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: background-color 0.3s, color 0.3s;
+/* Le vert foncé des fonds est illisible en texte. :not(#_) passe devant les règles de chaque page */
+.ee-terminal main :is(a:not(.btn, .timeline-link), a:not(.btn) .diplome-projet-nom, .timeline-date, .diplome-faits i):not(#_) {
+    color: #4dff7c;
 }
 
-.ee-modale-contenu .ee-fermer:hover {
-    background: #ff4444;
-    color: #fff;
-}
-
-.ee-terminal {
-    background: #0a0a0a !important;
-    color: #00ff00 !important;
-    font-family: 'Courier New', monospace !important;
-}
-
-.ee-terminal * {
-    color: #00ff00 !important;
-    font-family: 'Courier New', monospace !important;
-    border-color: #00ff00 !important;
-}
-
-.ee-terminal > header {
-    background: #0a0a0a !important;
-    border-bottom: 1px solid #00ff00;
-}
-
-.ee-terminal img {
-    opacity: 0.3;
-    filter: grayscale(1) brightness(0.5);
-}
-
-.ee-terminal a {
-    color: #00cc00 !important;
-}
-
+/* Lignes de balayage d'un vieil écran */
 .ee-terminal::after {
-    content: '> _';
+    content: "";
     position: fixed;
-    bottom: 2rem;
-    right: 2rem;
-    color: #00ff00;
-    font-size: 2rem;
-    font-family: monospace;
-    animation: ee-cursor-blink 0.7s infinite;
-    z-index: 9999;
+    inset: 0;
+    z-index: 10000;
+    background: repeating-linear-gradient(rgb(0 0 0 / 0.25) 0 1px, transparent 1px 3px);
+    pointer-events: none;
 }
 
-@keyframes ee-cursor-blink {
-    0%, 100% {
-        opacity: 1;
-    }
+.ee-console {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 9999;
+    width: min(34rem, calc(100% - 2rem));
+    min-height: 13rem;
+    padding: 1rem 1.25rem;
+    background: #050a06;
+    border: 2px solid #2fbf57;
+    color: #4dff7c;
+    text-align: left;
+    pointer-events: none;
+}
+
+.ee-console pre {
+    font: 0.95rem/1.6 'Courier New', monospace;
+    letter-spacing: 0;
+    white-space: pre-wrap;
+}
+
+.ee-console pre::after {
+    content: "\2588";
+    animation: ee-curseur 1s steps(1) infinite;
+}
+
+@keyframes ee-curseur {
     50% {
         opacity: 0;
     }
 }
 
-.ee-snake-overlay {
+/* ===== Matrix ===== */
+.ee-matrix {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.92);
-    z-index: 10002;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    inset: 0;
+    z-index: 10000;
+    opacity: 0.92;
+    pointer-events: none;
+    animation: ee-apparait 0.6s ease-out;
 }
 
-.ee-snake-overlay canvas {
-    border: 2px solid #0f0;
+p.ee-matrix-message {
+    position: fixed;
+    inset: 45% 0 auto;
+    z-index: 10001;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 0.75rem 1.5rem;
     background: #000;
+    color: #d6ffe0;
+    font: 700 clamp(1.1rem, 4vw, 1.75rem) 'Courier New', monospace;
+    pointer-events: none;
+    animation: ee-apparait 1s ease-out 2s backwards;
 }
 
-.ee-snake-overlay .ee-snake-score {
-    color: #0f0;
-    font-family: monospace;
-    font-size: 1.2rem;
-    margin-bottom: 1rem;
+/* ===== Arc-en-ciel ===== */
+/* Un seul tour de couleurs, lent : des sauts rapides sont dangereux en cas d'épilepsie photosensible */
+.ee-rainbow :is(main, footer, .btn-retour-haut) {
+    animation: ee-teinte 10s linear;
 }
 
-.ee-snake-overlay .ee-snake-info {
-    color: #666;
-    font-family: monospace;
-    font-size: var(--texte-lg);
-    margin-top: 0.5rem;
+.ee-rainbow > header {
+    background: linear-gradient(90deg, #b3001b, #b34700, #7a6a00, #1b7a2b, #0062b3, #6a1fb3, #b3001b) 0 0 / 200% 100%;
+    animation: ee-glisse 10s linear;
 }
 
-.ee-90s {
-    font-family: 'Comic Sans MS', 'Comic Sans', cursive !important;
-    background: #ff00ff !important;
-    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><text y="24" font-size="24">✨</text></svg>'), auto !important;
+@keyframes ee-teinte {
+    to {
+        filter: hue-rotate(360deg);
+    }
 }
 
-.ee-90s * {
-    font-family: 'Comic Sans MS', 'Comic Sans', cursive !important;
+@keyframes ee-glisse {
+    to {
+        background-position: -200% 0;
+    }
 }
 
-.ee-90s h1, .ee-90s h2, .ee-90s h3, .ee-90s h4 {
-    color: #00ff00 !important;
-    text-shadow: 2px 2px #ff0000, -2px -2px #0000ff !important;
-}
-
-.ee-90s a {
-    color: #ffff00 !important;
+/* ===== Mode 90's ===== */
+body.ee-90s {
+    --background-color: #000033;
+    --text-color: #ffffff;
+    --text-muted: #c8d4ff;
+    --primary-color: #c0c0c0;
+    --primary-light: #dcdcdc;
+    --primary-dark: #808080;
+    --primary-on-dark: #ffff66;
+    --tag-text-on-color: #000000;
+    --header-text-color: #ffffff;
+    --footer-fond: #008080;
+    --footer-texte: #ffffff;
+    --ecran-fond: #000033;
+    --ecran-texte: #ffffff;
+    --ecran-gris: #ffffff;
+    --ecran-rouge: #ff66ff;
+    --ecran-grille: radial-gradient(#ffffff 1px, transparent 1.5px) 0 0 / 70px 70px,
+    radial-gradient(#ffff66 1px, transparent 1.5px) 25px 40px / 90px 90px,
+    radial-gradient(#66ffff 1px, transparent 1.5px) 50px 10px / 110px 110px;
+    --font-titre: 'Comic Sans MS', 'Comic Sans', cursive;
+    --font-corps: 'Comic Sans MS', 'Comic Sans', cursive;
+    background: var(--ecran-grille), var(--background-color);
 }
 
 .ee-90s > header {
-    background: linear-gradient(90deg, #ff0000, #ff8800, #ffff00, #00ff00, #0088ff, #8800ff) !important;
-    animation: ee-90s-header 1s linear infinite !important;
-    background-size: 200% 100% !important;
+    background: #008080;
+    border-bottom: 4px outset #c0c0c0;
 }
 
-@keyframes ee-90s-header {
-    0% {
-        background-position: 0 0;
-    }
-    100% {
-        background-position: 200% 0;
-    }
+.ee-90s :is(h1, h2) {
+    color: #66ff66;
+    text-shadow: 2px 2px #ff0000, -2px -2px #0000ff;
 }
 
-.ee-90s-marquee {
+/* Panneaux gris en relief, comme les fenêtres de l'époque */
+.ee-90s :is(.card, .timeline-content, .tech, .outil, .certif, .contact-card, .diplome, .projet-chiffres > div) {
+    --text-color: #000000;
+    --text-muted: #333333;
+    --primary-color: #000080;
+    --primary-on-dark: #000080;
+    --card-background: #c0c0c0;
+    --background-color: #ffffff;
+    background: #c0c0c0;
+    color: #000000;
+    border: 4px outset #e8e8e8;
+    border-radius: 0;
+}
+
+.ee-90s .diplome-niveau {
+    background: #008080;
+}
+
+.ee-90s :is(.card, .diplome) :is(h2, h3) {
+    color: #000080;
+    text-shadow: none;
+}
+
+.ee-90s :is(.card-tags span, .card-cat, .badge-statut) {
+    background: #ffffff;
+    border-color: #808080;
+    color: #000000;
+}
+
+/* .ee-90s répété pour passer devant les couleurs de .ecran */
+body.ee-90s.ee-90s .btn.btn:not(#_) {
+    background: #c0c0c0;
+    border: 4px outset #e8e8e8;
+    border-radius: 0;
+    box-shadow: none;
+    color: #000000;
+}
+
+body.ee-90s.ee-90s .btn.btn:not(#_):active {
+    border-style: inset;
+}
+
+.ee-90s-bandeau {
     position: fixed;
-    bottom: 4rem;
-    left: 0;
-    width: 100%;
+    inset: auto 0 0;
     z-index: 10001;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #000000;
+    border-top: 4px outset #c0c0c0;
+    font-weight: 700;
     pointer-events: none;
-    color: #ffff00;
-    font-family: 'Comic Sans MS', cursive;
-    font-size: 1.5rem;
-    font-weight: bold;
-    text-shadow: 2px 2px #ff0000;
-    white-space: nowrap;
-    animation: ee-marquee 4s linear infinite;
 }
 
-@keyframes ee-marquee {
-    0% {
-        transform: translateX(100vw);
+.ee-90s-defile {
+    flex: 1;
+    min-width: 0;
+    color: #ffff66;
+    font-size: 1.25rem;
+    line-height: 2.2;
+    white-space: nowrap;
+    animation: ee-defile 12s linear;
+}
+
+.ee-90s-compteur {
+    position: relative;
+    padding: 0.4rem 0.75rem;
+    background: #000000;
+    border-left: 4px outset #c0c0c0;
+    color: #66ff66;
+    font: 700 1.25rem 'Courier New', monospace;
+    letter-spacing: 0.2em;
+}
+
+@keyframes ee-defile {
+    from {
+        transform: translateX(100%);
     }
-    100% {
+    to {
         transform: translateX(-100%);
     }
 }
 
-/* ===== Explosion (retour vers le futur) ===== */
-.ee-explosion-flash {
+/* ===== Big Bang temporel (clic sur l'année) ===== */
+.ee-annee {
+    color: var(--footer-texte);
+    font-weight: 800;
+}
+
+.ee-eclat {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: #fff;
     z-index: 10001;
+    width: 10px;
+    height: 10px;
     pointer-events: none;
-    animation: ee-flash 0.4s ease-out forwards;
+    animation: ee-eclat 1s ease-out forwards;
 }
 
-@keyframes ee-flash {
-    0% {
-        opacity: 0.9;
-    }
-    100% {
+@keyframes ee-eclat {
+    to {
         opacity: 0;
+        transform: translate(var(--dx), var(--dy));
     }
 }
 
-.ee-explosion-particule {
-    position: fixed;
-    font-size: 1.2rem;
-    z-index: 10002;
-    pointer-events: none;
-    color: var(--primary-color);
-    text-shadow: 0 0 6px rgba(var(--primary-rgb), 0.6);
-    animation: ee-particule-fly ease-out forwards;
-}
-
-@keyframes ee-particule-fly {
-    0% {
-        opacity: 1;
-        transform: translate(0, 0) scale(1);
-    }
-    100% {
-        opacity: 0;
-        transform: translate(var(--dx), var(--dy)) scale(0);
-    }
-}
-
-/* ===== Responsive ===== */
 @media (max-width: 480px) {
-    .ee-achievement {
-        left: 1rem;
-        right: 1rem;
-        transform: translateX(0) translateY(150%);
-        white-space: normal;
+    .ee-succes {
+        gap: 1rem;
+        padding: 0.9rem 1rem;
     }
 
-    .ee-achievement.visible {
-        transform: translateX(0) translateY(0);
-    }
-
-    .ee-achievement-icone {
-        font-size: 2rem;
-    }
-
-    .ee-achievement-desc {
+    .ee-console pre {
         font-size: var(--texte-sm);
-    }
-
-    .ee-modale-contenu h2 {
-        font-size: 2rem;
-    }
-
-    .ee-modale-contenu p {
-        font-size: 1rem;
-        padding: 0 1rem;
-    }
-
-    .ee-snake-overlay canvas {
-        max-width: calc(100vw - 2rem);
-        max-height: 50vh;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ee-glitch,
-    .ee-achievement-icone,
-    .ee-modale-contenu,
-    .ee-90s header,
-    .ee-90s-marquee,
-    .ee-terminal::after,
-    .ee-explosion-flash,
-    .ee-explosion-particule {
-        animation: none !important;
+    .ee-90s-defile {
+        animation: none;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .ee-rainbow :is(main, footer, .btn-retour-haut) {
+        filter: hue-rotate(120deg);
     }
 }
-

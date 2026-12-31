@@ -4,8 +4,10 @@
 // ==============================
 
 (function () {
-    // Empêcher les easter eggs de se chevaucher
-    let easterEggActif = false;
+    // Un seul easter egg à la fois : sa fonction d'arrêt, ou null
+    let arreterEnCours = null;
+
+    const mouvementReduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Feuille chargée à la demande, chemin déduit de celui de global.css
     const globalCssLink = document.querySelector('link[href*="global.css"]');
@@ -17,96 +19,89 @@
 
     // ----- Utilitaires -----
 
+    function creer(balise, classe, texte) {
+        const el = document.createElement(balise);
+        if (classe) el.className = classe;
+        if (texte) el.textContent = texte;
+        return el;
+    }
+
     function estDansChamp() {
         const el = document.activeElement;
         return el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
     }
 
-    function afficherModale(titre, contenu, onFermer) {
-        const modale = document.createElement('div');
-        modale.classList.add('ee-modale');
-        modale.setAttribute('role', 'dialog');
-        modale.setAttribute('aria-modal', 'true');
+    // Lance un effet : `nettoyer` remet la page en état, à la fin de `duree` (ms) ou sur Échap
+    function demarrer(nettoyer, duree) {
+        let minuterie = null;
 
-        const contenuDiv = document.createElement('div');
-        contenuDiv.classList.add('ee-modale-contenu');
-
-        const h2 = document.createElement('h2');
-        h2.textContent = titre;
-        contenuDiv.appendChild(h2);
-
-        const p = document.createElement('p');
-        // Insertion sécurisée : découpage sur <br> puis textContent
-        const parties = contenu.split(/<br\s*\/?>/i);
-        parties.forEach(function (partie, i) {
-            p.appendChild(document.createTextNode(partie));
-            if (i < parties.length - 1) p.appendChild(document.createElement('br'));
-        });
-        contenuDiv.appendChild(p);
-
-        const fermerBtn = document.createElement('button');
-        fermerBtn.classList.add('ee-fermer');
-        fermerBtn.textContent = 'Fermer';
-        contenuDiv.appendChild(fermerBtn);
-
-        modale.appendChild(contenuDiv);
-        document.body.appendChild(modale);
-        modale.offsetHeight;
-        modale.classList.add('visible');
-
-        fermerBtn.focus();
-
-        // Drapeau hors de `fermer()` : la modale se ferme par trois chemins, et deux
-        // fermetures pendant le fondu lançaient le nettoyage deux fois.
-        let nettoye = false;
-
-        function fermer() {
-            modale.classList.remove('visible');
-            document.removeEventListener('keydown', gestionnaireClavier);
-            // Repli si `transitionend` n'arrive jamais : la modale resterait affichée
-            // et bloquerait tous les autres easter eggs.
-            function nettoyer() {
-                if (nettoye) return;
-                nettoye = true;
-                modale.remove();
-                easterEggActif = false;
-                if (onFermer) onFermer();
-            }
-
-            modale.addEventListener('transitionend', nettoyer, {once: true});
-            setTimeout(nettoyer, 700);   // transition déclarée à 0,5s
+        function arreter() {
+            if (arreterEnCours !== arreter) return;
+            arreterEnCours = null;
+            clearTimeout(minuterie);
+            nettoyer();
         }
 
-        // Piège de focus dans la modale
-        function gestionnaireClavier(e) {
-            if (e.key === 'Escape') {
-                fermer();
-                return;
-            }
-            if (e.key === 'Tab') {
-                const focusables = modale.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])');
-                if (focusables.length === 0) return;
-                const premier = focusables[0];
-                const dernier = focusables[focusables.length - 1];
-                if (e.shiftKey) {
-                    if (document.activeElement === premier) {
-                        e.preventDefault();
-                        dernier.focus();
-                    }
-                } else {
-                    if (document.activeElement === dernier) {
-                        e.preventDefault();
-                        premier.focus();
-                    }
-                }
-            }
+        arreterEnCours = arreter;
+        if (duree) minuterie = setTimeout(arreter, duree);
+        return arreter;
+    }
+
+    // Ajoute une classe au body le temps de l'effet
+    function habiller(classe, duree, ...elements) {
+        document.body.classList.add(classe);
+        document.body.append(...elements);
+        return demarrer(function () {
+            document.body.classList.remove(classe);
+            elements.forEach(el => el.remove());
+        }, duree);
+    }
+
+    // Fenêtre au style « écran de jeu », avec le focus gardé à l'intérieur
+    function ouvrirFenetre(titre, nettoyer) {
+        const focusAvant = document.activeElement;
+        const voile = creer('div', 'ee-voile');
+        voile.setAttribute('role', 'dialog');
+        voile.setAttribute('aria-modal', 'true');
+        voile.setAttribute('aria-labelledby', 'ee-titre');
+
+        const fenetre = creer('div', 'ee-fenetre');
+        const h2 = creer('h2', '', titre);
+        h2.id = 'ee-titre';
+        fenetre.appendChild(h2);
+        voile.appendChild(fenetre);
+        document.body.appendChild(voile);
+
+        const fermer = demarrer(function () {
+            voile.remove();
+            document.removeEventListener('keydown', garderFocus);
+            if (nettoyer) nettoyer();
+            // Le clic sur l'année n'a pas donné le focus à un élément : rien à rendre
+            if (focusAvant && focusAvant !== document.body) focusAvant.focus();
+        });
+
+        function garderFocus(e) {
+            if (e.key !== 'Tab') return;
+            const boutons = [...fenetre.querySelectorAll('button')].filter(b => b.offsetParent);
+            if (!boutons.length) return;
+            e.preventDefault();
+            const i = boutons.indexOf(document.activeElement);
+            boutons[(i + (e.shiftKey ? -1 : 1) + boutons.length) % boutons.length].focus();
         }
 
-        modale.querySelector('.ee-fermer').addEventListener('click', fermer);
-        modale.addEventListener('click', function (e) {
-            if (e.target === modale) fermer();
+        document.addEventListener('keydown', garderFocus);
+        voile.addEventListener('click', function (e) {
+            if (e.target === voile) fermer();
         });
-        document.addEventListener('keydown', gestionnaireClavier);
+
+        return {fenetre, fermer};
+    }
+
+    function creerBouton(texte, variante, action) {
+        const bouton = creer('button', 'btn ' + variante, texte);
+        bouton.type = 'button';
+        bouton.addEventListener('click', action);
+        return bouton;
     }
 
     // ----- Mots tapés au clavier -----
@@ -116,7 +111,7 @@
         'terminal': lancerTerminal,
         'snake': lancerSnake,
         'rainbow': lancerRainbow,
-        'matrix': lancerMatrixStandalone,
+        'matrix': lancerMatrix,
         '90s': lancer90s
     };
 
@@ -124,14 +119,18 @@
     let positionKonami = 0;
 
     document.addEventListener('keydown', function (e) {
-        if (estDansChamp()) return;
+        if (e.key === 'Escape' && arreterEnCours) {
+            arreterEnCours();
+            return;
+        }
+        if (arreterEnCours || estDansChamp()) return;
 
         // Konami Code
         if (e.key === sequenceKonami[positionKonami]) {
             positionKonami++;
             if (positionKonami === sequenceKonami.length) {
                 positionKonami = 0;
-                if (!easterEggActif) lancerKonami();
+                lancerKonami();
             }
         } else if (sequenceKonami.indexOf(e.key) !== -1) {
             positionKonami = (e.key === sequenceKonami[0]) ? 1 : 0;
@@ -139,460 +138,392 @@
 
         // Mots-clés
         if (e.key.length === 1) {
-            motsTapes += e.key.toLowerCase();
-            if (motsTapes.length > 20) {
-                motsTapes = motsTapes.slice(-20);
-            }
-            for (const mot in motsCles) {
-                if (motsTapes.endsWith(mot) && !easterEggActif) {
-                    motsTapes = '';
-                    motsCles[mot]();
-                    break;
-                }
+            motsTapes = (motsTapes + e.key.toLowerCase()).slice(-20);
+            const mot = Object.keys(motsCles).find(m => motsTapes.endsWith(m));
+            if (mot) {
+                motsTapes = '';
+                motsCles[mot]();
             }
         }
     });
 
     // ----- Konami Code -----
 
-    function lancerMatrix() {
-        const canvas = document.createElement('canvas');
-        canvas.classList.add('ee-matrix-canvas');
-        document.body.appendChild(canvas);
-        const ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        const colonnes = Math.floor(canvas.width / 16);
-        const gouttes = [];
-        for (let i = 0; i < colonnes; i++) {
-            gouttes[i] = Math.floor(Math.random() * -canvas.height / 16);
-        }
-        const caracteres = 'アイウエオカキクケコサシスセソタチツテト0123456789ABCDEF';
-        let enCours = true;
-
-        function dessiner() {
-            if (!enCours) return;
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.06)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = '#0f0';
-            ctx.font = '14px monospace';
-            for (let j = 0; j < gouttes.length; j++) {
-                ctx.fillText(caracteres[Math.floor(Math.random() * caracteres.length)], j * 16, gouttes[j] * 16);
-                if (gouttes[j] * 16 > canvas.height && Math.random() > 0.975) gouttes[j] = 0;
-                gouttes[j]++;
-            }
-            requestAnimationFrame(dessiner);
-        }
-
-        dessiner();
-        return {
-            canvas: canvas, stop: function () {
-                enCours = false;
-            }
-        };
-    }
-
     function lancerKonami() {
-        easterEggActif = true;
+        const succes = creer('div', 'ee-succes');
+        succes.setAttribute('role', 'status');
 
-        // Phase 1 : Glitch sur la page
-        document.body.classList.add('ee-glitch');
+        const trophee = creer('img', 'ee-succes-icone');
+        trophee.src = basePath + 'assets/pixel/trophee.svg';
+        trophee.alt = '';
+        trophee.width = 54;
+        trophee.height = 48;
 
-        // Phase 2 : Notification "Achievement Unlocked"
-        setTimeout(function () {
-            document.body.classList.remove('ee-glitch');
+        const textes = creer('div', 'ee-succes-textes');
+        textes.append(
+            creer('strong', '', 'Succès débloqué'),
+            creer('span', '', '+30 vies. Pas mal, tu connais tes classiques !')
+        );
+        succes.append(trophee, textes);
 
-            const notif = document.createElement('div');
-            notif.classList.add('ee-achievement');
-
-            const icone = document.createElement('div');
-            icone.classList.add('ee-achievement-icone');
-            icone.textContent = '\uD83C\uDFC6';
-
-            const textes = document.createElement('div');
-            textes.classList.add('ee-achievement-textes');
-
-            const titre = document.createElement('div');
-            titre.classList.add('ee-achievement-titre');
-            titre.textContent = 'Achievement Unlocked';
-
-            const desc = document.createElement('div');
-            desc.classList.add('ee-achievement-desc');
-            desc.textContent = '\u2191\u2191\u2193\u2193\u2190\u2192\u2190\u2192 B A. Pas mal, tu connais tes classiques !';
-
-            textes.appendChild(titre);
-            textes.appendChild(desc);
-            notif.appendChild(icone);
-            notif.appendChild(textes);
-            document.body.appendChild(notif);
-
-            // Forcer le reflow pour déclencher la transition
-            notif.offsetHeight;
-            notif.classList.add('visible');
-
-            // Barre de progression
-            const barre = document.createElement('div');
-            barre.classList.add('ee-achievement-barre');
-            notif.appendChild(barre);
-            setTimeout(function () {
-                barre.classList.add('active');
-            }, 50);
-
-            setTimeout(function () {
-                notif.classList.remove('visible');
-                notif.addEventListener('transitionend', function () {
-                    notif.remove();
-                    easterEggActif = false;
-                }, {once: true});
-            }, 4000);
-        }, 800);
+        habiller('ee-secousse', 5000, succes);
     }
 
     // ----- Mode terminal -----
 
     function lancerTerminal() {
-        easterEggActif = true;
-        document.body.classList.add('ee-terminal');
-        setTimeout(function () {
-            document.body.classList.remove('ee-terminal');
-            easterEggActif = false;
-        }, 6000);
+        const lignes = [
+            ['$ whoami', 'justine, développeuse web'],
+            ['$ ls projets', 'yabt  panada-food  flouflix  grimoire  speedcubing'],
+            ['$ cat secret.txt', 'Bien vu. Il en reste d\'autres à trouver.'],
+            ['$ exit', '']
+        ];
+        const ecran = creer('div', 'ee-console');
+        ecran.setAttribute('aria-hidden', 'true');
+        const texte = lignes.map(l => l.filter(Boolean).join('\n')).join('\n');
+        const sortie = creer('pre', '');
+        ecran.appendChild(sortie);
+
+        habiller('ee-terminal', 12000, ecran);
+
+        if (mouvementReduit) {
+            sortie.textContent = texte;
+            return;
+        }
+        // Les commandes se tapent lettre à lettre, les réponses arrivent d'un bloc
+        let position = 0;
+        (function taper() {
+            if (!ecran.isConnected || position >= texte.length) return;
+            const debutLigne = texte.lastIndexOf('\n', position - 1) + 1;
+            const finLigne = (texte.indexOf('\n', position) + 1) || texte.length;
+            const commande = texte[debutLigne] === '$';
+            position = commande ? position + 1 : finLigne;
+            sortie.textContent = texte.slice(0, position);
+            setTimeout(taper, commande ? 70 : 500);
+        })();
     }
 
-    // ----- Retour vers le futur (clic sur le copyright) -----
+    // ----- Retour vers le futur (clic sur l'année du copyright) -----
 
     document.addEventListener('click', function (e) {
-        const yearEl = document.getElementById('year');
-        if (!yearEl || e.target !== yearEl || easterEggActif) return;
-        easterEggActif = true;
+        const annee = document.getElementById('year');
+        if (!annee || e.target !== annee || arreterEnCours) return;
+
         const anneeActuelle = new Date().getFullYear();
-        let annee = anneeActuelle;
+        const DESCENTE = 2600, PAUSE = 900, REMONTEE = 1100;
+        const debut = performance.now();
+        let explose = false;
+        let image = 0;
 
-        // Phase 1 : Descente de l'année actuelle → 0 avec accélération
-        let vitesse = 40;
+        const arreter = demarrer(function () {
+            cancelAnimationFrame(image);
+            annee.textContent = String(anneeActuelle);
+            annee.classList.remove('ee-annee');
+        });
+        annee.classList.add('ee-annee');
 
-        function descendre() {
-            const pas = Math.max(1, Math.floor(annee / 100));
-            annee -= pas;
-            if (annee < 0) annee = 0;
-            yearEl.textContent = String(annee);
-
-            // Accélération progressive
-            if (annee > 1500) vitesse = 35;
-            else if (annee > 500) vitesse = 25;
-            else if (annee > 100) vitesse = 20;
-            else vitesse = 40;
-
-            // Tremblement du texte à l'approche de 0
-            if (annee <= 100) {
-                const intensite = (1 - annee / 100) * 4;
-                yearEl.style.transform = 'translateX(' + (Math.random() * intensite * 2 - intensite) + 'px)';
-                yearEl.style.color = '#' + Math.floor(Math.random() * 0x660000 + 0x990000).toString(16);
-            }
-
-            if (annee <= 0) {
-                yearEl.textContent = '0';
-                yearEl.style.transform = '';
-                yearEl.style.color = '';
-                lancerExplosion(yearEl);
+        (function avancer() {
+            const t = performance.now() - debut;
+            if (t < DESCENTE) {
+                // Départ lent puis chute vers l'an 0
+                annee.textContent = String(Math.round(anneeActuelle * (1 - Math.pow(t / DESCENTE, 3))));
+            } else if (t < DESCENTE + PAUSE) {
+                annee.textContent = '0';
+                if (!explose) {
+                    explose = true;
+                    if (!mouvementReduit) exploser(annee);
+                }
+            } else if (t < DESCENTE + PAUSE + REMONTEE) {
+                const p = (t - DESCENTE - PAUSE) / REMONTEE;
+                annee.textContent = String(Math.round(anneeActuelle * (1 - Math.pow(1 - p, 3))));
             } else {
-                setTimeout(descendre, vitesse);
+                arreter();
+                const {fenetre, fermer} = ouvrirFenetre('Big Bang temporel');
+                const bouton = creerBouton('Revenir en ' + anneeActuelle, 'btn-primaire', fermer);
+                fenetre.append(
+                    creer('p', '', 'Tu as remonté le temps jusqu\'à l\'an 0 et tout a explosé. L\'espace-temps est réparé, personne n\'a rien vu.'),
+                    bouton
+                );
+                bouton.focus();
+                return;
             }
-        }
-
-        descendre();
-
-        // Phase 2 : Explosion de particules
-        function lancerExplosion(el) {
-            const rect = el.getBoundingClientRect();
-            const centreX = rect.left + rect.width / 2;
-            const centreY = rect.top + rect.height / 2;
-
-            // Flash blanc
-            const flash = document.createElement('div');
-            flash.classList.add('ee-explosion-flash');
-            document.body.appendChild(flash);
-            setTimeout(function () {
-                flash.remove();
-            }, 400);
-
-            // Particules
-            const nbParticules = 30;
-            const symboles = ['0', '1', '∞', '⏳', '⚡', '✦', '◆', '●'];
-            const fragmentParticules = document.createDocumentFragment();
-            for (let i = 0; i < nbParticules; i++) {
-                const p = document.createElement('div');
-                p.classList.add('ee-explosion-particule');
-                p.textContent = symboles[Math.floor(Math.random() * symboles.length)];
-                const angle = (Math.PI * 2 * i) / nbParticules + (Math.random() - 0.5) * 0.5;
-                const distance = 80 + Math.random() * 200;
-                const dx = Math.cos(angle) * distance;
-                const dy = Math.sin(angle) * distance;
-                p.style.left = centreX + 'px';
-                p.style.top = centreY + 'px';
-                p.style.setProperty('--dx', dx + 'px');
-                p.style.setProperty('--dy', dy + 'px');
-                p.style.animationDuration = (0.6 + Math.random() * 0.6) + 's';
-                fragmentParticules.appendChild(p);
-                setTimeout(function () {
-                    p.remove();
-                }, 1200);
-            }
-            document.body.appendChild(fragmentParticules);
-
-            // Phase 3 : Pause puis remontée rapide vers l'année actuelle
-            yearEl.textContent = '💥';
-            setTimeout(function () {
-                let a = 0;
-                const interval2 = setInterval(function () {
-                    const pas = Math.max(1, Math.floor((anneeActuelle - a) / 50));
-                    a += pas;
-                    if (a >= anneeActuelle) {
-                        a = anneeActuelle;
-                        clearInterval(interval2);
-                        yearEl.textContent = String(anneeActuelle);
-                        afficherModale(
-                            'Big Bang temporel !',
-                            'Vous avez remonté jusqu\'à l\'an 0 et provoqué une explosion spatio-temporelle.<br>Heureusement, le continuum espace-temps a été restauré. Bienvenue en ' + anneeActuelle + ' !'
-                        );
-                    }
-                    yearEl.textContent = String(a);
-                }, 20);
-            }, 1200);
-        }
+            image = requestAnimationFrame(avancer);
+        })();
     });
+
+    // Carrés de couleur projetés autour de l'année, comme les confettis de l'accueil
+    function exploser(el) {
+        const rect = el.getBoundingClientRect();
+        const couleurs = ['#f34141', '#0f9d58', '#009aff', '#7c3aed', '#f5b700'];
+        for (let i = 0; i < 40; i++) {
+            const carre = creer('span', 'ee-eclat');
+            const angle = (Math.PI * 2 * i) / 40 + (Math.random() - 0.5) * 0.5;
+            const distance = 80 + Math.random() * 260;
+            carre.style.left = rect.left + rect.width / 2 + 'px';
+            carre.style.top = rect.top + rect.height / 2 + 'px';
+            carre.style.background = couleurs[i % couleurs.length];
+            carre.style.setProperty('--dx', Math.cos(angle) * distance + 'px');
+            carre.style.setProperty('--dy', Math.sin(angle) * distance + 'px');
+            document.body.appendChild(carre);
+            setTimeout(() => carre.remove(), 1100);
+        }
+    }
 
     // ----- Snake -----
 
+    // Gardé le temps de la page seulement : les mentions légales annoncent le thème comme seule donnée stockée
+    let recordSnake = 0;
+
     function lancerSnake() {
-        easterEggActif = true;
-        const surcouche = document.createElement('div');
-        surcouche.classList.add('ee-snake-overlay');
-
-        const leScore = document.createElement('div');
-        leScore.classList.add('ee-snake-score');
-        leScore.textContent = 'Score : 0';
-
-        surcouche.setAttribute('role', 'dialog');
-        surcouche.setAttribute('aria-modal', 'true');
-        surcouche.setAttribute('aria-label', 'Jeu Snake');
-
-        const canvas = document.createElement('canvas');
-        const TAILLE = Math.min(400, window.innerWidth - 40);
-        canvas.width = TAILLE;
-        canvas.height = TAILLE;
-        canvas.setAttribute('aria-label', 'Zone de jeu Snake');
-
-        const info = document.createElement('div');
-        info.classList.add('ee-snake-info');
-        info.textContent = 'Flèches pour jouer \u2022 Echap pour quitter';
-
-        surcouche.appendChild(leScore);
-        surcouche.appendChild(canvas);
-        surcouche.appendChild(info);
-        document.body.appendChild(surcouche);
-
-        const ctx = canvas.getContext('2d');
         const GRILLE = 20;
-        const CELLULE = TAILLE / GRILLE;
-        const serpent = [{x: 10, y: 10}];
-        let direction = {x: 1, y: 0};
-        let prochDirection = {x: 1, y: 0};
-        let pomme = placerPomme();
-        let score = 0;
-        let finDuJeu = false;
+        const VITESSE = 150;
+        const taille = Math.floor(Math.min(400, window.innerWidth - 80, window.innerHeight - 300) / GRILLE) * GRILLE;
+        const cellule = taille / GRILLE;
+        const tactile = window.matchMedia('(pointer: coarse)').matches;
+        const consigne = tactile ? 'Glisse le doigt pour commencer' : 'Appuie sur une flèche pour commencer';
+
+        let serpent, direction, virages, pomme, score, etat;
+        let boucle = null;
+
+        const {fenetre, fermer} = ouvrirFenetre('Snake', function () {
+            clearInterval(boucle);
+            document.removeEventListener('keydown', gestionnaireClavier);
+        });
+        fenetre.classList.add('ee-snake');
+
+        const tableau = creer('p', 'ee-snake-score');
+        const plateau = creer('div', 'ee-snake-plateau');
+        const canvas = document.createElement('canvas');
+        const densite = window.devicePixelRatio || 1;
+        canvas.width = canvas.height = taille * densite;
+        canvas.style.width = canvas.style.height = taille + 'px';
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label', 'Plateau de jeu');
+        const ctx = canvas.getContext('2d');
+        ctx.scale(densite, densite);
+        const message = creer('p', 'ee-snake-message');
+        message.setAttribute('role', 'status');
+        plateau.append(canvas, message);
+
+        const boutons = creer('div', 'ee-snake-boutons');
+        const rejouer = creerBouton('Rejouer', 'btn-primaire', nouvellePartie);
+        const quitter = creerBouton('Quitter', 'btn-secondaire', fermer);
+        boutons.append(rejouer, quitter);
+        fenetre.append(tableau, plateau, boutons);
+
+        function nouvellePartie() {
+            serpent = [{x: 9, y: 10}, {x: 8, y: 10}, {x: 7, y: 10}];
+            direction = {x: 1, y: 0};
+            virages = [];
+            score = 0;
+            etat = 'attente';
+            pomme = placerPomme();
+            message.textContent = consigne;
+            rejouer.hidden = true;
+            quitter.focus();
+            majScore();
+            dessiner();
+        }
+
+        function majScore() {
+            tableau.textContent = 'Score ' + score + '   Record ' + recordSnake;
+        }
+
+        function surSerpent(c) {
+            return serpent.some(s => s.x === c.x && s.y === c.y);
+        }
 
         function placerPomme() {
-            let pos;
+            let c;
             do {
-                pos = {
-                    x: Math.floor(Math.random() * GRILLE),
-                    y: Math.floor(Math.random() * GRILLE)
-                };
-            } while (serpent.some(function (s) {
-                return s.x === pos.x && s.y === pos.y;
-            }));
-            return pos;
+                c = {x: Math.floor(Math.random() * GRILLE), y: Math.floor(Math.random() * GRILLE)};
+            } while (surSerpent(c));
+            return c;
+        }
+
+        function carre(c, couleur) {
+            ctx.fillStyle = couleur;
+            ctx.fillRect(c.x * cellule + 1, c.y * cellule + 1, cellule - 2, cellule - 2);
         }
 
         function dessiner() {
-            ctx.fillStyle = '#000';
-            ctx.fillRect(0, 0, TAILLE, TAILLE);
-
-            ctx.fillStyle = '#ff0000';
-            ctx.fillRect(pomme.x * CELLULE, pomme.y * CELLULE, CELLULE - 1, CELLULE - 1);
-
-            serpent.forEach(function (s, i) {
-                ctx.fillStyle = i === 0 ? '#00ff00' : '#00cc00';
-                ctx.fillRect(s.x * CELLULE, s.y * CELLULE, CELLULE - 1, CELLULE - 1);
-            });
-
-            if (finDuJeu) {
-                ctx.fillStyle = 'rgba(0,0,0,0.7)';
-                ctx.fillRect(0, 0, TAILLE, TAILLE);
-                ctx.fillStyle = '#ff0000';
-                ctx.font = 'bold 30px monospace';
-                ctx.textAlign = 'center';
-                ctx.fillText('JEU TERMINÉ', TAILLE / 2, TAILLE / 2);
-                ctx.fillStyle = '#fff';
-                ctx.font = '16px monospace';
-                ctx.fillText('Score : ' + score, TAILLE / 2, TAILLE / 2 + 30);
+            ctx.fillStyle = '#16171d';
+            ctx.fillRect(0, 0, taille, taille);
+            ctx.fillStyle = 'rgb(255 255 255 / 0.05)';
+            for (let i = 1; i < GRILLE; i++) {
+                ctx.fillRect(i * cellule, 0, 1, taille);
+                ctx.fillRect(0, i * cellule, taille, 1);
             }
+            carre(pomme, '#f5b700');
+            serpent.forEach((s, i) => carre(s, i === 0 ? '#ff9b9c' : '#e5383b'));
         }
 
-        function update() {
-            if (finDuJeu) return;
-            direction = prochDirection;
-            const tete = {
-                x: serpent[0].x + direction.x,
-                y: serpent[0].y + direction.y
-            };
+        function tourner(x, y) {
+            const derniere = virages[virages.length - 1] || direction;
+            // Pas de demi-tour. Deux virages rapides sont gardés dans l'ordre
+            if (derniere.x === -x && derniere.y === -y) return;
+            if (etat === 'attente') {
+                etat = 'jeu';
+                message.textContent = '';
+                boucle = setInterval(avancer, VITESSE);
+            }
+            if (etat === 'jeu' && virages.length < 2) virages.push({x, y});
+        }
 
-            // Collision mur ou soi-même
-            if (tete.x < 0 || tete.x >= GRILLE || tete.y < 0 || tete.y >= GRILLE ||
-                serpent.some(function (s) {
-                    return s.x === tete.x && s.y === tete.y;
-                })) {
-                finDuJeu = true;
-                dessiner();
-                setTimeout(function () {
-                    surcouche.remove();
-                    easterEggActif = false;
-                }, 2000);
+        function avancer() {
+            direction = virages.shift() || direction;
+            const tete = {x: serpent[0].x + direction.x, y: serpent[0].y + direction.y};
+            const mange = tete.x === pomme.x && tete.y === pomme.y;
+            // La queue avance en même temps que la tête : sa case se libère, sauf si le serpent grandit
+            const queue = mange ? null : serpent.pop();
+
+            if (tete.x < 0 || tete.x >= GRILLE || tete.y < 0 || tete.y >= GRILLE || surSerpent(tete)) {
+                if (queue) serpent.push(queue);
+                clearInterval(boucle);
+                etat = 'fin';
+                const nouveauRecord = score > recordSnake;
+                recordSnake = Math.max(recordSnake, score);
+                majScore();
+                message.textContent = nouveauRecord ? 'Perdu, mais nouveau record : ' + score : 'Perdu !';
+                rejouer.hidden = false;
+                rejouer.focus();
                 return;
             }
 
             serpent.unshift(tete);
-
-            if (tete.x === pomme.x && tete.y === pomme.y) {
+            if (mange) {
                 score++;
-                leScore.textContent = 'Score : ' + score;
+                majScore();
                 pomme = placerPomme();
-            } else {
-                serpent.pop();
             }
-
             dessiner();
         }
 
-        dessiner();
-        const intervalleJeu = setInterval(update, 180);
+        const FLECHES = {ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0]};
 
         function gestionnaireClavier(e) {
-            if (e.key === 'Escape') {
-                clearInterval(intervalleJeu);
-                surcouche.remove();
-                easterEggActif = false;
-                document.removeEventListener('keydown', gestionnaireClavier);
-                return;
-            }
-            if (e.key === 'ArrowUp' && direction.y !== 1) prochDirection = {x: 0, y: -1};
-            else if (e.key === 'ArrowDown' && direction.y !== -1) prochDirection = {x: 0, y: 1};
-            else if (e.key === 'ArrowLeft' && direction.x !== 1) prochDirection = {x: -1, y: 0};
-            else if (e.key === 'ArrowRight' && direction.x !== -1) prochDirection = {x: 1, y: 0};
-            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].indexOf(e.key) !== -1) {
-                e.preventDefault();
-            }
+            if (!FLECHES[e.key]) return;
+            e.preventDefault();
+            tourner(...FLECHES[e.key]);
         }
 
         document.addEventListener('keydown', gestionnaireClavier);
+
+        // Au doigt : un virage dès que le geste dépasse 20px, sans attendre qu'il se lève
+        let depart = null;
+        plateau.addEventListener('pointerdown', e => {
+            depart = {x: e.clientX, y: e.clientY};
+        });
+        plateau.addEventListener('pointermove', function (e) {
+            if (!depart) return;
+            const dx = e.clientX - depart.x, dy = e.clientY - depart.y;
+            if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return;
+            if (Math.abs(dx) > Math.abs(dy)) tourner(Math.sign(dx), 0);
+            else tourner(0, Math.sign(dy));
+            depart = {x: e.clientX, y: e.clientY};
+        });
+        ['pointerup', 'pointercancel'].forEach(type => plateau.addEventListener(type, () => {
+            depart = null;
+        }));
+
+        nouvellePartie();
     }
 
     // ----- Matrix -----
 
-    function lancerMatrixStandalone() {
-        easterEggActif = true;
-        const result = lancerMatrix();
-        setTimeout(function () {
-            result.stop();
-            result.canvas.remove();
-            easterEggActif = false;
-        }, 8000);
+    function lancerMatrix() {
+        const canvas = creer('canvas', 'ee-matrix');
+        const message = creer('p', 'ee-matrix-message', 'Réveille-toi, visiteur…');
+        message.setAttribute('role', 'status');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const ctx = canvas.getContext('2d');
+        const PAS = 18;
+        const caracteres = 'アイウエオカキクケコサシスセソタチツテト0123456789ABCDEF';
+        const auHasard = () => caracteres[Math.floor(Math.random() * caracteres.length)];
+        const lignes = Math.ceil(canvas.height / PAS);
+        const gouttes = Array.from({length: Math.ceil(canvas.width / PAS)}, () => ({
+            y: Math.floor(Math.random() * -lignes),
+            precedent: ''
+        }));
+        ctx.font = '16px monospace';
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        function dessiner() {
+            ctx.fillStyle = 'rgb(0 0 0 / 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            gouttes.forEach(function (g, i) {
+                // Seule la tête est claire, le caractère qu'elle quitte repasse en vert
+                ctx.fillStyle = '#1fc24a';
+                ctx.fillText(g.precedent, i * PAS, (g.y - 1) * PAS);
+                g.precedent = auHasard();
+                ctx.fillStyle = '#d6ffe0';
+                ctx.fillText(g.precedent, i * PAS, g.y * PAS);
+                g.y = g.y > lignes && Math.random() > 0.96 ? 0 : g.y + 1;
+            });
+        }
+
+        document.body.append(canvas, message);
+        let boucle = null;
+        if (mouvementReduit) for (let i = 0; i < lignes; i++) dessiner();
+        // Cadence fixe : calée sur l'écran, la pluie allait deux fois plus vite à 120 Hz
+        else boucle = setInterval(dessiner, 45);
+
+        demarrer(function () {
+            clearInterval(boucle);
+            canvas.remove();
+            message.remove();
+        }, 9000);
     }
 
     // ----- Mode 90's -----
 
     function lancer90s() {
-        easterEggActif = true;
-        document.body.classList.add('ee-90s');
-        const defilement = document.createElement('div');
-        defilement.classList.add('ee-90s-marquee');
-        defilement.textContent = '~ * ~ Bienvenue sur mon super site ~ * ~ Livre d\'or ~ * ~ Compteur de visiteurs : 999 999 ~ * ~';
-        document.body.appendChild(defilement);
-        setTimeout(function () {
-            document.body.classList.remove('ee-90s');
-            defilement.remove();
-            easterEggActif = false;
-        }, 8000);
-    }
-
-
-    // ----- Secousse du téléphone -----
-
-    let dernierX = null, dernierY = null, dernierZ = null;
-    let compteurSecousses = 0;
-    let dernierSecousse = 0;
-    const SEUIL_SECOUSSE = 25;
-
-    // Uniquement sur appareil tactile : inutile (et bloqué par le navigateur) sur desktop
-    const estTactile = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-
-    if (estTactile && window.DeviceMotionEvent) {
-        window.addEventListener('devicemotion', function (e) {
-            if (easterEggActif) return;
-            const acc = e.accelerationIncludingGravity;
-            if (!acc || acc.x === null) return;
-
-            if (dernierX !== null) {
-                const deltaX = Math.abs(acc.x - dernierX);
-                const deltaY = Math.abs(acc.y - dernierY);
-                const deltaZ = Math.abs(acc.z - dernierZ);
-
-                if (deltaX + deltaY + deltaZ > SEUIL_SECOUSSE) {
-                    const maintenant = Date.now();
-                    if (maintenant - dernierSecousse > 300) {
-                        compteurSecousses++;
-                        dernierSecousse = maintenant;
-                    }
-                    if (compteurSecousses >= 3) {
-                        compteurSecousses = 0;
-                        // Un easter egg visuel au hasard
-                        const eesMobiles = [lancerRainbow];
-                        const ee = eesMobiles[Math.floor(Math.random() * eesMobiles.length)];
-                        ee();
-                    }
-                }
-            }
-
-            dernierX = acc.x;
-            dernierY = acc.y;
-            dernierZ = acc.z;
-        });
-
-        // Reset du compteur si pas de secousse pendant 1s
-        setInterval(function () {
-            if (Date.now() - dernierSecousse > 1000) {
-                compteurSecousses = 0;
-            }
-        }, 1000);
+        const bandeau = creer('div', 'ee-90s-bandeau');
+        bandeau.setAttribute('aria-hidden', 'true');
+        bandeau.append(
+            creer('span', 'ee-90s-defile', '~ * ~ Bienvenue sur mon super site ~ * ~ Site optimisé pour Netscape en 800 x 600 ~ * ~ N\'oublie pas de signer le livre d\'or ~ * ~'),
+            creer('span', 'ee-90s-compteur', '000042')
+        );
+        habiller('ee-90s', 12000, bandeau);
     }
 
     // ----- Thème arc-en-ciel -----
 
     function lancerRainbow() {
-        easterEggActif = true;
-        const couleurs = ['#ff0000', '#ff8800', '#ffff00', '#00ff00', '#0088ff', '#8800ff'];
-        let index = 0;
-        const interval = setInterval(function () {
-            document.documentElement.style.setProperty('--primary-color', couleurs[index % couleurs.length]);
-            index++;
-        }, 300);
-        setTimeout(function () {
-            clearInterval(interval);
-            // Sans style inline, la valeur de :root reprend la main
-            document.documentElement.style.removeProperty('--primary-color');
-            easterEggActif = false;
-        }, 10000);
+        habiller('ee-rainbow', 10000);
+    }
+
+    // ----- Secousse du téléphone -----
+
+    // Uniquement sur appareil tactile : inutile (et bloqué par le navigateur) sur desktop
+    if (window.matchMedia('(pointer: coarse)').matches && window.DeviceMotionEvent) {
+        const SEUIL_SECOUSSE = 25;
+        let precedente = null;
+        let secousses = 0;
+        let derniereSecousse = 0;
+
+        window.addEventListener('devicemotion', function (e) {
+            const acc = e.accelerationIncludingGravity;
+            if (arreterEnCours || !acc || acc.x === null) return;
+
+            const ecart = precedente
+                ? Math.abs(acc.x - precedente.x) + Math.abs(acc.y - precedente.y) + Math.abs(acc.z - precedente.z)
+                : 0;
+            precedente = {x: acc.x, y: acc.y, z: acc.z};
+
+            const maintenant = Date.now();
+            if (ecart <= SEUIL_SECOUSSE || maintenant - derniereSecousse <= 300) return;
+            // Trois secousses rapprochées, on repart de zéro après une seconde de calme
+            secousses = maintenant - derniereSecousse > 1000 ? 1 : secousses + 1;
+            derniereSecousse = maintenant;
+            if (secousses >= 3) {
+                secousses = 0;
+                const effets = [lancerSnake, lancerMatrix, lancerRainbow];
+                effets[Math.floor(Math.random() * effets.length)]();
+            }
+        });
     }
 
     // ----- Message console -----
@@ -622,32 +553,32 @@
             {
                 declencheur: '⬆ ⬆ ⬇ ⬇ ⬅ ➡ ⬅ ➡ B A',
                 nom: 'Konami Code',
-                description: 'Glitch + Achievement Unlocked, le classique des classiques.'
+                description: 'La page tremble et un succès se débloque, le classique des classiques.'
             },
             {
                 declencheur: 'Taper "terminal"',
                 nom: 'Mode Terminal',
-                description: 'Le site prend un look de terminal rétro pendant 6 secondes.'
+                description: 'Le site passe en écran de terminal vert et quelques commandes se tapent toutes seules.'
             },
             {
                 declencheur: 'Taper "snake"',
                 nom: 'Snake',
-                description: 'Un jeu de Snake jouable ! Flèches pour diriger, Echap pour quitter.'
+                description: 'Un jeu de Snake jouable ! Flèches ou doigt pour diriger, Échap pour quitter.'
             },
             {
                 declencheur: 'Taper "rainbow"',
                 nom: 'Arc-en-ciel',
-                description: 'La couleur primaire du site défile en arc-en-ciel pendant 10 secondes.'
+                description: 'Tout le site passe doucement par toutes les couleurs.'
             },
             {
                 declencheur: 'Taper "matrix"',
                 nom: 'Matrix',
-                description: 'Pluie de caractères verts style Matrix pendant 8 secondes.'
+                description: 'Pluie de caractères verts et un message pour toi.'
             },
             {
                 declencheur: 'Taper "90s"',
                 nom: 'Mode 90\'s',
-                description: 'Le site revient dans les années 90 avec un bandeau défilant.'
+                description: 'Le site revient dans les années 90 : ciel étoilé, boutons en relief et bandeau défilant.'
             },
             {
                 declencheur: 'Cliquer sur l\'année du copyright',
@@ -657,15 +588,15 @@
             {
                 declencheur: 'Secouer le téléphone (mobile)',
                 nom: 'Shake',
-                description: 'Déclenche un easter egg visuel aléatoire sur mobile.'
+                description: 'Lance Snake, Matrix ou l\'arc-en-ciel au hasard.'
             }
         ];
 
         console.log('%c🥚 Easter eggs du portfolio : liste complète\n', 'color: #960000; font-size: 18px; font-weight: bold;');
         console.table(liste.map(function (ee) {
-            return {'Declencheur': ee.declencheur, 'Nom': ee.nom, 'Description': ee.description};
+            return {'Déclencheur': ee.declencheur, 'Nom': ee.nom, 'Description': ee.description};
         }));
-        console.log('%cBonne chasse ! 🎯', 'color: #960000; font-size: 14px; font-style: italic;');
+        console.log('%cÉchap arrête l\'effet en cours. Bonne chasse ! 🎯', 'color: #960000; font-size: 14px; font-style: italic;');
     };
 
 })();

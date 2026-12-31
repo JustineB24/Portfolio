@@ -41,6 +41,32 @@
 
     }
 
+    // ----- Effets lancés une fois, à l'arrivée à l'écran -----
+
+    // Barres de niveau et chiffres clés : sans animation, ils s'affichent déjà remplis
+    function compter(el) {
+        const fin = Number(el.textContent);
+        const debut = performance.now();
+        (function avancer(t) {
+            const p = Math.min(1, Math.max(0, (t - debut) / 1000));
+            el.textContent = String(Math.round(fin * (1 - Math.pow(1 - p, 3))));
+            if (p < 1) requestAnimationFrame(avancer);
+        })(debut);
+    }
+
+    const aLancer = [...document.querySelectorAll('.diplome-barre, .projet-chiffres dd')]
+        .filter(el => el.matches('.diplome-barre') || /^\d{2,}$/.test(el.textContent));
+
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observateur = new IntersectionObserver(entrees => entrees.forEach(function (entree) {
+            if (!entree.isIntersecting) return;
+            observateur.unobserve(entree.target);
+            if (entree.target.matches('.diplome-barre')) entree.target.classList.add('remplie');
+            else compter(entree.target);
+        }), {threshold: 0.5});
+        aLancer.forEach(el => observateur.observe(el));
+    }
+
     // ----- Bouton retour en haut -----
 
     const btnRetourHaut = document.createElement('button');

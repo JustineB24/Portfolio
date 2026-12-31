@@ -1,354 +1,405 @@
-/* formation.css : page Formation, un bloc par diplôme et spécialités du BTS */
+/* formation.css : page Formation, un bloc par diplôme */
 
 /* ===== Bloc diplôme ===== */
-/* Le filet rouge sert de fil chronologique, ajouter un diplôme ne demande rien d'autre */
-.formation-diplome {
-    max-width: 1100px;
-    margin: 0 auto 4.5rem;
-    padding-left: 1.75rem;
-    border-left: 3px solid var(--primary-color);
+.diplome {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    width: var(--colonne);
+    margin: 0 auto 2.5rem;
+    border-radius: var(--radius-lg);
+    background: var(--card-background);
+    overflow: hidden;
     text-align: left;
 }
 
-.formation-diplome:last-of-type {
-    margin-bottom: 2rem;
+.diplome:last-of-type {
+    margin-bottom: 3rem;
 }
 
-.formation-tete {
-    margin-bottom: 1.25rem;
+.diplome p {
+    margin: 0;
+    padding: 0;
 }
 
-/* Sans le soulignement pleine largeur des h2 globaux, trop lourd face aux sous-titres */
-.formation-titre {
+/* La couleur globale des paragraphes, sombre en thème clair, serait illisible sur le rouge */
+.diplome .diplome-niveau p {
+    color: inherit;
+}
+
+/* ===== Niveau ===== */
+.diplome-niveau {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.75rem 1.5rem;
+    background: var(--primary-color);
+    color: var(--header-text-color);
+}
+
+.diplome-bac {
+    font-family: var(--font-titre);
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* Barre de vie à cinq cases, une par année d'études */
+.diplome-barre {
+    display: flex;
+    gap: 4px;
+}
+
+.diplome-barre span {
+    --rang: 0;
+    flex: 1;
+    max-width: 1.5rem;
+    height: 14px;
+    border: 2px solid currentColor;
+}
+
+.diplome-barre .acquis {
+    background: currentColor;
+}
+
+.diplome-barre .en-cours {
+    background: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 5px);
+}
+
+/* Les cases se remplissent une à une quand le bloc arrive à l'écran */
+.diplome-barre.remplie span {
+    animation: case-remplie 0.3s steps(1) calc(var(--rang) * 0.18s) backwards;
+}
+
+.diplome-barre span:nth-child(2) {
+    --rang: 1;
+}
+
+.diplome-barre span:nth-child(3) {
+    --rang: 2;
+}
+
+.diplome-barre span:nth-child(4) {
+    --rang: 3;
+}
+
+.diplome-barre span:nth-child(5) {
+    --rang: 4;
+}
+
+@keyframes case-remplie {
+    from {
+        background: transparent;
+    }
+}
+
+.diplome-dates {
+    font-size: 1rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.diplome .diplome-statut {
+    width: fit-content;
+    white-space: nowrap;
+    padding: 0.15rem 0.7rem;
+    border: 1px solid currentColor;
+    border-radius: var(--radius-pill);
+    font-size: var(--texte-sm);
+    font-weight: 600;
+}
+
+.diplome .diplome-niveau .diplome-statut-en-cours {
+    background: var(--header-text-color);
+    color: var(--primary-color);
+}
+
+.diplome-ecole {
+    width: 100%;
+    max-width: 8rem;
+    margin-top: auto;
+    padding: 0.5rem;
+    border-radius: var(--radius-sm);
+    background: #fff;
+}
+
+.diplome-ecole img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 6.5rem;
+    object-fit: contain;
+}
+
+/* ===== Contenu ===== */
+.diplome-corps {
+    min-width: 0;
+    padding: 1.75rem;
+}
+
+/* Sans le soulignement des h2 globaux */
+.diplome-corps h2 {
     display: block;
     margin: 0 0 0.9rem;
     padding: 0;
     border: none;
-    text-align: left;
-    font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+    font-size: clamp(1.25rem, 2.6vw, 1.7rem);
     letter-spacing: 0.01em;
     color: var(--text-color);
 }
 
-/* Aligné à gauche, contrairement au composant centré */
-.formation-tete .section-eyebrow {
-    text-align: left;
-}
-
-/* Pastilles lieu, niveau, statut */
-.formation-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.formation-meta li {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.35rem 0.85rem;
-    border-radius: var(--radius-pill);
-    background: var(--card-background);
-    font-size: var(--texte-md);
-    font-weight: 600;
+.diplome-corps h3 {
+    margin: 2rem 0 1rem;
+    font-size: 1.1rem;
     color: var(--text-color);
 }
 
-.formation-meta i {
-    color: var(--primary-color);
-    font-size: 0.85em;
-}
-
-.dark-theme .formation-meta i {
-    color: var(--primary-on-dark);
-}
-
-.formation-texte {
-    max-width: 68ch;
+.diplome-faits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
     margin: 0 0 1.5rem;
-    line-height: 1.7;
-    text-align: left;
-}
-
-/* Chaque point renvoie vers le projet qui sert de preuve */
-.formation-points {
-    list-style: none;
-    margin: 0 0 2.5rem;
     padding: 0;
-    display: grid;
-    gap: 1rem;
-    /* min(280px, 100%) sinon la piste garde 280px et la page défile en largeur sur mobile */
-    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-}
-
-.formation-points > li {
-    /* Sans min-width: 0 l'item refuse de descendre sous la largeur de son texte */
-    min-width: 0;
-    padding: 1.1rem 1.3rem;
-    background: var(--card-background);
-    border-radius: var(--radius-lg);
-}
-
-.formation-point-label {
-    display: block;
-    margin-bottom: 0.4rem;
-    font-family: var(--font-titre);
-    font-size: var(--texte-xs);
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
-    color: var(--primary-color);
-}
-
-.dark-theme .formation-point-label {
-    color: var(--primary-on-dark);
-}
-
-.formation-points p {
-    margin: 0;
+    list-style: none;
     font-size: var(--texte-xl);
     line-height: 1.6;
-    text-align: left;
 }
 
-@media screen and (max-width: 480px) {
-    .formation-diplome {
-        padding-left: 1rem;
-        margin-bottom: 3rem;
-    }
-
-    .formation-meta li {
-        font-size: var(--texte-sm);
-        padding: 0.3rem 0.7rem;
-    }
-}
-
-/* ===== Documents du BTS ===== */
-.bts-document-section {
-    max-width: 1100px;
-    margin: 3rem auto;
-    padding: 0 2rem;
-}
-
-.bts-section-title {
+.diplome-faits i {
+    width: 1.1rem;
     color: var(--primary-color);
-    margin: 0 0 2rem;
-    font-size: 1.6rem;
-    font-weight: 700;
-    position: relative;
-    display: inline-block;
+    text-align: center;
 }
 
-/* ===== Tableau de synthèse ===== */
-.bts-doc-card {
-    background: var(--card-background);
-    border-radius: var(--radius-lg);
-    padding: 2.2rem;
-    position: relative;
-    overflow: hidden;
-    margin-bottom: 2rem;
-    border-left: 5px solid var(--primary-color);
-    transition: var(--transition-carte);
+.dark-theme .diplome-faits i {
+    color: var(--primary-on-dark);
+}
+
+/* ===== Projets en vignettes ===== */
+.diplome-projets {
     display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 2.5rem;
-    align-items: center;
-}
-
-.bts-doc-infos {
-    min-width: 0;
-}
-
-.bts-doc-card:hover {
-    box-shadow: 0 8px 30px rgba(var(--primary-rgb), 0.1);
-    transform: translateY(var(--carte-levee));
-}
-
-.bts-doc-meta {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    margin-bottom: 1rem;
-    flex-wrap: wrap;
-}
-
-.bts-doc-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    background: var(--primary-color);
-    color: var(--header-text-color);
-    font-size: var(--texte-sm);
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 0.35rem 0.9rem;
-    border-radius: 20px;
-}
-
-.bts-doc-session {
-    font-size: var(--texte-sm);
-    font-weight: 600;
-    color: var(--text-muted);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-.bts-doc-description {
-    color: var(--text-color);
-    line-height: 1.7;
-    margin: 0 0 1.5rem;
-    padding: 0;
-    font-size: 1rem;
-    text-align: left;
-}
-
-.bts-doc-actions {
-    display: flex;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem;
-    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-/* Les boutons viennent de global.css, seules leurs largeurs en mobile restent ici */
-
-/* Aperçu cliquable de la première page, ouvre le PDF */
-.pdf-apercu {
+.diplome-projet {
     display: block;
-    position: relative;
-    width: 100%;
-    max-height: 440px;
-    overflow: hidden;
+    height: 100%;
     border-radius: var(--radius-md);
-    border: 2px solid transparent;
-    transition: border-color 0.3s, box-shadow 0.3s;
+    background: var(--background-color);
+    text-decoration: none;
+    overflow: hidden;
+    transition: var(--transition-carte);
 }
 
-.pdf-apercu img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-/* Fondu en bas pour suggérer la suite du document */
-.pdf-apercu::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 130px;
-    background: linear-gradient(to bottom, transparent, var(--card-background));
-    pointer-events: none;
-}
-
-.pdf-apercu-overlay {
-    position: absolute;
-    left: 50%;
-    bottom: 1.2rem;
-    transform: translateX(-50%);
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.7rem 1.4rem;
-    background: var(--primary-color);
-    color: var(--header-text-color);
-    border-radius: var(--radius-sm);
-    font-weight: 600;
-    font-size: var(--texte-xl);
-    transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.pdf-apercu:hover {
-    border-color: var(--primary-color);
+.diplome-projet:hover {
+    transform: translateY(var(--carte-levee));
     box-shadow: var(--shadow-md);
 }
 
-.pdf-apercu:hover .pdf-apercu-overlay {
-    transform: translateX(-50%) translateY(-3px);
-    box-shadow: var(--shadow-primary);
+.diplome-projet img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.4s;
+}
+
+/* Le zoom reste dans le cadre de l'image. Le logo couché, sans picture, ne zoome pas */
+.diplome-projet picture {
+    display: block;
+    overflow: hidden;
+}
+
+.diplome-projet:hover picture img {
+    transform: scale(1.06);
+}
+
+/* Logos dessinés sur fond noir : entiers, sans rognage */
+.diplome-projet-logo img {
+    padding: 0.5rem;
+    background: #000;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Seule de sa rangée : couchée, sur toute la largeur */
+.diplome-projet-large {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    align-content: center;
+}
+
+.diplome-projet-large img {
+    grid-row: span 2;
+}
+
+.diplome-projets > li:only-child {
+    grid-column: 1 / -1;
+}
+
+.diplome-projet span {
+    display: block;
+    padding: 0 0.9rem;
+}
+
+.diplome-projet .diplome-projet-nom {
+    color: var(--primary-color);
+    padding-top: 0.7rem;
+    font-weight: 700;
+}
+
+.dark-theme .diplome-projet .diplome-projet-nom {
+    color: var(--primary-on-dark);
+}
+
+.diplome-projet-large .diplome-projet-nom {
+    align-self: end;
+}
+
+.diplome-projet .diplome-projet-quoi {
+    padding-bottom: 0.8rem;
+    color: var(--text-muted);
+    font-size: var(--texte-md);
+    font-weight: 400;
+}
+
+/* ===== Documents de l'examen ===== */
+.diplome-documents {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.diplome-document {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    border-radius: var(--radius-md);
+    background: var(--background-color);
+    overflow: hidden;
+}
+
+.diplome-document-dessin {
+    display: grid;
+    place-items: center;
+    background: #fdf1f4;
+}
+
+.dessin-tableau {
+    background: #eaf0fb;
+}
+
+.diplome-document-dessin img {
+    width: 4.5rem;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+.diplome-document:hover .diplome-document-dessin img {
+    animation: objet-flotte 0.3s steps(3) 4 alternate;
+}
+
+.diplome-document > div:last-child {
+    padding: 1.1rem;
+}
+
+.diplome-document h4 {
+    margin: 0 0 0.3rem;
+    color: var(--text-color);
+    font-size: 1.05rem;
+}
+
+.diplome .diplome-document p {
+    margin: 0 0 1rem;
+    color: var(--text-muted);
+    font-size: var(--texte-xl);
+    line-height: 1.5;
+}
+
+.diplome-document-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.diplome-document .btn {
+    padding: 0.55rem 0.9rem;
+    font-size: var(--texte-md);
+}
+
+.dark-theme .diplome-document .btn-secondaire:not(:hover) {
+    color: var(--primary-on-dark);
 }
 
 /* ===== Responsive ===== */
-
-@media screen and (max-width: 1024px) {
-    .bts-document-section {
-        padding: 0 1.5rem;
-    }
-
-    .bts-doc-actions {
-        flex-direction: column;
-    }
-
-    .btn {
-        width: 100%;
-        justify-content: center;
-    }
-
-    .pdf-apercu {
-        max-height: 460px;
-    }
-}
-
-@media screen and (max-width: 768px) {
-    .bts-document-section {
-        margin: 2.5rem auto;
-        padding: 0 1rem;
-    }
-
-    .bts-doc-card {
+@media (max-width: 1024px) {
+    .diplome-documents {
         grid-template-columns: 1fr;
-        gap: 1.8rem;
-        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .diplome {
+        grid-template-columns: 1fr;
     }
 
-    .bts-doc-actions {
+    /* Le niveau passe en bandeau au-dessus du diplôme */
+    .diplome-niveau {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.6rem 0.75rem;
+        padding: 1rem;
+    }
+
+    .diplome-bac {
+        font-size: 1.5rem;
+    }
+
+    .diplome-barre {
+        min-width: 0;
+    }
+
+    .diplome-ecole {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+        width: 5rem;
+        padding: 0.35rem;
+        margin: 0;
+    }
+
+    .diplome-ecole img {
+        max-height: 3rem;
+    }
+
+    .diplome-corps {
+        padding: 1.25rem;
+    }
+
+    .diplome-faits {
         flex-direction: column;
-        gap: 0.8rem;
     }
 
-    .btn {
-        width: 100%;
-        justify-content: center;
-        padding: 0.7rem 1.2rem;
-    }
-
-    .pdf-apercu {
-        max-height: 400px;
+    .diplome-projets {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-@media screen and (max-width: 480px) {
-    .bts-document-section {
-        margin: 1.5rem auto;
-        padding: 0 0.8rem;
+@media (max-width: 480px) {
+    .diplome-projet-large {
+        grid-template-columns: 7.5rem minmax(0, 1fr);
     }
 
-    .bts-doc-card {
-        padding: 1.2rem;
-        border-left-width: 4px;
+    .diplome-document {
+        grid-template-columns: 5rem minmax(0, 1fr);
     }
 
-    .bts-doc-description {
-        font-size: var(--texte-lg);
+    .diplome-document-dessin img {
+        width: 3.25rem;
     }
-
-    .btn {
-        font-size: var(--texte-lg);
-        padding: 0.6rem 1rem;
-    }
-
-    .pdf-apercu {
-        max-height: 340px;
-    }
-}
-
-/* ===== Thème sombre ===== */
-/* .btn-view est exclu au survol, il passe alors sur fond rouge plein */
-.dark-theme .bts-section-title,
-.dark-theme .btn-secondaire:not(:hover) {
-    color: var(--primary-on-dark);
 }

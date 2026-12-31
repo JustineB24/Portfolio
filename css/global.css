@@ -183,7 +183,7 @@ a {
 main p a,
 main td a,
 main dd a,
-main li a:not(.onglet):not(.onglet-burger):not(.btn-reseaux):not(.timeline-link):not(.btn):not(.lien-sommaire) {
+main li a:not(.onglet):not(.onglet-burger):not(.btn-reseaux):not(.timeline-link):not(.diplome-projet):not(.btn):not(.lien-sommaire) {
     color: var(--primary-color);
     font-weight: 600;
     background-image: linear-gradient(currentColor, currentColor);
@@ -197,7 +197,7 @@ main li a:not(.onglet):not(.onglet-burger):not(.btn-reseaux):not(.timeline-link)
 .dark-theme :is(main p a,
 main td a,
 main dd a,
-main li a:not(.onglet):not(.onglet-burger):not(.btn-reseaux):not(.timeline-link):not(.btn):not(.lien-sommaire)) {
+main li a:not(.onglet):not(.onglet-burger):not(.btn-reseaux):not(.timeline-link):not(.diplome-projet):not(.btn):not(.lien-sommaire)) {
     color: var(--primary-on-dark);
 }
 
@@ -205,7 +205,7 @@ main li a:not(.onglet):not(.onglet-burger):not(.btn-reseaux):not(.timeline-link)
 :is(main p a,
 main td a,
 main dd a,
-main li a:not(.onglet):not(.onglet-burger):not(.btn-reseaux):not(.timeline-link):not(.btn):not(.lien-sommaire)):is(:hover, :focus-visible) {
+main li a:not(.onglet):not(.onglet-burger):not(.btn-reseaux):not(.timeline-link):not(.diplome-projet):not(.btn):not(.lien-sommaire)):is(:hover, :focus-visible) {
     background-size: 100% 2px;
 }
 

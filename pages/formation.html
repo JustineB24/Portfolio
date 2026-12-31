@@ -58,145 +58,180 @@
 <main id="main">
     <header class="bandeau ecran">
         <h1>Formation</h1>
-        <p class="sous-titre-page">Mes formations en informatique, de la plus récente à la plus ancienne.</p>
+        <p class="sous-titre-page">Du BTS au Mastère, avec les projets faits à chaque étape.</p>
+        <img class="bandeau-objet" src="../assets/pixel/diplome.svg" alt="" width="140" height="90">
     </header>
 
-    <!-- Mastère -->
-    <section class="formation-diplome scroll-reveal" id="mastere">
-        <header class="formation-tete">
-            <p class="section-eyebrow">Octobre 2026 - 2028, en cours</p>
-            <h2 class="formation-titre">Mastère Manager de projet Expert IT, Data &amp; IA</h2>
-            <ul class="formation-meta">
-                <li><i class="fas fa-location-dot" aria-hidden="true"></i> La Manu, campus de Lacroix-Saint-Ouen</li>
-                <li><i class="fas fa-layer-group" aria-hidden="true"></i> Bac +5</li>
+    <!-- Un bloc par diplôme : le niveau à gauche, le reste à droite. Les projets sont décrits sur leur fiche -->
+    <section class="diplome" id="mastere">
+        <div class="diplome-niveau">
+            <p class="diplome-bac">Bac +5</p>
+            <div class="diplome-barre" aria-hidden="true"><span class="acquis"></span><span class="acquis"></span><span class="acquis"></span><span class="en-cours"></span><span class="en-cours"></span></div>
+            <p class="diplome-dates">2026 - 2028</p>
+            <p class="diplome-statut diplome-statut-en-cours">En cours</p>
+            <div class="diplome-ecole"><img src="../assets/ecoles/la-manu.svg" alt="" width="1162" height="403" loading="lazy"></div>
+        </div>
+        <div class="diplome-corps">
+            <h2>Mastère Manager de projet Expert IT, Data &amp; IA</h2>
+            <ul class="diplome-faits">
+                <li><i class="fas fa-location-dot" aria-hidden="true"></i> La Manu, Lacroix-Saint-Ouen</li>
                 <li><i class="fas fa-briefcase" aria-hidden="true"></i> En alternance</li>
+                <li><i class="fas fa-award" aria-hidden="true"></i> <a href="https://lamanu.fr/etudes-superieures/mastere-manager-de-projet-data-ia/" target="_blank" rel="noopener noreferrer">Manager de projets informatiques</a>, RNCP 38905</li>
             </ul>
-        </header>
-
-        <p class="formation-texte">Deux ans de formation après le Bachelor, pour la certification professionnelle
-            <a href="https://lamanu.fr/etudes-superieures/mastere-manager-de-projet-data-ia/" target="_blank"
-               rel="noopener noreferrer">« Manager de projets informatiques »</a> (RNCP 38905, niveau 7).
-            Je poursuis l'alternance chez <a href="https://www.litesoft.fr/" target="_blank"
-                                              rel="noopener noreferrer">Litesoft</a>. Les axes : management de projet informatique,
-            développement et bases de données, spécialisation Data &amp; IA.</p>
-    </section>
-
-    <!-- Bachelor -->
-    <section class="formation-diplome scroll-reveal" id="bachelor">
-        <header class="formation-tete">
-            <p class="section-eyebrow">2025 - 2026, obtenu</p>
-            <h2 class="formation-titre">Bachelor Chef de projet développement et data</h2>
-            <ul class="formation-meta">
-                <li><i class="fas fa-location-dot" aria-hidden="true"></i> La Manu, campus de Lacroix-Saint-Ouen</li>
-                <li><i class="fas fa-layer-group" aria-hidden="true"></i> Bac +3</li>
-                <li><i class="fas fa-briefcase" aria-hidden="true"></i> En alternance</li>
+            <ul class="diplome-projets">
+            <li>
+                <a class="diplome-projet diplome-projet-large" href="projet-details.html?id=entreprise">
+                    <img src="../assets/projets/entreprise/Litesoft.svg" alt="" width="1600" height="1000" loading="lazy">
+                    <span class="diplome-projet-nom">Litesoft</span>
+                    <span class="diplome-projet-quoi">Mon entreprise depuis le Bachelor</span>
+                </a>
+            </li>
             </ul>
-        </header>
-
-        <p class="formation-texte">Troisième année du
-            <a href="https://lamanu.fr/etudes-superieures/bachelor-chef-de-projet-developpement-web-ia/"
-               target="_blank" rel="noopener noreferrer">Bachelor Chef de projet développement et data</a>, qui
-            mène au titre professionnel « Concepteur développeur d'applications » (RNCP 37873, niveau 6),
-            obtenu en 2026. Suivie en alternance chez <a href="https://www.litesoft.fr/" target="_blank"
-                                                         rel="noopener noreferrer">Litesoft</a> depuis septembre
-            2025. J'y travaille en full stack sur une application métier en production.</p>
-
-        <ul class="formation-points">
-            <li>
-                <span class="formation-point-label">En entreprise</span>
-                <p><a href="projet-details.html?id=entreprise">Développement en entreprise</a> : un ERP en
-                    production, un outil de gestion de projet et un intranet réécrit en Next.js.</p>
-            </li>
-            <li>
-                <span class="formation-point-label">Projet fil rouge</span>
-                <p><a href="projet-details.html?id=yabt">YABT</a>, une application de blind test musical
-                    multijoueur en temps réel, menée en groupe de 4 et soutenue devant le jury du titre
-                    professionnel.</p>
-            </li>
-        </ul>
-    </section>
-
-    <!-- BTS SIO -->
-    <section class="formation-diplome" id="bts-sio">
-        <header class="formation-tete scroll-reveal">
-            <p class="section-eyebrow">2023 - 2025, obtenu</p>
-            <h2 class="formation-titre">BTS SIO, option SLAM</h2>
-            <ul class="formation-meta">
-                <li><i class="fas fa-location-dot" aria-hidden="true"></i> Lycée Édouard Gand, Amiens</li>
-                <li><i class="fas fa-layer-group" aria-hidden="true"></i> Bac +2</li>
-                <li><i class="fas fa-award" aria-hidden="true"></i> Session 2025</li>
-            </ul>
-        </header>
-
-        <p class="formation-texte scroll-reveal">BTS Services informatiques aux organisations, option Solutions
-            logicielles et applications métiers (SIO SLAM), l'option développement. L'autre option, SISR, porte
-            sur les réseaux.</p>
-
-        <ul class="formation-points scroll-reveal">
-            <li>
-                <span class="formation-point-label">En stage</span>
-                <p><a href="projet-details.html?id=panada-food">Panada Food</a>, le site vitrine d'un restaurant,
-                    et la <a href="projet-details.html?id=mairie-cauffry">mairie de Cauffry</a>, le contenu et
-                    l'arborescence du nouveau site de la commune.</p>
-            </li>
-            <li>
-                <span class="formation-point-label">Projets de cours</span>
-                <p><a href="projet-details.html?id=sio-shop">SIO Shop</a>, une application de gestion commerciale
-                    en C#, et <a href="projet-details.html?id=speedcubing">Speedcubing</a>, un chronomètre avec
-                    classement en ligne en PHP.</p>
-            </li>
-        </ul>
-
-    <!-- Tableau de synthèse -->
-    <section class="bts-document-section">
-        <h3 class="bts-section-title scroll-reveal">Tableau de synthèse</h3>
-
-        <div class="bts-doc-card scroll-reveal">
-            <div class="bts-doc-infos">
-                <div class="bts-doc-meta">
-                    <span class="bts-doc-badge"><i class="fas fa-file-pdf" aria-hidden="true"></i> PDF</span>
-                    <span class="bts-doc-session">Session 2025</span>
-                </div>
-                <p class="bts-doc-description">Ce tableau recense l'ensemble de mes réalisations professionnelles
-                    effectuées durant mon BTS SIO, option SLAM, en formation comme en milieu professionnel. Il met en
-                    correspondance chaque projet, que vous pouvez retrouver dans la section projets, avec les six blocs
-                    de compétences du référentiel : gestion du patrimoine informatique, réponse aux incidents,
-                    développement de la présence en ligne, travail en mode projet, mise à disposition d'un service
-                    informatique et organisation de mon développement professionnel.</p>
-                <div class="bts-doc-actions">
-                    <a href="../assets/bts/tableau_de_synthese_blin_justine.pdf" download class="btn btn-primaire">
-                        <i class="fas fa-download" aria-hidden="true"></i> Télécharger
-                    </a>
-                    <a href="../assets/bts/tableau_de_synthese_blin_justine.pdf" target="_blank"
-                       rel="noopener noreferrer" class="btn btn-secondaire">
-                        <i class="fas fa-eye" aria-hidden="true"></i> Visualiser
-                    </a>
-                </div>
-            </div>
-
-            <a href="../assets/bts/tableau_de_synthese_blin_justine.pdf" target="_blank" rel="noopener noreferrer"
-               class="pdf-apercu" aria-label="Ouvrir le tableau de synthèse (PDF) dans un nouvel onglet">
-                <picture>
-                    <source srcset="../assets/bts/apercu-tableau-synthese.webp" type="image/webp">
-                    <img src="../assets/bts/apercu-tableau-synthese.png"
-                         alt="Aperçu de la première page du tableau de synthèse"
-                         width="1131" height="1600" loading="lazy">
-                </picture>
-                <span class="pdf-apercu-overlay"><i class="fas fa-expand" aria-hidden="true"></i> Ouvrir le PDF</span>
-            </a>
         </div>
     </section>
 
-    <!-- Veille technologique -->
-    <section class="bts-document-section">
-        <h3 class="bts-section-title scroll-reveal">Veille technologique</h3>
-
-        <p class="formation-texte scroll-reveal">La veille technologique fait partie des attendus du BTS SIO : il faut
-            choisir un sujet, le suivre pendant la formation et savoir en rendre compte à l'oral. J'ai retenu le
-            <strong>Raspberry Pi</strong>, de son origine à ses usages.</p>
-        <p class="formation-texte scroll-reveal"><a href="veille.html">Consulter le dossier de veille sur le Raspberry
-            Pi</a>, couvrant la période 2024 - 2025.</p>
+    <section class="diplome scroll-reveal" id="bachelor">
+        <div class="diplome-niveau">
+            <p class="diplome-bac">Bac +3</p>
+            <div class="diplome-barre" aria-hidden="true"><span class="acquis"></span><span class="acquis"></span><span class="acquis"></span><span></span><span></span></div>
+            <p class="diplome-dates">2025 - 2026</p>
+            <p class="diplome-statut">Obtenu</p>
+            <div class="diplome-ecole"><img src="../assets/ecoles/la-manu.svg" alt="" width="1162" height="403" loading="lazy"></div>
+        </div>
+        <div class="diplome-corps">
+            <h2>Bachelor Chef de projet développement et data</h2>
+            <ul class="diplome-faits">
+                <li><i class="fas fa-location-dot" aria-hidden="true"></i> La Manu, Lacroix-Saint-Ouen</li>
+                <li><i class="fas fa-briefcase" aria-hidden="true"></i> En alternance</li>
+                <li><i class="fas fa-award" aria-hidden="true"></i> <a href="https://lamanu.fr/etudes-superieures/bachelor-chef-de-projet-developpement-web-ia/" target="_blank" rel="noopener noreferrer">Concepteur développeur d'applications</a>, RNCP 37873</li>
+            </ul>
+            <ul class="diplome-projets">
+            <li>
+                <a class="diplome-projet diplome-projet-logo" href="projet-details.html?id=yabt">
+                    <picture>
+                        <source srcset="../assets/projets/yabt/Logo.webp" type="image/webp">
+                        <img src="../assets/projets/yabt/Logo.png" alt="" width="2795" height="1683" loading="lazy">
+                    </picture>
+                    <span class="diplome-projet-nom">YABT</span>
+                    <span class="diplome-projet-quoi">Projet fil rouge</span>
+                </a>
+            </li>
+            <li>
+                <a class="diplome-projet" href="projet-details.html?id=flouflix">
+                    <picture>
+                        <source srcset="../assets/projets/flouflix/Vignette.webp" type="image/webp">
+                        <img src="../assets/projets/flouflix/Vignette.png" alt="" width="1200" height="750" loading="lazy">
+                    </picture>
+                    <span class="diplome-projet-nom">Flouflix</span>
+                    <span class="diplome-projet-quoi">Application mobile</span>
+                </a>
+            </li>
+            <li>
+                <a class="diplome-projet" href="projet-details.html?id=keep-eat">
+                    <picture>
+                        <source srcset="../assets/projets/keep_eat/Vignette.webp" type="image/webp">
+                        <img src="../assets/projets/keep_eat/Vignette.png" alt="" width="1200" height="750" loading="lazy">
+                    </picture>
+                    <span class="diplome-projet-nom">Keep Eat</span>
+                    <span class="diplome-projet-quoi">Maquettes</span>
+                </a>
+            </li>
+            <li>
+                <a class="diplome-projet" href="projet-details.html?id=limite-limite">
+                    <picture>
+                        <source srcset="../assets/projets/limite_limite/Vignette.webp" type="image/webp">
+                        <img src="../assets/projets/limite_limite/Vignette.jpg" alt="" width="1200" height="750" loading="lazy">
+                    </picture>
+                    <span class="diplome-projet-nom">API Limite Limite</span>
+                    <span class="diplome-projet-quoi">CI/CD</span>
+                </a>
+            </li>
+            </ul>
+        </div>
     </section>
+
+    <section class="diplome scroll-reveal" id="bts-sio">
+        <div class="diplome-niveau">
+            <p class="diplome-bac">Bac +2</p>
+            <div class="diplome-barre" aria-hidden="true"><span class="acquis"></span><span class="acquis"></span><span></span><span></span><span></span></div>
+            <p class="diplome-dates">2023 - 2025</p>
+            <p class="diplome-statut">Obtenu</p>
+            <div class="diplome-ecole"><picture><source srcset="../assets/ecoles/edouard-gand.webp" type="image/webp"><img src="../assets/ecoles/edouard-gand.png" alt="" width="336" height="364" loading="lazy"></picture></div>
+        </div>
+        <div class="diplome-corps">
+            <h2>BTS SIO, option SLAM</h2>
+            <ul class="diplome-faits">
+                <li><i class="fas fa-location-dot" aria-hidden="true"></i> Lycée Édouard Gand, Amiens</li>
+                <li><i class="fas fa-code" aria-hidden="true"></i> Services informatiques aux organisations, option développement</li>
+            </ul>
+            <ul class="diplome-projets">
+            <li>
+                <a class="diplome-projet diplome-projet-logo" href="projet-details.html?id=panada-food">
+                    <picture>
+                        <source srcset="../assets/projets/panada_food/Logo.webp" type="image/webp">
+                        <img src="../assets/projets/panada_food/Logo.png" alt="" width="640" height="640" loading="lazy">
+                    </picture>
+                    <span class="diplome-projet-nom">Panada Food</span>
+                    <span class="diplome-projet-quoi">Stage de 2e année</span>
+                </a>
+            </li>
+            <li>
+                <a class="diplome-projet" href="projet-details.html?id=mairie-cauffry">
+                    <picture>
+                        <source srcset="../assets/projets/mairie_de_cauffry/Vignette.webp" type="image/webp">
+                        <img src="../assets/projets/mairie_de_cauffry/Vignette.png" alt="" width="1200" height="750" loading="lazy">
+                    </picture>
+                    <span class="diplome-projet-nom">Mairie de Cauffry</span>
+                    <span class="diplome-projet-quoi">Stage de 1re année</span>
+                </a>
+            </li>
+            <li>
+                <a class="diplome-projet" href="projet-details.html?id=sio-shop">
+                    <picture>
+                        <source srcset="../assets/projets/sio_shop/Vignette.webp" type="image/webp">
+                        <img src="../assets/projets/sio_shop/Vignette.jpg" alt="" width="1200" height="750" loading="lazy">
+                    </picture>
+                    <span class="diplome-projet-nom">SIO Shop</span>
+                    <span class="diplome-projet-quoi">Projet de cours</span>
+                </a>
+            </li>
+            <li>
+                <a class="diplome-projet" href="projet-details.html?id=speedcubing">
+                    <picture>
+                        <source srcset="../assets/projets/speedcubing/Vignette.webp" type="image/webp">
+                        <img src="../assets/projets/speedcubing/Vignette.jpg" alt="" width="1200" height="750" loading="lazy">
+                    </picture>
+                    <span class="diplome-projet-nom">Speedcubing</span>
+                    <span class="diplome-projet-quoi">Projet de cours</span>
+                </a>
+            </li>
+            </ul>
+
+            <h3>Pour l'examen</h3>
+            <div class="diplome-documents">
+                <div class="diplome-document">
+                    <div class="diplome-document-dessin dessin-tableau"><img src="../assets/pixel/tableau.svg" alt="" width="160" height="160" loading="lazy"></div>
+                    <div>
+                        <h4>Tableau de synthèse</h4>
+                        <p>Mes projets du BTS, classés par compétence.</p>
+                        <div class="diplome-document-actions">
+                            <a href="../assets/bts/tableau_de_synthese_blin_justine.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primaire"><i class="fas fa-eye" aria-hidden="true"></i> Ouvrir le PDF</a>
+                            <a href="../assets/bts/tableau_de_synthese_blin_justine.pdf" download class="btn btn-secondaire"><i class="fas fa-download" aria-hidden="true"></i> Télécharger</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="diplome-document">
+                    <div class="diplome-document-dessin"><img src="../assets/pixel/framboise.svg" alt="" width="90" height="80" loading="lazy"></div>
+                    <div>
+                        <h4>Veille technologique</h4>
+                        <p>Le Raspberry Pi, suivi de 2024 à 2025.</p>
+                        <div class="diplome-document-actions">
+                            <a href="veille.html" class="btn btn-primaire"><i class="fas fa-book-open" aria-hidden="true"></i> Lire le dossier</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 </main>
 

@@ -1413,7 +1413,7 @@ body.page-exit main {
 .card-tags .tag-jquery::before { background-image: url(../assets/competences/jquery.svg); }
 .card-tags .tag-bootstrap::before { background-image: url(../assets/competences/bootstrap.svg); }
 .card-tags .tag-tailwind::before { background-image: url(../assets/competences/tailwind.svg); }
-.card-tags .tag-datatables::before { background-image: url(../assets/competences/datatables.png); }
+.card-tags .tag-datatables::before { background-image: url(../assets/competences/datatables.webp); }
 .card-tags .tag-react::before { background-image: url(../assets/competences/react.svg); }
 .card-tags .tag-nodejs::before { background-image: url(../assets/competences/nodejs.svg); }
 .card-tags .tag-socketio::before { background-image: url(../assets/competences/socket-io.svg); }

@@ -1252,6 +1252,45 @@ body.page-exit main {
     color: var(--ecran-rouge);
 }
 
+/* Objet en pixels à droite du bandeau, sur la place laissée libre par le texte */
+.bandeau:has(.bandeau-objet) {
+    position: relative;
+}
+
+.bandeau-objet {
+    position: absolute;
+    right: max(1.5rem, calc(50% - 560px + 1rem));
+    bottom: 3rem;
+    width: 8rem;
+    height: auto;
+    image-rendering: pixelated;
+    /* Par paliers, comme un objet à ramasser dans un vieux jeu. Moins de 5 s : au-delà,
+       il faudrait un bouton pour l'arrêter */
+    animation: objet-flotte 1.2s steps(4) 4 alternate;
+}
+
+.bandeau-objet:hover {
+    animation: objet-saute 0.3s steps(3) 4 alternate;
+}
+
+@keyframes objet-flotte {
+    to {
+        transform: translateY(-14px);
+    }
+}
+
+@keyframes objet-saute {
+    to {
+        transform: translateY(-14px);
+    }
+}
+
+@media (max-width: 1024px) {
+    .bandeau-objet {
+        display: none;
+    }
+}
+
 /* Le filet plein du h1 devient une ligne de pointillés, comme une barre de vie */
 .bandeau h1 {
     margin-bottom: 0;

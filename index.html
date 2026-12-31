@@ -39,6 +39,7 @@
     <link rel="stylesheet" href="./assets/fonts/fa/css/all.min.css" media="print" onload="this.media='all'">
     <link rel="preload" href="./assets/fonts/google/raleway-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./assets/fonts/google/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./assets/Logo_portfolio.webp" as="image" type="image/webp">
     <link rel="stylesheet" href="./assets/fonts/google/fonts.css">
     <link rel="stylesheet" href="./css/global.css" media="all" type="text/css">
     <link rel="stylesheet" href="./css/technos.css" media="all" type="text/css">
@@ -350,36 +351,31 @@
 <body>
 <!-- Contenu principal -->
 <main id="main">
-    <!-- Écran titre : sombre dans les deux thèmes -->
-    <section class="hero ecran">
-        <h1 class="hero-nom">
-            <span class="sr-only">Justine BLIN</span>
-            <span class="nom-pixel" aria-hidden="true">
-                <img src="assets/pixel/justine.svg" alt="" width="574" height="98" fetchpriority="high">
-                <img src="assets/pixel/blin.svg" alt="" width="322" height="98">
-            </span>
-        </h1>
-        <p class="hero-metier">Développeuse web</p>
-        <div class="dialogue">
+    <section class="hero bandeau ecran">
+        <div class="hero-text">
+            <p class="hero-eyebrow">Développeuse web</p>
+            <h1>Justine BLIN</h1>
             <div class="txt-rotate" data-period="2000"
                  data-rotate='[ "Bienvenue sur mon portfolio !", "Découvrez mes projets.", "Explorez mon univers.", "Bonne visite !"]'>
             </div>
+            <p class="hero-intro">Je travaille surtout sur des applications métier. Je maintiens un ERP utilisé tous les
+                jours en production, et je développe de nouvelles applications, parfois à partir de mes propres maquettes.
+                Je soigne autant le code que l'interface, et la gestion de projet fait aussi partie de ma formation.</p>
+            <div class="hero-btns">
+                <a class="btn btn-primaire" href="pages/projets.html"><i class="fas fa-code" aria-hidden="true"></i>
+                    Voir mes projets</a>
+                <a class="btn btn-secondaire" href="cv_blin_justine.pdf" download><i class="fas fa-file-arrow-down"
+                                                                         aria-hidden="true"></i> Télécharger mon CV</a>
+            </div>
         </div>
-        <div class="hero-btns">
-            <a class="btn btn-primaire" href="pages/projets.html"><i class="fas fa-code" aria-hidden="true"></i>
-                Voir mes projets</a>
-            <a class="btn btn-secondaire" href="pages/contact.html"><i class="fas fa-paper-plane"
-                                                                      aria-hidden="true"></i> Me contacter</a>
-        </div>
-        <ul class="hero-stats">
-            <li><a class="stat" href="pages/projets.html"><strong>10</strong> projets</a></li>
-            <li><a class="stat" href="pages/competences.html"><strong>27</strong> technologies</a></li>
-            <li><a class="stat" href="pages/competences.html"><strong>22</strong> outils</a></li>
-            <li><a class="stat" href="pages/competences.html"><strong>15</strong> certifications</a></li>
-        </ul>
+        <picture>
+            <source srcset="assets/Logo_portfolio.webp" type="image/webp">
+            <img class="initials" src="assets/Logo_portfolio.png" alt="Logo JB" width="500" height="500"
+                 fetchpriority="high">
+        </picture>
     </section>
 
-    <!-- Aperçu projets -->
+    <!-- Projets phares -->
     <section class="apercu-projets">
         <h2>Projets phares</h2>
         <div class="apercu-projets-grid">
@@ -437,19 +433,40 @@
             tous les projets</a>
     </section>
 
-    <!-- Qui suis-je -->
-    <section class="qui-suis-je">
-        <div class="qui-suis-je-texte">
-            <h2>Présentation</h2>
-            <p>Développeuse web, je travaille surtout sur des applications métier. Je maintiens un ERP utilisé tous
-                les jours en production, et je développe de nouvelles applications, parfois à partir de mes propres
-                maquettes. Je soigne autant le code que l'interface, et la gestion de projet fait aussi partie de ma
-                formation.</p>
-            <div class="qui-suis-je-btns">
-                <a class="btn btn-primaire btn-cv" href="cv_blin_justine.pdf" download><i class="fas fa-file-arrow-down"
-                                                                         aria-hidden="true"></i> Télécharger mon CV</a>
-                <a class="btn btn-secondaire btn-apropos" href="pages/apropos.html"><i class="fas fa-arrow-right" aria-hidden="true"></i> En
-                    savoir plus</a>
+    <!-- Technologies et outils : interactions.js double la série et la fait défiler -->
+    <section class="bandeau-competences">
+        <h2>Technologies et outils</h2>
+        <div class="marquee">
+            <div class="marquee-track">
+                <img src="assets/competences/html.svg" alt="HTML" width="48" height="48" loading="lazy">
+                <img src="assets/competences/css.svg" alt="CSS" width="48" height="48" loading="lazy">
+                <img src="assets/competences/javascript.svg" alt="JavaScript" width="48" height="48" loading="lazy">
+                <img src="assets/competences/php.svg" alt="PHP" width="48" height="48" loading="lazy">
+                <img src="assets/competences/python.svg" alt="Python" width="48" height="48" loading="lazy">
+                <img src="assets/competences/c-sharp.svg" alt="C#" width="48" height="48" loading="lazy">
+                <img src="assets/competences/jquery.svg" alt="jQuery" width="48" height="48" loading="lazy">
+                <img src="assets/competences/react.svg" alt="React" width="48" height="48" loading="lazy">
+                <img src="assets/competences/nodejs.svg" alt="Node.js" width="48" height="48" loading="lazy">
+                <img src="assets/competences/bootstrap.svg" alt="Bootstrap" width="48" height="48" loading="lazy">
+                <img src="assets/competences/tailwind.svg" alt="Tailwind CSS" width="48" height="48" loading="lazy">
+                <img src="assets/competences/mysql.svg" alt="MySQL" width="48" height="48" loading="lazy">
+                <img src="assets/competences/postgresql.svg" alt="PostgreSQL" width="48" height="48" loading="lazy">
+                <img src="assets/competences/visual-studio-code.svg" alt="VS Code" width="48" height="48" loading="lazy">
+                <img src="assets/competences/visual-studio.svg" alt="Visual Studio" width="48" height="48" loading="lazy">
+                <img src="assets/competences/phpstorm.svg" alt="PhpStorm" width="48" height="48" loading="lazy">
+                <img src="assets/competences/xampp.svg" alt="XAMPP" width="48" height="48" loading="lazy">
+                <img src="assets/competences/mamp.svg" alt="MAMP" width="48" height="48" loading="lazy">
+                <img src="assets/competences/git.svg" alt="Git" width="48" height="48" loading="lazy">
+                <img src="assets/competences/github.svg" alt="GitHub" width="48" height="48" loading="lazy">
+                <img src="assets/competences/gitlab.svg" alt="GitLab" width="48" height="48" loading="lazy">
+                <img src="assets/competences/docker.svg" alt="Docker" width="48" height="48" loading="lazy">
+                <img src="assets/competences/figma.svg" alt="Figma" width="48" height="48" loading="lazy">
+                <img src="assets/competences/canva.svg" alt="Canva" width="48" height="48" loading="lazy">
+                <img src="assets/competences/asana.svg" alt="Asana" width="48" height="48" loading="lazy">
+                <img src="assets/competences/jira.svg" alt="Jira" width="48" height="48" loading="lazy">
+                <img src="assets/competences/odoo.svg" alt="Odoo" width="48" height="48" loading="lazy">
+                <img src="assets/competences/looping.svg" alt="Looping" width="48" height="48" loading="lazy">
+                <img src="assets/competences/expo.svg" alt="Expo" width="48" height="48" loading="lazy">
             </div>
         </div>
     </section>

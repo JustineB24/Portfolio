@@ -56,7 +56,6 @@
     --ecran-gris: #595959;
     --ecran-rouge: #960000;
     --ecran-ligne: rgb(0 0 0 / 0.05);
-    --ecran-voile: rgb(255 255 255 / 0.7);
     --ecran-grille: linear-gradient(var(--ecran-ligne) 1px, transparent 1px) 0 0 / 24px 24px,
     linear-gradient(90deg, var(--ecran-ligne) 1px, transparent 1px) 0 0 / 24px 24px;
 }
@@ -105,7 +104,6 @@ footer :focus-visible {
     --ecran-gris: #b8b8c4;
     --ecran-rouge: #ef7072;
     --ecran-ligne: rgb(255 255 255 / 0.035);
-    --ecran-voile: rgb(0 0 0 / 0.35);
 }
 
 /* ===== Base ===== */
@@ -185,7 +183,7 @@ a {
 main p a,
 main td a,
 main dd a,
-main li a:not(.onglet):not(.onglet-burger):not(.btn-reseaux):not(.timeline-link):not(.btn):not(.lien-sommaire):not(.stat) {
+main li a:not(.onglet):not(.onglet-burger):not(.btn-reseaux):not(.timeline-link):not(.btn):not(.lien-sommaire) {
     color: var(--primary-color);
     font-weight: 600;
     background-image: linear-gradient(currentColor, currentColor);
@@ -199,7 +197,7 @@ main li a:not(.onglet):not(.onglet-burger):not(.btn-reseaux):not(.timeline-link)
 .dark-theme :is(main p a,
 main td a,
 main dd a,
-main li a:not(.onglet):not(.onglet-burger):not(.btn-reseaux):not(.timeline-link):not(.btn):not(.lien-sommaire):not(.stat)) {
+main li a:not(.onglet):not(.onglet-burger):not(.btn-reseaux):not(.timeline-link):not(.btn):not(.lien-sommaire)) {
     color: var(--primary-on-dark);
 }
 
@@ -207,7 +205,7 @@ main li a:not(.onglet):not(.onglet-burger):not(.btn-reseaux):not(.timeline-link)
 :is(main p a,
 main td a,
 main dd a,
-main li a:not(.onglet):not(.onglet-burger):not(.btn-reseaux):not(.timeline-link):not(.btn):not(.lien-sommaire):not(.stat)):is(:hover, :focus-visible) {
+main li a:not(.onglet):not(.onglet-burger):not(.btn-reseaux):not(.timeline-link):not(.btn):not(.lien-sommaire)):is(:hover, :focus-visible) {
     background-size: 100% 2px;
 }
 

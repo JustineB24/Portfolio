@@ -45,19 +45,18 @@
         }
     }
 
-    // Accessoire en pixel art posé sur une lettre du nom
+    // Accessoire en pixel art posé sur le logo
     const ACCESSOIRES = {
-        noel: {lettre: 0, classe: 'saison-bonnet', svg: 'bonnet.svg', l: 7, h: 5},
-        halloween: {lettre: 1, classe: 'saison-citrouille', svg: 'citrouille.svg', l: 7, h: 6}
+        noel: {classe: 'saison-bonnet', svg: 'bonnet.svg', l: 7, h: 5},
+        halloween: {classe: 'saison-citrouille', svg: 'citrouille.svg', l: 7, h: 6}
     };
     const accessoire = ACCESSOIRES[saison];
-    const images = hero.querySelectorAll('.nom-pixel img');
-    if (accessoire && images[accessoire.lettre]) {
-        const img = images[accessoire.lettre];
+    const logo = hero.querySelector('picture');
+    if (accessoire && logo) {
         const ancre = document.createElement('span');
         ancre.className = 'saison-ancre';
-        img.before(ancre);
-        ancre.appendChild(img);
+        logo.before(ancre);
+        ancre.appendChild(logo);
 
         const deco = document.createElement('img');
         deco.className = accessoire.classe;
@@ -68,7 +67,7 @@
         ancre.appendChild(deco);
     }
 
-    // Flocons ou confettis : des carrés qui tombent derrière le contenu de l'écran
+    // Flocons ou confettis : des carrés qui tombent derrière le contenu de l'accueil
     const CHUTES = {noel: 28, 'nouvel-an': 36};
     if (CHUTES[saison]) {
         const ciel = document.createElement('div');

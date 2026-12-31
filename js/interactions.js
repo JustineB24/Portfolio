@@ -1,6 +1,6 @@
 // ==============================
 // interactions.js
-// Temps de lecture de la veille, titre h1 révélé lettre par lettre
+// Temps de lecture de la veille, titre h1 révélé lettre par lettre, bandeau des technologies
 // ==============================
 
 // ----- Temps de lecture (page veille) -----
@@ -25,9 +25,8 @@
 // ----- Titre h1 révélé lettre par lettre -----
 
 (function () {
-    // Le nom de l'accueil est fait d'images en pixels : vider le h1 les effacerait
     const h1 = document.querySelector('main h1');
-    if (!h1 || h1.classList.contains('sr-only') || h1.querySelector('img')) return;
+    if (!h1) return;
 
     const icone = h1.querySelector('i');
 
@@ -79,4 +78,51 @@
             index++;
         }
     });
+})();
+
+// ----- Bandeau des technologies (accueil) -----
+
+(function () {
+    const bandeau = document.querySelector('.marquee');
+    const piste = document.querySelector('.marquee-track');
+    if (!bandeau || !piste) return;
+
+    // Chaque logo est enveloppé pour afficher son nom au survol
+    piste.querySelectorAll('img').forEach(function (img) {
+        const item = document.createElement('span');
+        item.className = 'techno-item';
+        item.dataset.nom = img.alt;
+        img.before(item);
+        item.appendChild(img);
+    });
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    // Seconde série pour boucler sans trou, muette pour les lecteurs d'écran
+    [...piste.children].forEach(function (item) {
+        const copie = item.cloneNode(true);
+        copie.setAttribute('aria-hidden', 'true');
+        piste.appendChild(copie);
+    });
+    bandeau.classList.add('defile');
+
+    // Un contenu qui bouge en continu doit pouvoir s'arrêter autrement qu'au survol (WCAG 2.2.2)
+    const bouton = document.createElement('button');
+    bouton.type = 'button';
+    bouton.className = 'marquee-pause';
+    bandeau.after(bouton);
+
+    function majBouton() {
+        const enPause = bandeau.classList.contains('en-pause');
+        const libelle = enPause ? 'Relancer le défilement des logos' : 'Arrêter le défilement des logos';
+        bouton.innerHTML = '<i class="fas ' + (enPause ? 'fa-play' : 'fa-pause') + '" aria-hidden="true"></i>';
+        bouton.setAttribute('aria-label', libelle);
+        bouton.title = libelle;
+    }
+
+    bouton.addEventListener('click', function () {
+        bandeau.classList.toggle('en-pause');
+        majBouton();
+    });
+    majBouton();
 })();

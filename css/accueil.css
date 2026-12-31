@@ -1,153 +1,136 @@
-/* accueil.css : page d'accueil, écran titre, projets phares et qui suis-je */
+/* accueil.css : page d'accueil, hero, projets phares et bandeau des technologies */
 
-/* ===== Écran titre ===== */
-/* Pleine largeur sous le header fixe : annule les marges de main */
+/* ===== Hero ===== */
+/* Fond, marges et retrait viennent de .bandeau et .ecran (global.css). Ici, les deux colonnes */
 .hero {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2rem 4rem;
+    position: relative;
+    margin-bottom: 1rem;
+    padding-bottom: 4rem;
+}
+
+.hero-text {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    margin: -10rem -1rem 0;
-    padding: 13rem 1.5rem 4rem;
-    text-align: center;
+    align-items: flex-start;
+    gap: 0.6rem;
 }
 
-/* Le h1 global porte un filet rouge et une marge : le nom en pixels n'en a pas besoin */
-.hero-nom {
-    display: block;
-    margin: 0;
+.hero-eyebrow {
     padding: 0;
-    border: none;
-}
-
-.nom-pixel {
-    /* Un pixel du dessin : les lettres font 7 pixels de haut */
-    --pixel: calc(clamp(3rem, 7vw, 6rem) / 7);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1.5rem 3rem;
-}
-
-.nom-pixel img {
-    display: block;
-    width: auto;
-    height: calc(var(--pixel) * 7);
-    max-width: 100%;
-    object-fit: contain;
-    image-rendering: pixelated;
-    filter: drop-shadow(0 0 18px rgb(229 56 59 / 0.35));
-}
-
-.hero-metier {
-    margin-top: 1.5rem;
     font-family: var(--font-titre);
-    font-weight: 700;
-    font-size: 1.15rem;
-    letter-spacing: 0.08em;
-    color: var(--ecran-gris);
+    font-size: var(--texte-md);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--ecran-rouge);
 }
 
-/* Boîte de dialogue de jeu : les phrases y défilent */
-.dialogue {
-    width: min(34rem, 100%);
-    min-height: 3.6rem;
-    margin-top: 2rem;
-    padding: 1rem 1.25rem;
-    border: 3px solid var(--ecran-texte);
-    background: var(--ecran-voile);
-    text-align: left;
-    font-size: 1.15rem;
+.hero h1 {
+    padding-bottom: 1.25rem;
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    line-height: 1.05;
+}
+
+.hero .txt-rotate {
+    min-height: 2.2rem;
+    margin-top: 0.75rem;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
     font-weight: 600;
+    color: var(--ecran-texte);
 }
 
-/* Curseur plein, rouge, comme dans un dialogue de jeu */
-.dialogue .txt-rotate > .wrap {
-    border-right: 0.55em solid var(--ecran-rouge);
-    padding-right: 2px;
+/* Curseur de saisie, retiré quand la dernière phrase est écrite */
+.txt-rotate > .wrap {
+    border-right: 0.08em solid currentColor;
+}
+
+.txt-rotate > .wrap.finie {
+    border-right-color: transparent;
+}
+
+.hero-intro {
+    max-width: 60ch;
+    padding: 0;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--ecran-gris);
 }
 
 .hero-btns {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 1rem;
-    margin-top: 2rem;
+    margin-top: 1rem;
 }
 
-.hero-stats {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
-    margin-top: 3rem;
-    list-style: none;
-}
-
-.hero-stats a {
+.hero .initials {
     display: block;
-    padding: 0.5rem 1rem;
-    border: 2px solid color-mix(in srgb, var(--ecran-texte) 18%, transparent);
-    border-radius: 6px;
-    color: var(--ecran-gris);
-    font-size: var(--texte-lg);
-    transition: border-color 0.3s, color 0.3s;
+    width: 15rem;
+    height: auto;
+    border-radius: 50%;
+    filter: drop-shadow(0 4px 24px rgba(var(--primary-rgb), 0.25));
+    animation: logoAppear 0.6s ease-out;
 }
 
-.hero-stats a:hover {
-    border-color: var(--ecran-rouge);
-    color: var(--ecran-texte);
-}
-
-.hero-stats strong {
-    font-family: var(--font-titre);
-    font-size: 1.1rem;
-    color: var(--ecran-texte);
+@keyframes logoAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 /* ===== Décors de saison (saisons.js) ===== */
-/* isolation : le ciel passe sous le contenu sans passer sous le fond de l'écran */
+/* isolation : le ciel passe sous le contenu sans passer sous le fond du hero */
 .hero[class*="saison-"] {
-    position: relative;
     isolation: isolate;
 }
 
 .saison-ancre {
     position: relative;
-    max-width: 100%;
+    line-height: 0;
 }
 
-.nom-pixel .saison-bonnet,
-.nom-pixel .saison-citrouille {
+.saison-bonnet,
+.saison-citrouille {
     position: absolute;
-    width: calc(var(--pixel) * 7);
     height: auto;
     image-rendering: pixelated;
     filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.45));
     pointer-events: none;
+    opacity: 0;
+    animation: logoAppear 1s ease-out forwards;
 }
 
-/* Posé droit sur la barre du J, pour rester sur la grille des lettres */
-.nom-pixel .saison-bonnet {
-    bottom: 100%;
-    left: 0;
+/* Posé de travers en haut à gauche du logo rond */
+.saison-bonnet {
+    width: 48%;
+    top: -18%;
+    left: -6%;
+    rotate: -18deg;
 }
 
-/* Assise sur la ligne des lettres, juste après le N */
-.nom-pixel .saison-citrouille {
+/* Assise au pied du logo, à droite */
+.saison-citrouille {
+    width: 30%;
+    right: -12%;
     bottom: 0;
-    left: calc(100% + var(--pixel) * 1.5);
 }
 
-.saison-halloween {
-    --ecran-rouge: #c2410c;
+.hero.saison-halloween {
+    background: radial-gradient(ellipse at 50% 0%, rgb(247 103 7 / 0.2) 0%, transparent 60%),
+    var(--ecran-grille), var(--ecran-fond);
 }
 
-.dark-theme .saison-halloween {
-    --ecran-rouge: #ff8a3d;
-}
-
-.saison-halloween .nom-pixel img:not(.saison-citrouille) {
-    filter: drop-shadow(0 0 18px rgb(247 103 7 / 0.45));
+.saison-halloween .initials {
+    filter: drop-shadow(0 4px 24px rgb(247 103 7 / 0.35));
 }
 
 .saison-ciel {
@@ -218,20 +201,16 @@
     }
 }
 
-/* ===== Aperçu projets ===== */
+/* ===== Projets phares ===== */
 .apercu-projets {
-    max-width: 1100px;
+    width: var(--colonne);
     margin: 0 auto;
-    padding: 4rem 2rem 3rem;
-}
-
-.apercu-projets h2 {
-    text-align: center;
+    padding: 3rem 0;
 }
 
 .apercu-projets-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
     gap: 1.5rem;
     margin-top: 1rem;
 }
@@ -258,68 +237,164 @@
     padding: 0.85rem 2rem;
 }
 
-/* ===== Qui suis-je ===== */
-.qui-suis-je {
-    max-width: 900px;
-    margin: 2rem auto 3rem;
-    padding: 2.5rem;
-    background: var(--card-background);
-    border-radius: var(--radius-lg);
+/* ===== Bandeau des technologies ===== */
+.bandeau-competences {
+    padding: 2rem 0 3rem;
 }
 
-/* Texte aligné à gauche. Le h2 global est centré en flex */
-.qui-suis-je-texte {
-    text-align: left;
+/* Le padding bas laisse la place au nom affiché sous le logo survolé */
+.marquee {
+    overflow: hidden;
+    padding: 1rem 0 2.5rem;
 }
 
-.qui-suis-je-texte h2 {
-    justify-content: flex-start;
-}
-
-/* :not() sinon cette règle, plus spécifique, grossit aussi l'eyebrow de section.
-   Padding à 0 : celui de tous les p décalait le texte du titre et des boutons */
-.qui-suis-je p:not(.section-eyebrow) {
-    padding: 0;
-    font-size: 1.05rem;
-    line-height: 1.8;
-    margin-bottom: 2rem;
-}
-
-.qui-suis-je-btns {
+/* Sans défilement (JS coupé ou mouvement réduit), les logos s'affichent tous, à la ligne */
+.marquee-track {
+    --ecart: 3rem;
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    gap: var(--ecart);
+    width: var(--colonne);
+    margin: 0 auto;
+}
+
+/* Posé par interactions.js une fois la série de logos doublée */
+.marquee.defile {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee.defile .marquee-track {
+    flex-wrap: nowrap;
+    width: max-content;
+    margin: 0;
+    animation: marquee-scroll 45s linear infinite;
+}
+
+.marquee.defile:hover .marquee-track,
+.marquee.en-pause .marquee-track {
+    animation-play-state: paused;
+}
+
+/* Un demi-écart en plus : la moitié de la piste compte un écart de moins que la série */
+@keyframes marquee-scroll {
+    to {
+        transform: translateX(calc(-50% - var(--ecart) / 2));
+    }
+}
+
+/* Discret : une icône seule, son nom est dans aria-label et l'infobulle */
+.marquee-pause {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    color: var(--text-muted);
+    font-size: var(--texte-xs);
+    cursor: pointer;
+    transition: color 0.3s, background-color 0.3s;
+}
+
+.marquee-pause:hover {
+    background: var(--card-background);
+    color: var(--text-color);
+}
+
+/* Conteneur d'un logo, pour afficher son nom au survol */
+.techno-item {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
+.techno-item::after {
+    content: attr(data-nom);
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    white-space: nowrap;
+    font-size: var(--texte-sm);
+    font-weight: 600;
+    color: var(--text-color);
+    background: var(--card-background);
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+}
+
+.techno-item:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.marquee-track img {
+    width: 48px;
+    height: 48px;
+    opacity: 0.7;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.techno-item:hover img {
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+/* Logos noirs ou trop foncés en thème sombre : mêmes corrections que sur la page Compétences */
+.dark-theme .marquee-track :is(img[alt="GitHub"], img[alt="Expo"]) {
+    filter: invert(1);
+}
+
+.dark-theme .marquee-track img[alt="Odoo"] {
+    filter: brightness(1.8);
+}
+
+.dark-theme .marquee-track :is(img[alt="jQuery"], img[alt="Asana"], img[alt="Looping"]) {
+    filter: invert(1) hue-rotate(180deg);
 }
 
 /* ===== Responsive ===== */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
     .hero {
-        margin-top: -100px;
-        padding: calc(100px + 3rem) 1rem 3rem;
+        gap: 2rem;
     }
 
-    .qui-suis-je {
-        padding: 2rem 1.25rem;
-    }
-
-    .btn-cv,
-    .btn-apropos {
-        width: 100%;
-        justify-content: center;
+    .hero .initials {
+        width: 11rem;
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 768px) {
     .hero {
-        margin-top: -90px;
-        padding: calc(90px + 2.5rem) 1rem 2.5rem;
+        grid-template-columns: 1fr;
+        padding-bottom: 2.5rem;
     }
 
-    .dialogue {
-        font-size: 1rem;
+    .hero picture,
+    .hero .saison-ancre {
+        order: -1;
+        justify-self: start;
     }
 
-    .apercu-projets {
-        padding: 3rem 1rem 2rem;
+    .hero .initials {
+        width: 6rem;
+    }
+
+    .marquee-track {
+        --ecart: 2rem;
+    }
+
+    .marquee-track img {
+        width: 40px;
+        height: 40px;
     }
 }

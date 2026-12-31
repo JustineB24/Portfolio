@@ -57,11 +57,18 @@ class TexteRotatif {
         if (this.tickEnCours) return;
         this.tickEnCours = true;
 
+        // Un seul tour, qui finit sur la première phrase : un texte qui tourne sans fin gêne la lecture
+        const dernierTour = this.numBoucle === this.aRotationner.length;
         let i = this.numBoucle % this.aRotationner.length;
         let texteComplet = this.aRotationner[i];
 
         this.txt = this.enSuppression ? texteComplet.substring(0, this.txt.length - 1) : texteComplet.substring(0, this.txt.length + 1);
         this.enveloppe.textContent = this.txt;
+
+        if (dernierTour && this.txt === texteComplet) {
+            this.enveloppe.classList.add('finie');
+            return; // tickEnCours reste vrai : plus rien ne relance la rotation
+        }
 
         let delta = this.enSuppression ? 75 : 150;
 

@@ -132,3 +132,15 @@
     });
     majBouton();
 })();
+
+// ===== Dessins animés des bandeaux =====
+(function () {
+    const objet = document.querySelector('.bandeau-objet');
+    if (!objet || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    // La classe reste jusqu'au bout : quitter le dessin ne coupe pas l'animation
+    const jouer = () => objet.classList.add('joue');
+    objet.addEventListener('animationend', () => objet.classList.remove('joue'));
+    objet.addEventListener('mouseenter', jouer);
+    setTimeout(jouer, 600);
+})();

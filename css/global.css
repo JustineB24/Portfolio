@@ -1261,27 +1261,62 @@ body.page-exit main {
     position: absolute;
     right: max(1.5rem, calc(50% - 560px + 1rem));
     bottom: 3rem;
-    width: 8rem;
-    height: auto;
+    width: calc(var(--l) * var(--pixel));
+    height: calc(var(--h) * var(--pixel));
+    /* Planche d'images côte à côte, posée sur la dernière au repos */
+    background: var(--planche) calc((1 - var(--images)) * var(--l) * var(--pixel)) 0 / auto 100% no-repeat;
     image-rendering: pixelated;
-    /* Par paliers, comme un objet à ramasser dans un vieux jeu. Moins de 5 s : au-delà,
-       il faudrait un bouton pour l'arrêter */
-    animation: objet-flotte 1.2s steps(4) 4 alternate;
 }
 
-.bandeau-objet:hover {
-    animation: objet-saute 0.3s steps(3) 4 alternate;
+/* Posé par interactions.js à l'arrivée et au survol. Moins de 5 s : au-delà, il faudrait
+   un bouton pour l'arrêter */
+.bandeau-objet.joue {
+    animation: objet-joue calc(var(--images) * 85ms) steps(calc(var(--images) - 1));
 }
 
-@keyframes objet-flotte {
-    to {
-        transform: translateY(-14px);
-    }
+.objet-manette {
+    --planche: url("../assets/pixel/manette-animation.png");
+    --l: 15;
+    --h: 20;
+    --images: 49;
+    --pixel: 9px;
 }
 
-@keyframes objet-saute {
-    to {
-        transform: translateY(-14px);
+.objet-chapeau {
+    --planche: url("../assets/pixel/chapeau-animation.png");
+    --l: 19;
+    --h: 25;
+    --images: 42;
+    --pixel: 7px;
+}
+
+.objet-lettre {
+    --planche: url("../assets/pixel/lettre-animation.png");
+    --l: 23;
+    --h: 26;
+    --images: 42;
+    --pixel: 6px;
+}
+
+.objet-coffre {
+    --planche: url("../assets/pixel/coffre-animation.png");
+    --l: 17;
+    --h: 22;
+    --images: 32;
+    --pixel: 10px;
+}
+
+.objet-parchemin {
+    --planche: url("../assets/pixel/parchemin-animation.png");
+    --l: 12;
+    --h: 15;
+    --images: 43;
+    --pixel: 10px;
+}
+
+@keyframes objet-joue {
+    from {
+        background-position-x: 0;
     }
 }
 

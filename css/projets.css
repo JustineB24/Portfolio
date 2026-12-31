@@ -309,7 +309,7 @@
 
 /* Couleurs d'accent par carte */
 /* YABT, Entreprise, Grimoire, Panada Food, SIO Shop, Speedcubing, Mairie Cauffry, Flouflix,
-   Limite Limite, Keep Eat */
+   Limite Limite, Keep Eat, Loupeur, KiSuisJe, Coil Keep */
 .card-1 {
     --card-accent: #FDC800;
 }
@@ -348,6 +348,18 @@
 
 .card-14 {
     --card-accent: #5a8a47;
+}
+
+.card-15 {
+    --card-accent: #5468c4;
+}
+
+.card-16 {
+    --card-accent: #c81e53;
+}
+
+.card-17 {
+    --card-accent: #3f7fc4;
 }
 
 /* ===== Responsive ===== */
@@ -414,6 +426,18 @@
 
 .card[data-id="grimoire-recettes"] {
     --vitrine: linear-gradient(135deg, #17614a, #174034);
+}
+
+.card[data-id="loupeur"] {
+    --vitrine: linear-gradient(135deg, #3e50a0, #1b2348);
+}
+
+.card[data-id="kisuisje"] {
+    --vitrine: linear-gradient(135deg, #c81e53, #5a1f66);
+}
+
+.card[data-id="coil-keep"] {
+    --vitrine: linear-gradient(135deg, #2f6299, #1b2c44);
 }
 
 .card[data-id="flouflix"] {

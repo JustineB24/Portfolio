@@ -182,6 +182,93 @@ const projets = {
             resultat: "L'IA écrit vite. Ce qui prend du temps, c'est de savoir quoi lui demander et de vérifier ce qu'elle rend."
         }
     },
+    "loupeur": {
+        titre: "Loupeur",
+        date: "Depuis octobre 2026",
+        images: [
+            {src: "../assets/projets/loupeur/Nuit.jpg", legende: "La nuit : sa carte, le choix du loup et la vision de la voyante"},
+            {src: "../assets/projets/loupeur/Salon.jpg", legende: "L'accueil, le salon et le choix du thème"},
+            {src: "../assets/projets/loupeur/Jour.jpg", legende: "Le jour : le réveil du village, le vote et la fin de partie"},
+            {src: "../assets/projets/loupeur/Themes.jpg", legende: "Le même jeu en Halloween, sur un bateau pirate et dans l'espace"},
+            {src: "../assets/projets/loupeur/Roles.jpg", legende: "Les rôles à ajouter, la vue d'un joueur éliminé et le récit de la partie"}
+        ],
+        description: "Un loup-garou à jouer autour d'une table, chacun sur son téléphone. Le serveur est le maître du jeu : il distribue les rôles, enchaîne les nuits et compte les votes. Le code est écrit avec Claude Code.",
+        chiffres: [
+            {valeur: "16", libelle: "joueurs au maximum"},
+            {valeur: "7", libelle: "rôles"},
+            {valeur: "7", libelle: "thèmes illustrés"}
+        ],
+        technologies: ["React", "Vite", "Tailwind CSS", "Node.js", "Express", "Socket.io", "Vitest", "ESLint", "Docker", "GitHub Actions", "Claude Code"],
+        enCours: true,
+        etudeDeCas: {
+            titre: "Dans les coulisses",
+            intertitres: ["L'idée", "Garder les secrets", "Les pièges", "Où ça en est"],
+            contexte: "D'habitude, une personne doit mener la partie au lieu de jouer. Ici, tout le monde joue.",
+            reflexion: "Un téléphone ne reçoit que ce que son joueur a le droit de voir : fouiller dans la page n'apprend rien de plus. Les règles sont dans un moteur à part, testé sans écran ni réseau.",
+            defis: [
+                "La nuit, celui qui ne touche pas son écran se trahit. Les villageois désignent donc en secret qui ils soupçonnent.",
+                "Un joueur qui perd le réseau doit retrouver sa place dans la partie."
+            ],
+            resultat: "Les parties se jouent du début à la fin en local, et les tests tournent à chaque envoi sur GitHub. Il reste à le mettre en ligne."
+        }
+    },
+    "kisuisje": {
+        titre: "KiSuisJe",
+        date: "Depuis décembre 2026",
+        images: [
+            {src: "../assets/projets/kisuisje/Partie.jpg", legende: "Une partie : écrire son secret, voter, découvrir l'auteur"},
+            {src: "../assets/projets/kisuisje/Salon.jpg", legende: "L'accueil, le salon et les thèmes de secrets"},
+            {src: "../assets/projets/kisuisje/Theme_clair.jpg", legende: "Le vote, la révélation et les scores en thème clair"}
+        ],
+        description: "Un jeu de soirée où chacun dépose un secret, puis cherche qui a écrit les autres. En mode Menteur, un secret peut être inventé. Le code est écrit avec Claude Code.",
+        chiffres: [
+            {valeur: "3 à 16", libelle: "joueurs"},
+            {valeur: "8", libelle: "thèmes de secrets"},
+            {valeur: "0", libelle: "compte à créer"}
+        ],
+        technologies: ["HTML", "CSS", "JavaScript", "Node.js", "Express", "Socket.io", "Vitest", "ESLint", "Docker", "GitHub Actions", "Claude Code"],
+        enCours: true,
+        etudeDeCas: {
+            titre: "Dans les coulisses",
+            intertitres: ["L'idée", "Changer de serveur", "Les pièges", "Où ça en est"],
+            contexte: "Un jeu qui se lance vite : un code à taper, un pseudo, et c'est parti.",
+            reflexion: "La première version utilisait Firebase. Un serveur Node et Socket.IO l'a remplacé, et il n'envoie le nom d'un auteur à personne avant la révélation.",
+            defis: [
+                "Repérer les pseudos qui en imitent un autre.",
+                "Faire tenir chaque écran de la partie sur un téléphone, sans défiler."
+            ],
+            resultat: "Le jeu fonctionne en local, sur téléphone et sur ordinateur. Il reste à le mettre en ligne."
+        }
+    },
+    "coil-keep": {
+        titre: "Coil Keep",
+        date: "Depuis septembre 2026",
+        images: [
+            {src: "../assets/projets/coil_keep/Telephone.jpg", legende: "Sur téléphone : l'accueil, les bobines et la file d'impression"},
+            {src: "../assets/projets/coil_keep/Fiche_bobine.jpg", legende: "Les bobines en stock et la fiche de l'une d'elles"},
+            {src: "../assets/projets/coil_keep/A_imprimer.jpg", legende: "Les modèles à imprimer et les bobines en place"},
+            {src: "../assets/projets/coil_keep/Historique.jpg", legende: "Ce que les impressions ont coûté, mois par mois"}
+        ],
+        description: "Une application pour mon imprimante 3D : ce qu'il reste sur chaque bobine, ce que je peux imprimer avec, et ce que ça coûte. Elle s'installe sur le téléphone et marche sans réseau. Le code est écrit avec Claude Code.",
+        chiffres: [
+            {valeur: "0", libelle: "dépendance"},
+            {valeur: "1 g", libelle: "de précision sur le stock"},
+            {valeur: "16", libelle: "emplacements gérés au maximum"}
+        ],
+        technologies: ["HTML", "CSS", "JavaScript", "GitHub Actions", "Claude Code"],
+        enCours: true,
+        etudeDeCas: {
+            titre: "Dans les coulisses",
+            intertitres: ["L'idée", "Sans serveur", "Les pièges", "Où ça en est"],
+            contexte: "Une bobine entamée ne dit pas combien il en reste. Je la pèse, l'application fait le calcul et me dit si l'impression passe.",
+            reflexion: "Ni compte ni serveur : les données restent dans le navigateur. En échange, il faut penser à les sauvegarder, et l'accueil le rappelle.",
+            defis: [
+                "Proposer les couleurs à charger pour changer de bobine le moins possible.",
+                "Faire évoluer le format des données sans perdre celles déjà enregistrées."
+            ],
+            resultat: "Elle suit le stock, le séchage, la file d'impression et les coûts. Je la garde pour mon usage."
+        }
+    },
     "panada-food": {
         titre: "Panada Food",
         date: "Du 12/11/2024 au 20/12/2024",
@@ -321,6 +408,9 @@ if (!projetId || !projets[projetId]) {
         // Bleu de Litesoft resserré dans le coin : étalé, il est trop clair pour le titre
         "entreprise": ["#009aff 0%", "#0070d4 35%", "#004f99 100%"],
         "grimoire-recettes": ["#17614a", "#174034"],
+        "loupeur": ["#3e50a0", "#1b2348"],
+        "kisuisje": ["#c81e53", "#5a1f66"],
+        "coil-keep": ["#2f6299", "#1b2c44"],
         // Rouge et vert de l'app, assombris pour que le titre clair reste lisible
         "flouflix": ["#e80000", "#008700"],
         // Pas de marque : l'indigo du logo PHP, langage de l'API, vers un bleu nuit

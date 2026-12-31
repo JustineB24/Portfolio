@@ -38,7 +38,7 @@ nouvelles applications.
 
 ## 🗂 Projets présentés
 
-Dix projets, chacun avec sa fiche détaillée :
+Treize projets, chacun avec sa fiche détaillée :
 
 | Projet                               | En bref                                                |
 |--------------------------------------|--------------------------------------------------------|
@@ -46,6 +46,9 @@ Dix projets, chacun avec sa fiche détaillée :
 | 🎵 **YABT (Yet Another Blind Test)** | Blind test musical multijoueur en temps réel, à quatre |
 | 🍔 **Panada Food**                   | Site vitrine d'un restaurant, réalisé en stage de BTS  |
 | 📖 **Le Grimoire des Recettes**      | Carnet de recettes familial, PWA en réseau local       |
+| 🐺 **Loupeur**                       | Loup-garou en temps réel, un téléphone par joueur      |
+| 🤫 **KiSuisJe**                      | Jeu de soirée : retrouver qui a écrit chaque secret    |
+| 🧵 **Coil Keep**                     | Stock de bobines et file d'impression 3D, hors ligne   |
 | 🎬 **Flouflix**                      | Films et séries en React Native : la pire UI possible  |
 | 🛒 **SIO Shop**                      | Gestion commerciale d'une concession fictive, en C#    |
 | 🏛 **Mairie de Cauffry**             | Contenu et arborescence du site de la commune          |

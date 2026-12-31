@@ -295,13 +295,9 @@
 }
 
 .diplome-document-dessin img {
-    width: 4.5rem;
+    width: 5rem;
     height: auto;
     image-rendering: pixelated;
-}
-
-.diplome-document:hover .diplome-document-dessin img {
-    animation: objet-flotte 0.3s steps(3) 4 alternate;
 }
 
 .diplome-document > div:last-child {
@@ -400,6 +396,6 @@
     }
 
     .diplome-document-dessin img {
-        width: 3.25rem;
+        width: 3rem;
     }
 }

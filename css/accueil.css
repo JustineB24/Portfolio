@@ -53,6 +53,7 @@
 }
 
 .hero-intro {
+    text-wrap: pretty;
     max-width: 60ch;
     padding: 0;
     font-size: 1.05rem;
@@ -239,6 +240,7 @@
 
 /* ===== Bandeau des technologies ===== */
 .bandeau-competences {
+    position: relative;
     padding: 2rem 0 3rem;
 }
 
@@ -273,9 +275,15 @@
     animation: marquee-scroll 45s linear infinite;
 }
 
-.marquee.defile:hover .marquee-track,
 .marquee.en-pause .marquee-track {
     animation-play-state: paused;
+}
+
+/* Au doigt, le survol resterait collé après un appui et bloquerait la reprise */
+@media (hover: hover) {
+    .marquee.defile:hover .marquee-track {
+        animation-play-state: paused;
+    }
 }
 
 /* Un demi-écart en plus : la moitié de la piste compte un écart de moins que la série */
@@ -285,8 +293,14 @@
     }
 }
 
-/* Discret : une icône seule, son nom est dans aria-label et l'infobulle */
+/* Visible seulement au clavier : la souris arrête le bandeau au survol, le doigt en le touchant */
 .marquee-pause {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    translate: -50% 0;
+    opacity: 0;
+    pointer-events: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -295,16 +309,13 @@
     padding: 0;
     border: none;
     border-radius: 50%;
-    background: none;
-    color: var(--text-muted);
-    font-size: var(--texte-xs);
-    cursor: pointer;
-    transition: color 0.3s, background-color 0.3s;
-}
-
-.marquee-pause:hover {
     background: var(--card-background);
     color: var(--text-color);
+    font-size: var(--texte-xs);
+}
+
+.marquee-pause:focus-visible {
+    opacity: 1;
 }
 
 /* Conteneur d'un logo, pour afficher son nom au survol */

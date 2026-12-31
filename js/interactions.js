@@ -120,9 +120,15 @@
         bouton.title = libelle;
     }
 
-    bouton.addEventListener('click', function () {
+    function basculer() {
         bandeau.classList.toggle('en-pause');
         majBouton();
+    }
+
+    bouton.addEventListener('click', basculer);
+    // Sans souris, pas de survol : toucher le bandeau l'arrête ou le relance
+    bandeau.addEventListener('click', function () {
+        if (window.matchMedia('(hover: none)').matches) basculer();
     });
     majBouton();
 })();

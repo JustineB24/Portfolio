@@ -150,6 +150,8 @@ body {
     padding: 0;
     width: 100%;
     font-family: var(--font-corps);
+    /* Raleway dessine par défaut des chiffres qui descendent sous la ligne */
+    font-variant-numeric: lining-nums;
     letter-spacing: 1px;
     transition: background-color 0.3s, color 0.3s;
     text-align: center;

@@ -56,16 +56,23 @@
 <body>
 <!-- Contenu principal -->
 <main id="main">
-    <header class="bandeau ecran">
-        <h1>Profil</h1>
-        <p class="sous-titre-page">J'ai découvert l'informatique en cours de technologie au collège, puis j'ai choisi la spécialité NSI au
-            lycée. Après mon bac général, je me suis spécialisée dans le développement avec un BTS SIO, puis un
-            Bachelor et un Mastère. Je travaille aussi bien côté serveur que sur l'interface, même si c'est le
-            visuel qui me plaît le plus. En dehors du code, j'écoute beaucoup de musique et je joue aux jeux vidéo.</p>
-        <div class="bandeau-actions">
-            <a href="../cv_blin_justine.pdf" download class="btn btn-primaire btn-cv"><i
-                    class="fas fa-file-arrow-down" aria-hidden="true"></i> Télécharger mon CV</a>
+    <header class="bandeau ecran bandeau-fiche">
+        <div>
+            <h1>À propos</h1>
+            <p class="sous-titre-page">J'ai découvert l'informatique en cours de technologie au collège, et j'en ai fait
+                mon métier.</p>
+            <div class="bandeau-actions">
+                <a href="../cv_blin_justine.pdf" download class="btn btn-primaire btn-cv"><i
+                        class="fas fa-file-arrow-down" aria-hidden="true"></i> Télécharger mon CV</a>
+            </div>
         </div>
+        <!-- Fiche de personnage : le portrait en quatre lignes -->
+        <dl class="fiche-perso">
+            <div><dt><i class="fas fa-code" aria-hidden="true"></i> Classe</dt><dd>Développeuse web full stack</dd></div>
+            <div><dt><i class="fas fa-star" aria-hidden="true"></i> Préférence</dt><dd>Le visuel, l'interface</dd></div>
+            <div><dt><i class="fas fa-briefcase" aria-hidden="true"></i> Quête en cours</dt><dd>Mastère en alternance</dd></div>
+            <div><dt><i class="fas fa-gamepad" aria-hidden="true"></i> Hors du code</dt><dd>Musique, jeux vidéo et pixel art</dd></div>
+        </dl>
     </header>
 
     <h2>Parcours</h2>
@@ -78,6 +85,7 @@
                 <div class="timeline-content">
                     <p class="timeline-date">Octobre 2026 - 2028
                         <span class="timeline-statut statut-en-cours">En cours</span></p>
+                    <div class="timeline-logo timeline-ecole"><img src="../assets/ecoles/la-manu.svg" alt="" width="1162" height="403" loading="lazy"></div>
                     <h4>Mastère Manager de projet Expert IT, Data &amp; IA</h4>
                     <p>La Manu,<br>campus de Lacroix-Saint-Ouen</p>
                 </div>
@@ -89,6 +97,7 @@
                 <div class="timeline-content">
                     <p class="timeline-date">2025 - 2026
                         <span class="timeline-statut">Obtenu</span></p>
+                    <div class="timeline-logo timeline-ecole"><img src="../assets/ecoles/la-manu.svg" alt="" width="1162" height="403" loading="lazy"></div>
                     <h4>Bachelor Chef de projet développement et data</h4>
                     <p>La Manu,<br>campus de Lacroix-Saint-Ouen</p>
                 </div>
@@ -102,8 +111,8 @@
                 <div class="timeline-content">
                     <p class="timeline-date">2023 - 2025
                         <span class="timeline-statut">Obtenu</span></p>
-                    <h4>BTS Services informatiques aux organisations, option Solutions logicielles et applications
-                        métiers</h4>
+                    <div class="timeline-logo timeline-ecole"><picture><source srcset="../assets/ecoles/edouard-gand.webp" type="image/webp"><img src="../assets/ecoles/edouard-gand.png" alt="" width="336" height="364" loading="lazy"></picture></div>
+                    <h4>BTS SIO, option SLAM</h4>
                     <p>Lycée Édouard Gand,<br>Amiens 80000</p>
                 </div>
             </a>
@@ -114,6 +123,7 @@
                 <div class="timeline-content">
                     <p class="timeline-date">2020 - 2023
                         <span class="timeline-statut">Obtenu</span></p>
+                    <div class="timeline-logo timeline-ecole"><picture><source srcset="../assets/ecoles/marie-curie.webp" type="image/webp"><img src="../assets/ecoles/marie-curie.png" alt="" width="611" height="199" loading="lazy"></picture></div>
                     <h4>Baccalauréat général (Maths, NSI)</h4>
                     <p>Lycée Marie Curie,<br>Nogent-sur-Oise 60180</p>
                 </div>
@@ -124,6 +134,7 @@
                 <div class="timeline-content">
                     <p class="timeline-date">2016 - 2020
                         <span class="timeline-statut">Obtenu</span></p>
+                    <div class="timeline-logo timeline-ecole"><img src="../assets/pixel/ecole.svg" alt="" width="300" height="160" loading="lazy"></div>
                     <h4>Diplôme national du brevet</h4>
                     <p>Collège Simone Veil,<br>Cauffry 60290</p>
                 </div>
@@ -138,42 +149,38 @@
                 <div class="timeline-content">
                     <p class="timeline-date">Depuis septembre 2025
                         <span class="timeline-statut statut-en-cours">En cours</span></p>
+                    <div class="timeline-logo"><img src="../assets/projets/entreprise/Litesoft.svg" alt="" width="1600" height="1000" loading="lazy"></div>
                     <h4>Litesoft</h4>
-                    <p>En alternance chez Litesoft, d'abord pendant mon Bachelor Chef de projet développement et
-                        data puis dans le cadre de mon Mastère, je maintiens un ERP en production et je participe à des
-                        projets plus récents, en full stack : un outil de gestion de projet et la réécriture d'un
-                        intranet.</p>
+                    <p>Alternance en développement full stack.</p>
                 </div>
             </a>
 
             <a class="timeline-item timeline-link" href="projet-details.html?id=panada-food">
                 <div class="timeline-content">
                     <p class="timeline-date">Novembre - décembre 2024</p>
+                    <div class="timeline-logo"><picture><source srcset="../assets/projets/panada_food/Logo.webp" type="image/webp"><img src="../assets/projets/panada_food/Logo.png" alt="" width="640" height="640" loading="lazy"></picture></div>
                     <h4>Panada Food</h4>
-                    <p>Développement d'un site web pour le restaurant Panada Food sur une durée de 6 semaines, en
-                        collaboration avec une collègue.</p>
+                    <p>Stage de 6 semaines, en binôme&nbsp;: le site vitrine d'un restaurant.</p>
                 </div>
             </a>
 
             <a class="timeline-item timeline-link" href="projet-details.html?id=mairie-cauffry">
                 <div class="timeline-content">
                     <p class="timeline-date">Mai - juin 2024</p>
+                    <div class="timeline-logo"><picture><source srcset="../assets/projets/mairie_de_cauffry/Visuel_site.webp" type="image/webp"><img src="../assets/projets/mairie_de_cauffry/Visuel_site.jpg" alt="" width="1000" height="497" loading="lazy"></picture></div>
                     <h4>Mairie de Cauffry</h4>
-                    <p>Stage de 4 semaines à la mairie de Cauffry : contenu et arborescence du nouveau site de la
-                        commune, bâti sur la plateforme de l'Adico, son prestataire.</p>
+                    <p>Stage de 4 semaines&nbsp;: le contenu du nouveau site de la commune.</p>
                 </div>
             </a>
         </section>
     </div>
 
     <!-- Sortie de page : la timeline ci-dessus est un index, elle passe la main -->
-    <section class="apropos-vers-formation scroll-reveal">
-        <h2>Programmes et examens</h2>
-        <p class="apropos-vers-formation-texte">Chaque diplôme est détaillé sur la page Formation.</p>
+    <div class="apropos-vers-formation">
         <a class="btn btn-primaire btn-cv" href="formation.html">
             <i class="fas fa-graduation-cap" aria-hidden="true"></i> Mes formations en détail
         </a>
-    </section>
+    </div>
 </main>
 
 </body>

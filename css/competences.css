@@ -1,14 +1,14 @@
 /* competences.css : page Compétences, technologies, outils et certifications */
 
 .bloc-competences {
-    max-width: 1100px;
+    width: var(--colonne);
     margin: 0 auto;
     text-align: left;
 }
 
 /* Apparence dans global.css, ici bornée au contenu et plus aérée : elle sépare des blocs entiers */
 main hr {
-    max-width: 1100px;
+    width: var(--colonne);
     margin: 3.5rem auto;
 }
 

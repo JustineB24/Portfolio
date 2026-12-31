@@ -2,16 +2,16 @@
 
 /* ===== Section ===== */
 .contact-section {
-    max-width: 1000px;
+    width: var(--colonne);
     margin: 0 auto 3rem;
-    padding: 0 2rem;
+    text-align: left;
 }
 
 .contact-grid {
     display: grid;
     grid-template-columns: 1.6fr 1fr;
     gap: 3rem;
-    align-items: center;
+    align-items: start;
 }
 
 /* ===== Formulaire ===== */
@@ -266,10 +266,6 @@
 /* ===== Responsive ===== */
 
 @media screen and (max-width: 768px) {
-    .contact-section {
-        padding: 0 1rem;
-    }
-
     .contact-grid {
         grid-template-columns: 1fr;
         gap: 2.5rem;
@@ -286,6 +282,7 @@
     }
 
     .btn-envoyer {
+        justify-content: center;
         width: 100%;
     }
 
@@ -295,10 +292,6 @@
 }
 
 @media screen and (max-width: 480px) {
-    .contact-section {
-        padding: 0 0.8rem;
-    }
-
     .form-group input,
     .form-group textarea {
         font-size: var(--texte-xl);

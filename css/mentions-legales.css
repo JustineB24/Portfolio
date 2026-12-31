@@ -2,11 +2,11 @@
 
 .ml-layout {
     display: grid;
-    grid-template-columns: 16rem minmax(0, 700px);
+    grid-template-columns: 16rem minmax(0, 1fr);
     gap: 3rem;
-    justify-content: center;
     align-items: start;
-    margin-top: 2rem;
+    width: var(--colonne);
+    margin: 2rem auto 3rem;
 }
 
 /* ===== Sommaire ===== */
@@ -133,7 +133,7 @@ main hr {
 /* Sous 1024px le sommaire n'est plus collant : en pleine largeur il mangerait le haut de l'écran */
 @media screen and (max-width: 1024px) {
     .ml-layout {
-        grid-template-columns: minmax(0, 700px);
+        grid-template-columns: minmax(0, 1fr);
         gap: 2rem;
         margin-top: 1.5rem;
     }
